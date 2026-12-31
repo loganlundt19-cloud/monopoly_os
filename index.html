@@ -33,7 +33,7 @@
         }
         .lobby-brand {
             text-align: center;
-            margin-bottom: 28px;
+            margin-bottom: 24px;
         }
         .lobby-brand h1 {
             margin: 0 0 8px 0;
@@ -45,6 +45,73 @@
             color: #9b9bb0;
             font-size: 14px;
         }
+        .auth-panel {
+            background: #171725;
+            border: 1px solid #2e2e46;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 22px;
+        }
+        .auth-top-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .auth-status-text {
+            font-size: 13px;
+            color: #c8c8dc;
+        }
+        .email-auth-box {
+            display: none;
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px dashed #2e2e46;
+        }
+        .email-auth-box.open {
+            display: block;
+        }
+        .personal-stats-box {
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px solid #2a2a42;
+        }
+        .personal-stats-title {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: #00BCD4;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .personal-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+            gap: 10px;
+        }
+        .personal-stat-card {
+            background: #12121d;
+            border: 1px solid #28283e;
+            border-radius: 9px;
+            padding: 10px 12px;
+        }
+        .personal-stat-lbl {
+            font-size: 11px;
+            color: #8a8a9e;
+            margin-bottom: 4px;
+        }
+        .personal-stat-val {
+            font-size: 16px;
+            font-weight: 800;
+            color: #fff;
+        }
+        .personal-stat-sub {
+            font-size: 11px;
+            color: #9b9bb0;
+            margin-top: 2px;
+        }
+
         .mode-choice-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -461,6 +528,28 @@
                 <p>Host a game as Banker (with or without your own player account) or join with a 6-character code.</p>
             </div>
 
+            <div class="auth-panel">
+                <div class="auth-top-row">
+                    <div id="auth-status-label" class="auth-status-text">🔐 Signing in to Firebase...</div>
+                    <div class="flex-actions">
+                        <button class="btn-secondary btn-sm" onclick="window.firebaseAuthHelper && window.firebaseAuthHelper.signInGoogle()">Google Sign-In</button>
+                        <button class="btn-secondary btn-sm" onclick="toggleEmailAuthBox()">Email / Password</button>
+                    </div>
+                </div>
+                <div id="email-auth-box" class="email-auth-box">
+                    <div class="grid-2" style="gap:10px; margin-bottom:10px;">
+                        <input type="email" id="auth-email-input" placeholder="Email address">
+                        <input type="password" id="auth-password-input" placeholder="Password (6+ chars)">
+                    </div>
+                    <div class="flex-actions">
+                        <button class="btn-primary btn-sm" onclick="window.firebaseAuthHelper && window.firebaseAuthHelper.signInEmail()">Sign In</button>
+                        <button class="btn-info btn-sm" onclick="window.firebaseAuthHelper && window.firebaseAuthHelper.signUpEmail()">Create Account</button>
+                    </div>
+                </div>
+
+                <div class="personal-stats-box" id="landing-personal-stats"></div>
+            </div>
+
             <div class="mode-choice-grid">
                 <div class="mode-card">
                     <div class="mode-icon">🕹️</div>
@@ -682,6 +771,11 @@
 
                 <div id="player-my-summary" class="metric-container"></div>
 
+                <div class="card border-vault">
+                    <div class="card-header">🏅 My Personal Account Records (All Games)</div>
+                    <div id="hub-personal-stats"></div>
+                </div>
+
                 <div class="grid-2">
                     <div class="card border-vault">
                         <div class="card-header">💵 Cash In / Out, Pass GO &amp; Loan Request</div>
@@ -760,6 +854,15 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
         import { getDatabase, ref, set, get, onValue } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
+        import {
+            getAuth,
+            onAuthStateChanged,
+            signInAnonymously,
+            GoogleAuthProvider,
+            signInWithPopup,
+            signInWithEmailAndPassword,
+            createUserWithEmailAndPassword
+        } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyAfQA1lZLQgs727DHoAqeqvYAh-7ybNrao",
@@ -774,14 +877,121 @@
 
         const app = initializeApp(firebaseConfig);
         const db = getDatabase(app);
+        const auth = getAuth(app);
+
         let activeUnsubscribe = null;
         let lastSyncedStamp = 0;
+        let authResolved = false;
+        const authReadyWaiters = [];
+
+        function setAuthStatusLabel(text) {
+            const el = document.getElementById("auth-status-label");
+            if (el) el.innerHTML = text;
+        }
+
+        function notifyAuthReady(user) {
+            authResolved = true;
+            while (authReadyWaiters.length > 0) {
+                const resolve = authReadyWaiters.shift();
+                resolve(user);
+            }
+        }
+
+        function waitForSignedInUser() {
+            if (auth.currentUser) return Promise.resolve(auth.currentUser);
+            return new Promise((resolve) => {
+                if (authResolved && auth.currentUser) {
+                    resolve(auth.currentUser);
+                    return;
+                }
+                authReadyWaiters.push(resolve);
+            });
+        }
+
+        async function loadCloudCareerStats(uid) {
+            if (!uid) return;
+            try {
+                const snap = await get(ref(db, `users/${uid}/careerStats`));
+                if (snap.exists() && typeof window.mergeCareerStats === "function") {
+                    window.mergeCareerStats(snap.val());
+                }
+            } catch (err) {
+                console.error("Failed to load personal stats:", err);
+            }
+        }
+
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                if (typeof window.setSignedInUserId === "function") {
+                    window.setSignedInUserId(user.uid, Boolean(user.isAnonymous));
+                }
+                if (user.isAnonymous) {
+                    setAuthStatusLabel(`🔐 Guest session active (sign in with Google or Email to save personal stats to your account)`);
+                } else {
+                    setAuthStatusLabel(`✅ Signed in as <strong>${user.email || user.displayName || "Account"}</strong>`);
+                    loadCloudCareerStats(user.uid);
+                }
+                notifyAuthReady(user);
+            } else {
+                if (typeof window.setSignedInUserId === "function") {
+                    window.setSignedInUserId("", true);
+                }
+                setAuthStatusLabel(`🔐 Signing in...`);
+                signInAnonymously(auth).catch((err) => {
+                    console.error("Anonymous sign-in error:", err);
+                    setAuthStatusLabel(`⚠️ Sign-in needed: ${err.message}`);
+                    notifyAuthReady(null);
+                });
+            }
+        });
+
+        window.firebaseAuthHelper = {
+            async signInGoogle() {
+                try {
+                    const provider = new GoogleAuthProvider();
+                    await signInWithPopup(auth, provider);
+                } catch (err) {
+                    alert("Google sign-in failed: " + err.message);
+                }
+            },
+            async signInEmail() {
+                const email = (document.getElementById("auth-email-input")?.value || "").trim();
+                const pass = document.getElementById("auth-password-input")?.value || "";
+                if (!email || !pass) return alert("Enter both email and password.");
+                try {
+                    await signInWithEmailAndPassword(auth, email, pass);
+                } catch (err) {
+                    alert("Email sign-in failed: " + err.message);
+                }
+            },
+            async signUpEmail() {
+                const email = (document.getElementById("auth-email-input")?.value || "").trim();
+                const pass = document.getElementById("auth-password-input")?.value || "";
+                if (!email || !pass) return alert("Enter both email and password.");
+                try {
+                    await createUserWithEmailAndPassword(auth, email, pass);
+                } catch (err) {
+                    alert("Account creation failed: " + err.message);
+                }
+            },
+            async savePersonalStats(statsObj) {
+                const user = auth.currentUser;
+                if (!user || user.isAnonymous) return;
+                try {
+                    await set(ref(db, `users/${user.uid}/careerStats`), statsObj);
+                } catch (err) {
+                    console.error("Failed to save personal stats:", err);
+                }
+            }
+        };
 
         window.firebaseRoomSync = {
-            saveRoom(code, snapshot) {
+            async saveRoom(code, snapshot) {
                 if (!code || typeof window.normalizeRoomCode !== "function") return;
                 const cleanCode = window.normalizeRoomCode(code);
                 if (!cleanCode) return;
+                const user = await waitForSignedInUser();
+                if (!user) return;
                 const stamp = Date.now() + Math.random();
                 lastSyncedStamp = stamp;
                 const payload = { ...snapshot, roomCode: cleanCode, _syncStamp: stamp };
@@ -793,10 +1003,12 @@
                 if (!code || typeof window.normalizeRoomCode !== "function") return null;
                 const cleanCode = window.normalizeRoomCode(code);
                 if (!cleanCode) return null;
+                const user = await waitForSignedInUser();
+                if (!user) return null;
                 const snap = await get(ref(db, `rooms/${cleanCode}`));
                 return snap.exists() ? snap.val() : null;
             },
-            watchRoom(code) {
+            async watchRoom(code) {
                 if (typeof window.normalizeRoomCode !== "function") return;
                 const cleanCode = window.normalizeRoomCode(code);
                 if (typeof activeUnsubscribe === "function") {
@@ -804,6 +1016,8 @@
                     activeUnsubscribe = null;
                 }
                 if (!cleanCode) return;
+                const user = await waitForSignedInUser();
+                if (!user) return;
                 activeUnsubscribe = onValue(ref(db, `rooms/${cleanCode}`), (snapshot) => {
                     if (!snapshot.exists()) return;
                     const remoteData = snapshot.val();
@@ -823,11 +1037,22 @@
         const MAX_CRYPTO_PRICE = 500;
         const LOAN_INTEREST_RATE = 0.06;
         const STORAGE_KEY = "monopoly_os_v7_2_live_state";
+        const CAREER_STATS_KEY = "monopoly_os_v7_2_personal_stats";
 
         let roomCode = "";
         let roleMode = "none";
         let lobbyStarted = false;
         let currentPlayerId = "";
+        let signedInUid = "";
+        let isGuestSession = true;
+
+        let personalStats = {
+            mostMoneyMade: 0,
+            mostPropertiesOwned: 0,
+            bestInvestmentName: "None yet",
+            bestInvestmentProfit: 0,
+            investmentTotals: {}
+        };
 
         let players = [];
         let playerRequests = [];
@@ -862,6 +1087,176 @@
                 } catch (_) {}
             }
         });
+
+        function readLocalCareerStats() {
+            try {
+                const raw = localStorage.getItem(CAREER_STATS_KEY);
+                if (raw) return JSON.parse(raw);
+            } catch (_) {}
+            return null;
+        }
+
+        function writeLocalCareerStats(statsObj) {
+            try {
+                localStorage.setItem(CAREER_STATS_KEY, JSON.stringify(statsObj));
+            } catch (_) {}
+        }
+
+        function recomputeBestInvestment(statsObj) {
+            const totals = statsObj.investmentTotals || {};
+            let bestName = "None yet";
+            let bestProfit = 0;
+            Object.entries(totals).forEach(([assetId, info]) => {
+                const net = Math.round((info.profit || 0));
+                if (net > bestProfit) {
+                    bestProfit = net;
+                    bestName = info.label || assetId;
+                }
+            });
+            statsObj.bestInvestmentName = bestName;
+            statsObj.bestInvestmentProfit = bestProfit;
+        }
+
+        function mergeCareerStats(incoming) {
+            if (!incoming) return;
+            const mergedTotals = { ...(personalStats.investmentTotals || {}) };
+            const incTotals = incoming.investmentTotals || {};
+            Object.entries(incTotals).forEach(([k, v]) => {
+                const prev = mergedTotals[k] || { label: v.label || k, profit: 0 };
+                mergedTotals[k] = {
+                    label: v.label || prev.label,
+                    profit: Math.max(prev.profit || 0, v.profit || 0)
+                };
+            });
+            personalStats = {
+                mostMoneyMade: Math.max(personalStats.mostMoneyMade || 0, incoming.mostMoneyMade || 0),
+                mostPropertiesOwned: Math.max(personalStats.mostPropertiesOwned || 0, incoming.mostPropertiesOwned || 0),
+                investmentTotals: mergedTotals,
+                bestInvestmentName: "None yet",
+                bestInvestmentProfit: 0
+            };
+            recomputeBestInvestment(personalStats);
+            writeLocalCareerStats(personalStats);
+            renderPersonalStatsUI();
+        }
+        window.mergeCareerStats = mergeCareerStats;
+
+        function setSignedInUserId(uid, isAnon) {
+            signedInUid = uid || "";
+            isGuestSession = Boolean(isAnon);
+            const localSaved = readLocalCareerStats();
+            if (localSaved) mergeCareerStats(localSaved);
+            renderPersonalStatsUI();
+        }
+        window.setSignedInUserId = setSignedInUserId;
+
+        function getAssetLabelById(assetId) {
+            if (assetId === sp500Stock.id) return `${sp500Stock.ticker} (S&P 500)`;
+            const stk = sectorStocks.find(s => s.id === assetId);
+            if (stk) return `${stk.ticker} (${stk.name})`;
+            const coin = cryptoCoins.find(c => c.id === assetId);
+            if (coin) return `${coin.ticker} (${coin.name})`;
+            return assetId;
+        }
+
+        function recordInvestmentProfitDelta(assetId, dollarDelta) {
+            if (!assetId || !Number.isFinite(dollarDelta)) return;
+            if (!personalStats.investmentTotals) personalStats.investmentTotals = {};
+            const cur = personalStats.investmentTotals[assetId] || { label: getAssetLabelById(assetId), profit: 0 };
+            cur.label = getAssetLabelById(assetId);
+            cur.profit = Math.round(cur.profit + dollarDelta);
+            personalStats.investmentTotals[assetId] = cur;
+            recomputeBestInvestment(personalStats);
+            writeLocalCareerStats(personalStats);
+            if (!isGuestSession && window.firebaseAuthHelper && typeof window.firebaseAuthHelper.savePersonalStats === "function") {
+                window.firebaseAuthHelper.savePersonalStats(personalStats);
+            }
+        }
+
+        function updatePersonalRecordsFromPlayer(player) {
+            if (!player) return;
+            const stockVal = getPlayerStockTotal(player);
+            const cryptoVal = getPlayerCryptoTotal(player);
+            const moneyMade = clampMoney(player.vaultBalance + stockVal + cryptoVal);
+            const propCount = propertyDatabase.filter(pr => pr.owner === player.id).length;
+
+            let changed = false;
+            if (moneyMade > (personalStats.mostMoneyMade || 0)) {
+                personalStats.mostMoneyMade = moneyMade;
+                changed = true;
+            }
+            if (propCount > (personalStats.mostPropertiesOwned || 0)) {
+                personalStats.mostPropertiesOwned = propCount;
+                changed = true;
+            }
+
+            const allAssets = [sp500Stock, ...sectorStocks, ...cryptoCoins];
+            allAssets.forEach(asset => {
+                const isCrypto = cryptoCoins.some(c => c.id === asset.id);
+                const units = clampUnits(isCrypto ? (player.crypto[asset.id] || 0) : (player.stocks[asset.id] || 0));
+                const trades = (player.tradeLog && player.tradeLog[asset.id]) ? player.tradeLog[asset.id] : [];
+                const totalBought = trades.filter(t => t.side.startsWith('BUY')).reduce((s, t) => s + (t.dollars || 0), 0);
+                const totalSold = trades.filter(t => t.side.startsWith('SELL')).reduce((s, t) => s + (t.dollars || 0), 0);
+                const holdingVal = units * asset.price;
+                const realizedAndUnrealized = Math.round((totalSold + holdingVal) - totalBought);
+                const prev = (personalStats.investmentTotals && personalStats.investmentTotals[asset.id])
+                    ? personalStats.investmentTotals[asset.id].profit
+                    : 0;
+                if (realizedAndUnrealized > prev) {
+                    if (!personalStats.investmentTotals) personalStats.investmentTotals = {};
+                    personalStats.investmentTotals[asset.id] = { label: getAssetLabelById(asset.id), profit: realizedAndUnrealized };
+                    changed = true;
+                }
+            });
+
+            if (changed) {
+                recomputeBestInvestment(personalStats);
+                writeLocalCareerStats(personalStats);
+                if (!isGuestSession && window.firebaseAuthHelper && typeof window.firebaseAuthHelper.savePersonalStats === "function") {
+                    window.firebaseAuthHelper.savePersonalStats(personalStats);
+                }
+            }
+        }
+
+        function renderPersonalStatsUI() {
+            const bestInvText = personalStats.bestInvestmentProfit > 0
+                ? `${personalStats.bestInvestmentName} (+$${personalStats.bestInvestmentProfit})`
+                : "None yet ($0)";
+            const note = isGuestSession
+                ? "Saved on this device • Sign in with Google/Email to sync to your account"
+                : "Synced to your signed-in account";
+
+            const html = `
+                <div class="personal-stats-title">🏅 Your Personal Account Records <span style="font-size:10px; color:#8a8a9e; font-weight:normal; text-transform:none;">(${note})</span></div>
+                <div class="personal-stats-grid">
+                    <div class="personal-stat-card">
+                        <div class="personal-stat-lbl">Most Money Made</div>
+                        <div class="personal-stat-val" style="color:#4CAF50;">$${personalStats.mostMoneyMade || 0}</div>
+                        <div class="personal-stat-sub">Best single-game cash &amp; assets</div>
+                    </div>
+                    <div class="personal-stat-card">
+                        <div class="personal-stat-lbl">Most Properties Owned</div>
+                        <div class="personal-stat-val" style="color:#00BCD4;">${personalStats.mostPropertiesOwned || 0}</div>
+                        <div class="personal-stat-sub">Most deeds held in one game</div>
+                    </div>
+                    <div class="personal-stat-card">
+                        <div class="personal-stat-lbl">Best Investment</div>
+                        <div class="personal-stat-val" style="color:#FF9800; font-size:14px;">${bestInvText}</div>
+                        <div class="personal-stat-sub">Highest profit across all games</div>
+                    </div>
+                </div>
+            `;
+
+            const landingBox = document.getElementById("landing-personal-stats");
+            if (landingBox) landingBox.innerHTML = html;
+            const hubBox = document.getElementById("hub-personal-stats");
+            if (hubBox) hubBox.innerHTML = html;
+        }
+
+        function toggleEmailAuthBox() {
+            const box = document.getElementById("email-auth-box");
+            if (box) box.classList.toggle("open");
+        }
 
         function clampMoney(val) {
             if (!Number.isFinite(val)) return 0;
@@ -1037,6 +1432,11 @@
             if (Array.isArray(snap.propertyDatabase)) propertyDatabase = snap.propertyDatabase;
             if (typeof snap.masterLogHTML === 'string') masterLogHTML = snap.masterLogHTML;
 
+            if (roleMode === 'player' && currentPlayerId) {
+                const me = players.find(p => p.id === currentPlayerId);
+                if (me) updatePersonalRecordsFromPlayer(me);
+            }
+
             if (shouldBroadcast) {
                 const fullSnap = createSnapshot();
                 writeStoredSnapshot(fullSnap);
@@ -1049,6 +1449,10 @@
         window.loadFromSnapshot = loadFromSnapshot;
 
         function commitAndSync() {
+            if (roleMode === 'player' && currentPlayerId) {
+                const me = players.find(p => p.id === currentPlayerId);
+                if (me) updatePersonalRecordsFromPlayer(me);
+            }
             const snap = createSnapshot();
             writeStoredSnapshot(snap);
             if (syncChannel) syncChannel.postMessage({ type: 'STATE_UPDATE', roomCode, snapshot: snap });
@@ -1139,6 +1543,7 @@
                 commitAndSync();
             }
             currentPlayerId = existingPlayer.id;
+            updatePersonalRecordsFromPlayer(existingPlayer);
             updateScreenVisibility();
             refreshAllViews();
         }
@@ -1159,13 +1564,14 @@
             document.getElementById('screen-player-waiting').style.display = 'none';
             document.getElementById('screen-landing').style.display = 'flex';
             updateOriginSyncHint();
+            renderPersonalStatsUI();
         }
 
         function updateOriginSyncHint() {
             const hint = document.getElementById('origin-sync-hint');
             if (!hint) return;
             if (window.location.protocol === "file:") {
-                hint.innerText = "Firebase cross-device room sync enabled — once hosted on GitHub Pages (https://), players on different devices can join by room code.";
+                hint.innerText = "Firebase sync ready — deploy to Firebase Hosting (.web.app) or host on HTTPS so other devices can join by room code.";
             } else {
                 hint.innerText = "Live room sync active via Firebase across devices and tabs.";
             }
@@ -1185,6 +1591,7 @@
             if (roleMode === 'none') {
                 landing.style.display = 'flex';
                 updateOriginSyncHint();
+                renderPersonalStatsUI();
                 return;
             }
 
@@ -2216,6 +2623,7 @@
                     <div class="metric-val" style="color:#FF9800;">$${cryptoVal}</div>
                 </div>
             `;
+            renderPersonalStatsUI();
 
             const targetSelect = document.getElementById('req-transfer-target');
             const others = players.filter(p => p.id !== me.id);
@@ -2544,6 +2952,7 @@
             if (logEl && masterLogHTML) logEl.innerHTML = masterLogHTML;
             if (roleMode === 'host' && !lobbyStarted) renderHostLobby();
             if (roleMode !== 'none') setupNavigationForRole();
+            renderPersonalStatsUI();
             renderHostRequestsTab();
             renderPlayerHubTab();
             renderPlayerRoster();
@@ -2558,6 +2967,7 @@
                 return;
             }
             if (!confirm("End this game session and compile final analytics?")) return;
+            players.forEach(p => updatePersonalRecordsFromPlayer(p));
             const insertionPoint = document.getElementById('analytics-cards-insertion-point');
             insertionPoint.innerHTML = players.map(p => {
                 const stockVal = getPlayerStockTotal(p);
@@ -2588,6 +2998,8 @@
             leaveToLanding();
         }
 
+        const bootSavedStats = readLocalCareerStats();
+        if (bootSavedStats) mergeCareerStats(bootSavedStats);
         updateOriginSyncHint();
         updateScreenVisibility();
         refreshAllViews();

@@ -1,0 +1,1460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monopoly Ultimate Companion App v5.6</title>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #1a1a26; color: #f1f1f7;
+            margin: 0; padding: 0; display: block;
+        }
+        
+        .app-container { display: table; width: 100%; border-collapse: collapse; min-height: 100vh; }
+        .sidebar { display: table-cell; width: 260px; background-color: #11111a; vertical-align: top; padding: 20px 0; border-right: 2px solid #2a2a40; }
+        .main-content { display: table-cell; vertical-align: top; padding: 30px; background-color: #1a1a26; position: relative; }
+        
+        .brand { padding: 0 20px 20px 20px; border-bottom: 1px solid #2a2a40; margin-bottom: 20px; }
+        .brand h2 { margin: 0; color: #4CAF50; font-size: 20px; display: flex; align-items: center; gap: 10px; }
+        .brand p { margin: 5px 0 0 0; font-size: 11px; color: #8a8a9e; text-transform: uppercase; }
+        
+        .nav-menu { list-style: none; padding: 0; margin: 0; }
+        .nav-item { padding: 14px 20px; cursor: pointer; font-weight: 600; color: #a0a0b0; transition: all 0.2s; display: flex; align-items: center; gap: 12px; border-left: 4px solid transparent; }
+        .nav-item:hover { background-color: #1e1e2f; color: #ffffff; }
+        .nav-item.active { background-color: #242438; color: #ffffff; border-left: 4px solid #4CAF50; }
+        
+        .tab-view { display: none; }
+        .tab-view.active { display: block; }
+        
+        h1 { margin-top: 0; margin-bottom: 10px; font-size: 28px; font-weight: 700; }
+        .subtitle { color: #8a8a9e; margin-bottom: 30px; font-size: 14px; }
+        
+        .grid-2 { display: table; width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 20px 0; margin: 0 -20px; }
+        .col { display: table-cell; vertical-align: top; }
+        
+        .card { background: #222235; border-radius: 12px; padding: 24px; margin-bottom: 25px; box-shadow: 0 8px 16px rgba(0,0,0,0.2); border: 1px solid #2d2d44; }
+        .card-header { margin-top: 0; margin-bottom: 20px; font-size: 18px; font-weight: 600; display: flex; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 1px solid #2d2d44; padding-bottom: 12px; }
+        
+        .border-master { border-top: 4px solid #E91E63; }
+        .border-market { border-top: 4px solid #2196F3; }
+        .border-crypto { border-top: 4px solid #FF9800; }
+        .border-economy { border-top: 4px solid #9C27B0; }
+        .border-bank { border-top: 4px solid #4CAF50; }
+        .border-vault { border-top: 4px solid #00BCD4; }
+        .border-sp500 { border-top: 4px solid #00E676; }
+        
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 8px; font-size: 13px; color: #a0a0b0; font-weight: 500; }
+        input, select { width: 100%; padding: 12px; background-color: #161622; border: 1px solid #3d3d5c; border-radius: 6px; color: #fff; font-size: 14px; }
+        input:focus, select:focus { outline: none; border-color: #4CAF50; }
+        
+        button { padding: 12px 20px; font-size: 14px; font-weight: 600; cursor: pointer; border: none; border-radius: 6px; transition: all 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+        .btn-primary { background-color: #4CAF50; color: white; }
+        .btn-primary:hover { background-color: #43a047; }
+        .btn-info { background-color: #00BCD4; color: #11111a; }
+        .btn-info:hover { background-color: #00acc1; }
+        .btn-secondary { background-color: #3d3d5c; color: white; }
+        .btn-secondary:hover { background-color: #4d4d75; }
+        .btn-danger { background-color: #f44336; color: white; }
+        .btn-danger:hover { background-color: #e53935; }
+        .btn-master { background-color: #E91E63; color: white; font-size: 18px; padding: 20px; width: 100%; text-transform: uppercase; letter-spacing: 1px; box-shadow: 0 4px 15px rgba(233, 30, 99, 0.4); }
+        .btn-master:hover { background-color: #C2185B; transform: translateY(-2px); }
+        .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 4px; }
+        .btn-xs { padding: 4px 8px; font-size: 11px; border-radius: 4px; }
+        
+        .metric-container { display: table; width: 100%; margin-bottom: 20px; }
+        .metric-box { display: table-cell; text-align: center; padding: 15px; background: #1c1c2b; border-radius: 8px; }
+        .metric-val { font-size: 28px; font-weight: 700; margin-bottom: 5px; }
+        .metric-lbl { font-size: 12px; color: #8a8a9e; text-transform: uppercase; }
+        
+        .badge { padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight: 700; text-transform: uppercase; display: inline-block; }
+        .badge-green { background-color: rgba(76, 175, 80, 0.2); color: #4CAF50; }
+        .badge-red { background-color: rgba(244, 67, 54, 0.2); color: #f44336; }
+        
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { padding: 12px 15px; text-align: left; border-bottom: 1px solid #2d2d44; }
+        th { background-color: #1c1c2b; color: #a0a0b0; font-size: 12px; text-transform: uppercase; }
+        tr:hover td { background-color: #242438; }
+        
+        .flex-actions { display: flex; gap: 5px; flex-wrap: wrap; }
+        .text-right { text-align: right; }
+        
+        .player-summary-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; margin-top: 20px; }
+        .summary-card { background: #222235; border-radius: 12px; border: 1px solid #2d2d44; padding: 20px; }
+        .summary-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #2d2d44; padding-bottom: 10px; margin-bottom: 15px; }
+        .summary-title { margin: 0; font-size: 18px; color: #fff; }
+        .summary-row { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 13px; }
+        .summary-lbl { color: #8a8a9e; }
+        .summary-val { font-weight: 600; }
+        
+        .log-entry { background: #1c1c2b; border-left: 4px solid #E91E63; padding: 15px; margin-bottom: 15px; border-radius: 0 8px 8px 0; }
+        .log-entry h3 { margin: 0 0 10px 0; font-size: 16px; color: #fff; }
+        .log-entry ul { margin: 0; padding-left: 20px; font-size: 14px; color: #d0d0e0; line-height: 1.6; }
+        .log-entry li { margin-bottom: 5px; }
+        .alert-disaster { color: #f44336; font-weight: bold; }
+        .alert-econ { color: #FF9800; font-weight: bold; }
+        .alert-bank { color: #4CAF50; }
+
+        .property-group-title { margin: 25px 0 10px 0; font-size: 18px; border-bottom: 2px solid #3d3d5c; padding-bottom: 5px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+        .property-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 15px; margin-bottom: 25px; }
+        .prop-card { background: #1f1f30; border: 1px solid #2d2d44; border-radius: 8px; overflow: hidden; position: relative; box-shadow: 0 4px 10px rgba(0,0,0,0.15); }
+        .prop-card.flipped-card { border: 1px dashed #f44336; background: #181420; }
+        .prop-banner { height: 25px; padding: 4px 10px; font-size: 12px; font-weight: bold; text-transform: uppercase; color: #fff; text-shadow: 1px 1px 2px rgba(0,0,0,0.8); text-align: center; }
+        .prop-body { padding: 12px; }
+        .prop-name { font-size: 15px; font-weight: bold; margin-bottom: 8px; color: #fff; display: flex; justify-content: space-between; align-items: center; }
+        .prop-price-tag { font-size: 11px; background: #151521; color: #00BCD4; padding: 2px 6px; border-radius: 4px; border: 1px solid #2a3b47; }
+        .flipped-badge { font-size: 10px; background: rgba(244,67,54,0.2); color: #f44336; border: 1px solid #f44336; padding: 2px 6px; border-radius: 4px; margin-bottom: 6px; display: inline-block; font-weight: 700; }
+        .prop-meta { font-size: 12px; margin-bottom: 6px; display: flex; justify-content: space-between; border-bottom: 1px dashed #2d2d44; padding-bottom: 4px; }
+        .prop-select { background: #161622; border: 1px solid #3d3d5c; color: #fff; font-size: 12px; padding: 5px; border-radius: 4px; width: 100%; margin-top: 4px; }
+        .prop-buy-box { display: flex; gap: 5px; margin-top: 6px; }
+        .prop-buy-box select { flex: 1; padding: 5px; font-size: 11px; }
+        .prop-buy-box button { padding: 5px 8px; font-size: 11px; white-space: nowrap; }
+        .prop-controls { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; font-size: 12px; }
+        .prop-insurance-toggle { background: rgba(0,188,212,0.1); border: 1px solid #00BCD4; color: #00BCD4; border-radius: 4px; padding: 3px 6px; font-size: 11px; cursor: pointer; text-align: center; font-weight: bold; }
+        .prop-insurance-toggle.active { background: #00BCD4; color: #fff; }
+        .house-dots { display: flex; gap: 4px; margin-top: 4px; }
+        .dot { width: 10px; height: 10px; border-radius: 5px; background: #555; }
+        .dot.green-h { background: #4CAF50; border-radius: 2px; }
+        .dot.red-ht { background: #f44336; border-radius: 2px; width: 22px; }
+
+        .property-tag { display: inline-block; padding: 2px 6px; border-radius: 4px; font-size: 11px; font-weight: bold; margin: 2px; color: #fff; text-shadow: 1px 1px 1px rgba(0,0,0,0.5); }
+
+        /* MARKET CARDS & CHARTS */
+        .market-toolbar { display: flex; justify-content: space-between; align-items: center; background: #222235; padding: 15px 20px; border-radius: 10px; margin-bottom: 20px; border: 1px solid #2d2d44; flex-wrap: wrap; gap: 15px; }
+        .market-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; margin-bottom: 30px; }
+        .asset-card { background: #1f1f30; border: 1px solid #2d2d44; border-radius: 10px; padding: 16px; position: relative; transition: transform 0.15s; }
+        .asset-card:hover { border-color: #4d4d75; }
+        .asset-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+        .asset-title { font-size: 15px; font-weight: 700; color: #fff; margin: 0; }
+        .asset-sub { font-size: 11px; color: #8a8a9e; margin-top: 2px; }
+        .asset-price-box { text-align: right; }
+        .asset-price { font-size: 20px; font-weight: 800; color: #fff; }
+        .trend-up { color: #4CAF50; font-size: 12px; font-weight: 700; }
+        .trend-down { color: #f44336; font-size: 12px; font-weight: 700; }
+        .trend-flat { color: #8a8a9e; font-size: 12px; font-weight: 700; }
+        .sparkline-wrap { background: #151521; border: 1px solid #29293d; border-radius: 6px; padding: 6px; margin: 10px 0; }
+        .asset-holdings { font-size: 12px; color: #b0b0c5; background: #161622; padding: 8px 10px; border-radius: 6px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+        .trade-controls { display: flex; gap: 5px; align-items: center; }
+        .trade-qty-input { width: 64px; padding: 7px 6px; font-size: 13px; text-align: center; font-weight: 700; background: #12121c; border: 1px solid #4d4d75; color: #fff; border-radius: 5px; }
+        .trade-controls button { flex: 1; padding: 8px 6px; font-size: 11px; white-space: nowrap; }
+
+        /* BANK VAULT GRID */
+        .vault-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
+        .vault-player-card { background: #1a1a28; border: 1px solid #2f3b4c; border-radius: 10px; padding: 16px; }
+        .vault-balance-display { font-size: 26px; font-weight: 800; color: #00BCD4; margin: 6px 0 12px 0; }
+        .vault-action-row { display: flex; gap: 6px; margin-top: 8px; }
+        .vault-action-row input { width: 100px; padding: 7px 8px; font-size: 13px; }
+        .vault-action-row button { flex: 1; padding: 7px 8px; font-size: 12px; }
+
+        /* RECAP REPORT MODAL SCREENS */
+        #game-over-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(11,11,18,0.95); z-index: 9999; overflow-y: auto; padding: 40px 20px; }
+        .recap-container { max-width: 900px; margin: 0 auto; background: #222235; border: 2px solid #4CAF50; border-radius: 16px; padding: 40px; box-shadow: 0 12px 40px rgba(0,0,0,0.6); }
+        .recap-header { text-align: center; border-bottom: 2px dashed #3d3d5c; padding-bottom: 25px; margin-bottom: 30px; }
+        .recap-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; margin-bottom: 35px; }
+        .recap-card { background: #161622; border-radius: 10px; padding: 20px; border-left: 4px solid #4CAF50; }
+        .recap-card.negative-yield { border-left-color: #f44336; }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <div class="sidebar">
+            <div class="brand">
+                <h2>🎩 Monopoly OS</h2>
+                <p>Ultimate Expansion Pack</p>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item active" onclick="switchTab('tab-master')">🕹️ Master Control</li>
+                <li class="nav-item" onclick="switchTab('tab-setup')">👥 Player Roster</li>
+                <li class="nav-item" onclick="switchTab('tab-board')">🗺️ Board Properties</li>
+                <li class="nav-item" onclick="switchTab('tab-market')">📈 Stock & Crypto</li>
+                <li class="nav-item" onclick="switchTab('tab-economy')">⚖️ Economy Matrix</li>
+                <li class="nav-item" onclick="switchTab('tab-centralbank')">🏦 Central Bank</li>
+            </ul>
+        </div>
+
+        <div class="main-content">
+            
+            <div id="tab-master" class="tab-view active">
+                <h1>🕹️ Game Director Dashboard</h1>
+                <div class="subtitle">Press the button below once every orbit of the board. This automates ALL systems simultaneously, settles the round's combined buy/sell market flow, and calculates all natural market probabilities.</div>
+                
+                <div class="card border-master">
+                    <button class="btn-master" onclick="executeMasterRound()">⏳ End Turn / Roll Global Game Events</button>
+                    <p style="text-align: center; color: #8a8a9e; font-size: 13px; margin-top: 15px;" id="master-odds-summary">
+                        Markets: Settle on Next Round | Solo Coin Boost: +8% Drift | Economy Shift: 20% | Disaster Strike: 20% (min 1 per 10 rounds; 50% 2 colors, 15% 3 colors) | Insurance ($5/deed): Auto-Deducted
+                    </p>
+                </div>
+
+                <div class="card" style="border-top: 4px solid #f44336;">
+                    <div class="card-header">🏁 Session Terminus</div>
+                    <p style="font-size: 13px; color: #a0a0b0; margin-top: 0; margin-bottom: 15px;">Ready to call the game? Pressing this will stop the simulations, assess structural liquid asset sheets, run total asset worth histories, and generate a final scoreboard ledger.</p>
+                    <button class="btn-danger" style="width: 100%; padding: 15px; font-size: 15px;" onclick="triggerEndGamePrompt()">🛑 Trigger Game Over & Compile Analytics</button>
+                </div>
+
+                <h2>📜 Event Horizon Log</h2>
+                <div id="master-log">
+                    <div style="text-align:center; padding:30px; color:#8a8a9e; background:#222235; border-radius:12px; border:1px dashed #3d3d5c;">
+                        Awaiting first global round execution...
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-setup" class="tab-view">
+                <h1>👥 Player Roster & Master Ledger</h1>
+                <div class="card">
+                    <div class="card-header">Register Players</div>
+                    <div class="grid-2">
+                        <div class="col" style="width: 70%;">
+                            <input type="text" id="player-name-input" placeholder="Enter player name..." onkeydown="if(event.key === 'Enter') registerPlayer()">
+                        </div>
+                        <div class="col" style="width: 30%;">
+                            <button class="btn-primary" style="width: 100%;" onclick="registerPlayer()">➕ Add Player</button>
+                        </div>
+                    </div>
+                </div>
+                <h2>📊 Financial Dossiers</h2>
+                <div class="player-summary-grid" id="master-ledger-cards"></div>
+            </div>
+
+            <div id="tab-board" class="tab-view">
+                <h1>🗺️ Real Estate & Deed Register</h1>
+                <div class="subtitle">Use <strong>Quick Buy</strong> to deduct the deed price directly from a player's Digital Bank Vault, or use <strong>Manual Transfer</strong> to assign/trade deeds without changing vault balances. Uninsured storm hits flip deeds and strip buildings.</div>
+                <div id="properties-board-container"></div>
+            </div>
+
+            <div id="tab-market" class="tab-view">
+                <h1>📈 Markets & Portfolios</h1>
+                <div class="subtitle">Buy and sell at locked round prices. All players' buys and sells this round are pooled together and only affect prices when you click <strong>End Turn / Roll Global Game Events</strong>. Being the sole holder of a coin gives that coin a slight upward boost next round.</div>
+
+                <div class="market-toolbar">
+                    <div style="display:flex; align-items:center; gap:12px; flex:1; min-width:250px;">
+                        <label style="margin:0; white-space:nowrap; color:#fff; font-weight:700;">Active Trader:</label>
+                        <select id="market-active-player" onchange="renderMarketTab()" style="max-width:280px;"></select>
+                    </div>
+                    <div id="active-trader-summary" style="font-size:13px; color:#a0a0b0;">
+                        Register a player in the Player Roster to trade assets.
+                    </div>
+                </div>
+
+                <!-- MONOPOLY S&P 500 MAJOR INDEX -->
+                <div class="card border-sp500" id="sp500-container"></div>
+
+                <!-- 8 BOARD SECTOR STOCKS -->
+                <h2 style="margin-top:25px; margin-bottom:12px;">🏛️ Board Sector Stocks (Business-Backed)</h2>
+                <div class="market-grid" id="sector-stocks-grid"></div>
+
+                <!-- 8 INDEPENDENT CRYPTO COINS -->
+                <h2 style="margin-top:25px; margin-bottom:12px;">🚀 Independent Crypto Coins (High-Volatility • Solo Holder Bonus)</h2>
+                <div class="market-grid" id="crypto-coins-grid"></div>
+            </div>
+
+            <div id="tab-economy" class="tab-view">
+                <h1>⚖️ Macroeconomic Cycle</h1>
+                <div class="subtitle">Controlled via Master Button (20% natural shift chance). Rounds to nearest whole dollar values.</div>
+                
+                <div class="card border-economy">
+                    <div class="card-header">Current Economic State</div>
+                    <div class="metric-container">
+                        <div class="metric-box" style="background: #2a2a40;">
+                            <div class="metric-lbl">Pass GO Salary</div>
+                            <div class="metric-val" id="econ-pass-go" style="color: #4CAF50;">$200</div>
+                        </div>
+                        <div class="metric-box" style="background: #2a2a40; margin-left: 10px;">
+                            <div class="metric-lbl">Rent / Cost Modifier</div>
+                            <div class="metric-val" id="econ-modifier">Standard</div>
+                        </div>
+                    </div>
+                    <p style="color:#a0a0b0; font-size:14px; background:#1c1c2b; padding:15px; border-radius:8px;">
+                        <strong>Dynamic Synchronization Engine Active:</strong> Property rent calculations inside the "Board Properties" dashboard automatically scale with both the macroeconomic modifier above and each color group's live sector stock performance.
+                    </p>
+                </div>
+            </div>
+
+            <div id="tab-centralbank" class="tab-view">
+                <h1>🏦 Central Bank & Digital Vault</h1>
+                <div class="subtitle">Keep your physical paper cash on the board for fun, and store overflow funds, stock/crypto payouts, and auto-paid insurance ($5/deed) in each player's Digital Vault.</div>
+
+                <!-- PLAYER DIGITAL VAULT SECTION -->
+                <div class="card border-vault">
+                    <div class="card-header">
+                        <span>🔐 Player Digital Vaults (Paper-to-Digital Reserve)</span>
+                        <span style="font-size:12px; color:#8a8a9e; font-weight:normal;">Auto-receives stock/crypto sales & pays for Quick Buy deeds & insurance</span>
+                    </div>
+                    <div class="vault-grid" id="vault-players-grid"></div>
+                </div>
+
+                <!-- CENTRAL BANK LOANS SECTION -->
+                <div class="grid-2">
+                    <div class="col" style="width: 35%;">
+                        <div class="card border-bank">
+                            <div class="card-header">Issue Loan</div>
+                            <div class="form-group"><select id="loan-player-select"></select></div>
+                            <div class="form-group"><input type="number" id="loan-amount-input" value="500" step="50"></div>
+                            <button class="btn-primary" style="width: 100%;" onclick="issueBankLoan()">Disburse Funds</button>
+                        </div>
+                    </div>
+                    <div class="col" style="width: 65%;">
+                        <div class="card">
+                            <div class="card-header">Active Debtors</div>
+                            <table id="loans-ledger-table">
+                                <thead><tr><th>Debtor</th><th>Owes</th><th>Actions</th></tr></thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="game-over-overlay">
+        <div class="recap-container">
+            <div class="recap-header">
+                <h1 style="color: #4CAF50; font-size: 36px; margin: 0 0 10px 0;">🏆 Financial Audit Report</h1>
+                <p style="color: #8a8a9e; margin: 0; font-size: 16px;">The session has concluded. Final analysis of portfolios, vault reserves, debt indices, and title holdings compiled below.</p>
+            </div>
+
+            <div class="recap-grid" id="analytics-cards-insertion-point"></div>
+
+            <div style="text-align: center; border-top: 2px dashed #3d3d5c; padding-top: 30px;">
+                <p style="color: #8a8a9e; font-size: 13px; margin-bottom: 15px;">Warning: Resetting clears all records, registers, property files, and logs permanently.</p>
+                <button class="btn-danger" style="padding: 16px 32px; font-size: 16px; font-weight: bold; box-shadow: 0 4px 15px rgba(244,67,54,0.4);" onclick="resetEntireSystemPipeline()">🔄 Wipe Board Data & Restart System</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const MAX_SAFE_VALUE = 1000000000;
+        let players = [];
+        let currentEconShift = 0; 
+        let currentPassGo = 200;
+        let roundNumber = 0;
+
+        // Tracks pending net trade volume for the current round (settled only when advancing round)
+        let pendingRoundNetFlow = {}; // { assetId: netSharesBoughtMinusSold }
+
+        // Tracks 10-round disaster window state
+        let blockTargetChance = Math.floor(Math.random() * 100) + 1; // 1..100%
+        let blockDisasterHappened = false;
+
+        function clampMoney(val) {
+            if (!Number.isFinite(val)) return MAX_SAFE_VALUE;
+            return Math.min(MAX_SAFE_VALUE, Math.max(0, Math.round(val)));
+        }
+
+        function clampPrice(val, minVal = 2) {
+            if (!Number.isFinite(val)) return MAX_SAFE_VALUE;
+            return Math.min(MAX_SAFE_VALUE, Math.max(minVal, Math.round(val)));
+        }
+
+        // ==========================================
+        // EXPANDED STOCKS & CRYPTO REGISTRIES
+        // ==========================================
+        const defaultSectorStocks = [
+            { id: "stk_purple", name: "Baltic Logistics Corp.", ticker: "BLTC", group: "Purple", colorLabel: "Purple", hex: "#7B1FA2", basePrice: 60, price: 60, history: [60], lastChangePct: 0 },
+            { id: "stk_lightblue", name: "Oriental Rail & Air", ticker: "ORNT", group: "Light Blue", colorLabel: "Light Blue", hex: "#87CEEB", basePrice: 80, price: 80, history: [80], lastChangePct: 0 },
+            { id: "stk_pink", name: "St. Charles Media", ticker: "STCM", group: "Pink", colorLabel: "Pink", hex: "#FF69B4", basePrice: 100, price: 100, history: [100], lastChangePct: 0 },
+            { id: "stk_orange", name: "New York Commerce", ticker: "NYCM", group: "Orange", colorLabel: "Orange", hex: "#FF9800", basePrice: 120, price: 120, history: [120], lastChangePct: 0 },
+            { id: "stk_red", name: "Illinois Steel & Heavy", ticker: "ILSH", group: "Red", colorLabel: "Red", hex: "#F44336", basePrice: 140, price: 140, history: [140], lastChangePct: 0 },
+            { id: "stk_yellow", name: "Atlantic Hospitality", ticker: "ATLH", group: "Yellow", colorLabel: "Yellow", hex: "#FFEB3B", basePrice: 160, price: 160, history: [160], lastChangePct: 0 },
+            { id: "stk_green", name: "Pacific Tech Holdings", ticker: "PACT", group: "Green", colorLabel: "Green", hex: "#4CAF50", basePrice: 180, price: 180, history: [180], lastChangePct: 0 },
+            { id: "stk_darkblue", name: "Boardwalk Luxury Resorts", ticker: "BWLR", group: "Dark Blue", colorLabel: "Dark Blue", hex: "#3f51b5", basePrice: 200, price: 200, history: [200], lastChangePct: 0 }
+        ];
+
+        const defaultCryptoCoins = [
+            { id: "cry_purple", name: "Purple Coin", ticker: "PRPL", hex: "#7B1FA2", price: 25, history: [25], lastChangePct: 0 },
+            { id: "cry_lightblue", name: "SkyBlue Token", ticker: "SKYT", hex: "#87CEEB", price: 40, history: [40], lastChangePct: 0 },
+            { id: "cry_pink", name: "Magenta Cash", ticker: "MGNT", hex: "#FF69B4", price: 55, history: [55], lastChangePct: 0 },
+            { id: "cry_orange", name: "Tangerine Chain", ticker: "TNGX", hex: "#FF9800", price: 75, history: [75], lastChangePct: 0 },
+            { id: "cry_red", name: "Crimson Protocol", ticker: "CRMS", hex: "#F44336", price: 90, history: [90], lastChangePct: 0 },
+            { id: "cry_yellow", name: "Solaris Coin", ticker: "SLRS", hex: "#FFEB3B", price: 110, history: [110], lastChangePct: 0 },
+            { id: "cry_green", name: "Emerald DeFi", ticker: "EMLD", hex: "#4CAF50", price: 135, history: [135], lastChangePct: 0 },
+            { id: "cry_darkblue", name: "Sapphire Prime", ticker: "SPHR", hex: "#3f51b5", price: 160, history: [160], lastChangePct: 0 }
+        ];
+
+        let sectorStocks = JSON.parse(JSON.stringify(defaultSectorStocks));
+        let cryptoCoins = JSON.parse(JSON.stringify(defaultCryptoCoins));
+        let sp500Stock = {
+            id: "stk_sp500",
+            name: "Monopoly S&P 500 Composite",
+            ticker: "MSP500",
+            price: 130,
+            history: [130],
+            lastChangePct: 0
+        };
+
+        function computeSP500Price() {
+            const sum = sectorStocks.reduce((acc, s) => acc + s.price, 0);
+            return clampPrice(sum / sectorStocks.length, 5);
+        }
+        sp500Stock.price = computeSP500Price();
+        sp500Stock.history = [sp500Stock.price];
+
+        const defaultPropertiesArray = [
+            { id:"prop_med", name:"Mediterranean Ave", group:"Purple", hex:"#7B1FA2", type:"street", price:60, houses:0, owner:"", insured:false, flipped:false, rentSchedule:[2,10,30,90,160,250] },
+            { id:"prop_bal", name:"Baltic Ave", group:"Purple", hex:"#7B1FA2", type:"street", price:60, houses:0, owner:"", insured:false, flipped:false, rentSchedule:[4,20,60,180,320,450] },
+            { id:"prop_ori", name:"Oriental Ave", group:"Light Blue", hex:"#87CEEB", type:"street", price:100, houses:0, owner:"", insured:false, flipped:false, rentSchedule:[6,30,90,270,400,550] },
+            { id:"prop_ver", name:"Vermont Ave", group:"Light Blue", hex:"#87CEEB", type:"street", price:100, houses:0, owner:"", insured:false, flipped:false, rentSchedule:[6,30,90,270,400,550] },
+            { id:"prop_con", name:"Connecticut Ave", group:"Light Blue", hex:"#87CEEB", type:"street", price:120, houses:0, owner:"", insured:false, flipped:false, rentSchedule:[8,40,100,300,450,600] },
+            { id:"prop_stc", name:"St. Charles Place", group:"Pink", hex:"#FF69B4", type:"street", price:140, houses:0, owner:"", insured:false, flipped:false, rentSchedule:[10,50,150,450,625,750] },
+            { id:"prop_sta", name:"States Ave", group:"Pink", hex:"#FF69B4", type:"street", price:140, houses:0, owner:"", insured:false, flipped:false, rentSchedule:[10,50,150,450,625,750] },
+            { id:"prop_vir", name:"Virginia Ave", group:"Pink", hex:"#FF69B4", type:"street", price:160, houses:0, owner:"", insured:false, flipped:false, rentSchedule:[12,60,180,500,700,900] },
+            { id:"prop_stj", name:"St. James Place", group:"Orange", hex:"#FF9800", type:"street", price:180, houses:0, owner:"", insured:false, flipped:false, rentSchedule:[14,70,200,550,750,950] },
+            { id:"prop_ten", name:"Tennessee Ave", group:"Orange", hex:"#FF9800", type:"street", price:180, houses:0, owner:"", insured:false, flipped:false, rentSchedule:[14,70,200,550,750,950] },
+            { id:"prop_ny", name:"New York Ave", group:"Orange", hex:"#FF9800", type:"street", price:200, houses:0, owner:"", insured:false, flipped:false, rentSchedule:[16,80,220,600,800,1000] },
+            { id:"prop_ken", name:"Kentucky Ave", group:"Red", hex:"#F44336", type:"street", price:220, houses:0, owner:"", insured:false, flipped:false, rentSchedule:[18,90,250,700,875,1050] },
+            { id:"prop_ind", name:"Indiana Ave", group:"Red", hex:"#F44336", type:"street", price:220, houses:0, owner:"", insured:false, flipped:false, rentSchedule:[18,90,250,700,875,1050] },
+            { id:"prop_ill", name:"Illinois Ave", group:"Red", hex:"#F44336", type:"street", price:240, houses:0, owner:"", insured:false, flipped:false, rentSchedule:[20,100,300,750,925,1100] },
+            { id:"prop_atl", name:"Atlantic Ave", group:"Yellow", hex:"#FFEB3B", type:"street", price:260, houses:0, owner:"", insured:false, flipped:false, rentSchedule:[22,110,330,800,975,1150] },
+            { id:"prop_ven", name:"Ventnor Ave", group:"Yellow", hex:"#FFEB3B", type:"street", price:260, houses:0, owner:"", insured:false, flipped:false, rentSchedule:[22,110,330,800,975,1150] },
+            { id:"prop_mar", name:"Marvin Gardens", group:"Yellow", hex:"#FFEB3B", type:"street", price:280, houses:0, owner:"", insured:false, flipped:false, rentSchedule:[24,120,360,850,1025,1200] },
+            { id:"prop_pac", name:"Pacific Ave", group:"Green", hex:"#4CAF50", type:"street", price:300, houses:0, owner:"", insured:false, flipped:false, rentSchedule:[26,130,390,900,1100,1275] },
+            { id:"prop_nc", name:"North Carolina Ave", group:"Green", hex:"#4CAF50", type:"street", price:300, houses:0, owner:"", insured:false, flipped:false, rentSchedule:[26,130,390,900,1100,1275] },
+            { id:"prop_pa", name:"Pennsylvania Ave", group:"Green", hex:"#4CAF50", type:"street", price:320, houses:0, owner:"", insured:false, flipped:false, rentSchedule:[28,150,450,1000,1200,1400] },
+            { id:"prop_pk", name:"Park Place", group:"Dark Blue", hex:"#3f51b5", type:"street", price:350, houses:0, owner:"", insured:false, flipped:false, rentSchedule:[35,175,500,1100,1300,1500] },
+            { id:"prop_bw", name:"Boardwalk", group:"Dark Blue", hex:"#3f51b5", type:"street", price:400, houses:0, owner:"", insured:false, flipped:false, rentSchedule:[50,200,600,1400,1700,2000] },
+            { id:"prop_rr_reading", name:"Reading Railroad", group:"Railroads", hex:"#2f2f2f", type:"railroad", price:200, owner:"", insured:false, flipped:false },
+            { id:"prop_rr_penn", name:"Pennsylvania Railroad", group:"Railroads", hex:"#2f2f2f", type:"railroad", price:200, owner:"", insured:false, flipped:false },
+            { id:"prop_rr_bo", name:"B. & O. Railroad", group:"Railroads", hex:"#2f2f2f", type:"railroad", price:200, owner:"", insured:false, flipped:false },
+            { id:"prop_rr_short", name:"Short Line Railroad", group:"Railroads", hex:"#2f2f2f", type:"railroad", price:200, owner:"", insured:false, flipped:false },
+            { id:"prop_ut_electric", name:"Electric Company", group:"Utilities", hex:"#666", type:"utility", price:150, owner:"", insured:false, flipped:false },
+            { id:"prop_ut_water", name:"Water Works", group:"Utilities", hex:"#666", type:"utility", price:150, owner:"", insured:false, flipped:false }
+        ];
+
+        let propertyDatabase = JSON.parse(JSON.stringify(defaultPropertiesArray));
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-view').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            const eventMap = { 'tab-master':0, 'tab-setup':1, 'tab-board':2, 'tab-market':3, 'tab-economy':4, 'tab-centralbank':5 };
+            document.querySelectorAll('.nav-item')[eventMap[tabId]].classList.add('active');
+            refreshAllViews();
+        }
+
+        // ==========================================
+        // PLAYER REGISTRATION & PORTFOLIO HELPERS
+        // ==========================================
+        function registerPlayer() {
+            const input = document.getElementById('player-name-input');
+            const name = input.value.trim();
+            if (!name) return;
+
+            const newPlayer = {
+                id: 'pl_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+                name: name,
+                vaultBalance: 0,
+                stocks: {},
+                crypto: {},
+                loanPrincipal: 0
+            };
+
+            players.push(newPlayer);
+            input.value = '';
+            refreshAllViews();
+        }
+
+        function removePlayer(playerId) {
+            if (!confirm("Remove this player from the session?")) return;
+            players = players.filter(p => p.id !== playerId);
+            propertyDatabase.forEach(p => {
+                if (p.owner === playerId) {
+                    p.owner = "";
+                    p.houses = 0;
+                    p.insured = false;
+                }
+            });
+            refreshAllViews();
+        }
+
+        function getPlayerStockTotal(player) {
+            let total = (player.stocks[sp500Stock.id] || 0) * sp500Stock.price;
+            sectorStocks.forEach(s => {
+                total += (player.stocks[s.id] || 0) * s.price;
+            });
+            return clampMoney(total);
+        }
+
+        function getPlayerCryptoTotal(player) {
+            let total = 0;
+            cryptoCoins.forEach(c => {
+                total += (player.crypto[c.id] || 0) * c.price;
+            });
+            return clampMoney(total);
+        }
+
+        // Returns the sole owning player if exactly one player holds >0 of this coin, else null
+        function getSoloCoinHolder(coinId) {
+            const holders = players.filter(p => (p.crypto[coinId] || 0) > 0);
+            return holders.length === 1 ? holders[0] : null;
+        }
+
+        // ==========================================
+        // VAULT CASH DEPOSIT & WITHDRAWAL SYSTEM
+        // ==========================================
+        function depositToVault(playerId, fixedAmount = null) {
+            const player = players.find(p => p.id === playerId);
+            if (!player) return;
+
+            let amount = fixedAmount;
+            if (amount === null) {
+                const input = document.getElementById(`vault-amt-${playerId}`);
+                amount = parseInt(input ? input.value : 0, 10);
+            }
+            if (isNaN(amount) || amount <= 0) {
+                alert("Enter a valid dollar amount to deposit into the vault.");
+                return;
+            }
+
+            player.vaultBalance = clampMoney(player.vaultBalance + amount);
+            refreshAllViews();
+        }
+
+        function withdrawFromVaultToCash(playerId) {
+            const player = players.find(p => p.id === playerId);
+            if (!player) return;
+
+            const input = document.getElementById(`vault-amt-${playerId}`);
+            const amount = parseInt(input ? input.value : 0, 10);
+            if (isNaN(amount) || amount <= 0) {
+                alert("Enter a valid dollar amount to withdraw as paper cash.");
+                return;
+            }
+            if (amount > player.vaultBalance) {
+                alert(`❌ Insufficient Vault funds! ${player.name} only has $${player.vaultBalance} in their Digital Vault.`);
+                return;
+            }
+
+            player.vaultBalance = clampMoney(player.vaultBalance - amount);
+            alert(`💵 Cash Withdrawal Approved!\n\nBanker: Hand $${amount} in paper money to ${player.name}.\nRemaining Vault Balance: $${player.vaultBalance}`);
+            refreshAllViews();
+        }
+
+        // ==========================================
+        // CUSTOM QUANTITY, BUY MAX & SELL ALL TRADING
+        // (NO MID-ROUND PRICE NUDGING — POOLED UNTIL NEXT ROUND)
+        // ==========================================
+        function recordPendingFlow(assetId, delta) {
+            const current = pendingRoundNetFlow[assetId] || 0;
+            pendingRoundNetFlow[assetId] = Math.max(-10000, Math.min(10000, current + delta));
+        }
+
+        function executeCustomTrade(type, assetId, action) {
+            const select = document.getElementById('market-active-player');
+            const playerId = select ? select.value : "";
+            const player = players.find(p => p.id === playerId);
+            if (!player) {
+                alert("Please register and select a player first!");
+                return;
+            }
+
+            let assetObj = null;
+            if (type === 'stock') {
+                assetObj = assetId === sp500Stock.id ? sp500Stock : sectorStocks.find(s => s.id === assetId);
+            } else {
+                assetObj = cryptoCoins.find(c => c.id === assetId);
+            }
+            if (!assetObj || !Number.isFinite(assetObj.price) || assetObj.price <= 0) return;
+
+            const currentOwned = type === 'stock'
+                ? (player.stocks[assetId] || 0)
+                : (player.crypto[assetId] || 0);
+
+            if (action === 'buy_max') {
+                const maxAffordable = Math.floor(player.vaultBalance / assetObj.price);
+                if (maxAffordable <= 0) {
+                    alert(`❌ Insufficient Digital Vault Balance!\n\n${assetObj.ticker} costs $${assetObj.price} per unit, and ${player.name} has $${player.vaultBalance} in their Digital Vault.`);
+                    return;
+                }
+
+                const totalCost = clampMoney(maxAffordable * assetObj.price);
+                player.vaultBalance = clampMoney(player.vaultBalance - totalCost);
+                if (type === 'stock') {
+                    player.stocks[assetId] = Math.min(MAX_SAFE_VALUE, currentOwned + maxAffordable);
+                } else {
+                    player.crypto[assetId] = Math.min(MAX_SAFE_VALUE, currentOwned + maxAffordable);
+                }
+                recordPendingFlow(assetId, maxAffordable);
+                refreshAllViews();
+                return;
+            }
+
+            let qty = 0;
+            if (action === 'sell_all') {
+                qty = currentOwned;
+                if (qty <= 0) {
+                    alert(`${player.name} doesn't own any ${assetObj.ticker} to sell.`);
+                    return;
+                }
+            } else {
+                const qtyInput = document.getElementById(`qty-${assetId}`);
+                qty = parseInt(qtyInput ? qtyInput.value : 1, 10);
+                if (isNaN(qty) || qty <= 0) {
+                    alert("Please enter a valid number of shares/coins (1 or more).");
+                    return;
+                }
+            }
+
+            if (action === 'buy') {
+                const totalCost = clampMoney(qty * assetObj.price);
+                if (player.vaultBalance < totalCost) {
+                    alert(`❌ Insufficient Digital Vault Balance!\n\nCost for ${qty} ${assetObj.ticker}: $${totalCost}\n${player.name}'s Vault Balance: $${player.vaultBalance}\n\nDeposit paper money into ${player.name}'s Digital Vault in the Central Bank tab first.`);
+                    return;
+                }
+
+                player.vaultBalance = clampMoney(player.vaultBalance - totalCost);
+                if (type === 'stock') {
+                    player.stocks[assetId] = Math.min(MAX_SAFE_VALUE, currentOwned + qty);
+                } else {
+                    player.crypto[assetId] = Math.min(MAX_SAFE_VALUE, currentOwned + qty);
+                }
+                recordPendingFlow(assetId, qty);
+            } else if (action === 'sell' || action === 'sell_all') {
+                if (currentOwned <= 0) {
+                    alert(`${player.name} doesn't own any ${assetObj.ticker} to sell.`);
+                    return;
+                }
+                const actualSellQty = action === 'sell_all' ? currentOwned : Math.min(qty, currentOwned);
+                const payout = clampMoney(actualSellQty * assetObj.price);
+
+                if (type === 'stock') {
+                    player.stocks[assetId] = Math.max(0, currentOwned - actualSellQty);
+                } else {
+                    player.crypto[assetId] = Math.max(0, currentOwned - actualSellQty);
+                }
+
+                player.vaultBalance = clampMoney(player.vaultBalance + payout);
+                recordPendingFlow(assetId, -actualSellQty);
+            }
+
+            refreshAllViews();
+        }
+
+        // ==========================================
+        // PROPERTY & RENT ENGINE
+        // ==========================================
+        function getStockRentModifier(groupName) {
+            const stk = sectorStocks.find(s => s.group === groupName);
+            if (!stk || !stk.basePrice) return 0;
+            const stockGrowthRatio = (stk.price - stk.basePrice) / stk.basePrice;
+            const rawMod = stockGrowthRatio * 0.25;
+            return Math.max(-0.15, Math.min(0.35, rawMod));
+        }
+
+        function calculateCurrentRent(prop) {
+            let baseRent = 0;
+            if (prop.type === "street") {
+                baseRent = prop.rentSchedule[prop.houses];
+                if (prop.houses === 0 && prop.owner !== "") {
+                    const groupProps = propertyDatabase.filter(p => p.group === prop.group);
+                    const allOwnedBySame = groupProps.every(p => p.owner === prop.owner);
+                    if (allOwnedBySame) baseRent *= 2;
+                }
+            } else if (prop.type === "railroad") {
+                if (prop.owner === "") return 0;
+                const count = propertyDatabase.filter(p => p.group === "Railroads" && p.owner === prop.owner).length;
+                baseRent = [0, 25, 50, 100, 200][count] || 25;
+            } else if (prop.type === "utility") {
+                if (prop.owner === "") return 0;
+                const count = propertyDatabase.filter(p => p.group === "Utilities" && p.owner === prop.owner).length;
+                return count === 2 ? "10x Dice Roll" : "4x Dice Roll";
+            }
+
+            const econMultiplier = 1 + (currentEconShift / 100);
+            const stockMultiplier = 1 + getStockRentModifier(prop.group);
+            let modifiedRent = baseRent * econMultiplier * stockMultiplier;
+            return Math.max(1, Math.round(modifiedRent));
+        }
+
+        function buyPropertyFromVault(propId) {
+            const prop = propertyDatabase.find(p => p.id === propId);
+            const buyerSelect = document.getElementById(`buy-select-${propId}`);
+            const buyerId = buyerSelect ? buyerSelect.value : "";
+            const player = players.find(p => p.id === buyerId);
+
+            if (!prop) return;
+            if (!player) {
+                alert("Please register and select a player to buy this property!");
+                return;
+            }
+            if (player.vaultBalance < prop.price) {
+                alert(`❌ Insufficient Digital Vault Balance!\n\n${prop.name} costs $${prop.price}.\n${player.name} only has $${player.vaultBalance} in their Digital Vault.`);
+                return;
+            }
+
+            player.vaultBalance = clampMoney(player.vaultBalance - prop.price);
+            prop.owner = player.id;
+            prop.flipped = false;
+            refreshAllViews();
+        }
+
+        function setPropertyOwner(propId, newOwnerId) {
+            const prop = propertyDatabase.find(p => p.id === propId);
+            if (!prop) return;
+            prop.owner = newOwnerId;
+            if (newOwnerId !== "") {
+                prop.flipped = false;
+            } else {
+                prop.houses = 0;
+                prop.insured = false;
+            }
+            refreshAllViews();
+        }
+
+        function changeHouses(propId, delta) {
+            const prop = propertyDatabase.find(p => p.id === propId);
+            if (!prop || prop.type !== "street" || prop.owner === "") return;
+            prop.houses = Math.min(5, Math.max(0, prop.houses + delta));
+            refreshAllViews();
+        }
+
+        function toggleInsurance(propId) {
+            const prop = propertyDatabase.find(p => p.id === propId);
+            if (!prop || prop.owner === "") return;
+            prop.insured = !prop.insured;
+            refreshAllViews();
+        }
+
+        // ==========================================
+        // CENTRAL BANK LOANS
+        // ==========================================
+        function issueBankLoan() {
+            const playerId = document.getElementById('loan-player-select').value;
+            const amount = parseInt(document.getElementById('loan-amount-input').value, 10);
+            const player = players.find(p => p.id === playerId);
+            if (!player || isNaN(amount) || amount <= 0) return;
+
+            player.loanPrincipal = clampMoney(player.loanPrincipal + amount);
+            refreshAllViews();
+        }
+
+        function payOffLoan(playerId, amount) {
+            const player = players.find(p => p.id === playerId);
+            if (!player) return;
+            player.loanPrincipal = clampMoney(player.loanPrincipal - amount);
+            refreshAllViews();
+        }
+
+        // ==========================================
+        // MASTER ROUND EXECUTION ENGINE
+        // ==========================================
+        function pickStormGroups() {
+            const allGroups = ["Purple", "Light Blue", "Pink", "Orange", "Red", "Yellow", "Green", "Dark Blue"];
+            const shuffled = [...allGroups].sort(() => Math.random() - 0.5);
+
+            let count = 1;
+            if (Math.random() < 0.50) {
+                count = 2;
+                if (Math.random() < 0.15) {
+                    count = 3;
+                }
+            }
+            return shuffled.slice(0, count);
+        }
+
+        function executeMasterRound() {
+            if (roundNumber % 10 === 0) {
+                blockTargetChance = Math.floor(Math.random() * 100) + 1;
+                blockDisasterHappened = false;
+            }
+
+            roundNumber++;
+            const posInBlock = ((roundNumber - 1) % 10) + 1;
+            const roundFlowSnapshot = { ...pendingRoundNetFlow };
+            pendingRoundNetFlow = {};
+
+            let logHTML = `<div class="log-entry"><h3>Round ${roundNumber} Summary <span style="font-size:12px; color:#8a8a9e; font-weight:normal;">(10-Round Window ${Math.ceil(roundNumber/10)} • Roll ${posInBlock}/10 • Block Odds: ${blockTargetChance}%)</span></h3><ul>`;
+
+            // 1. Check for Disaster First
+            let disasterZones = [];
+            let disasterLogLines = [];
+
+            const rollForBlock = (Math.random() * 100) < blockTargetChance;
+            const baseTwentyPct = Math.random() < 0.20;
+            const mustTriggerForTenRoundRule = (posInBlock === 10 && !blockDisasterHappened);
+            const stormTriggered = mustTriggerForTenRoundRule || (baseTwentyPct && rollForBlock) || (posInBlock >= 8 && !blockDisasterHappened && Math.random() < 0.35);
+
+            if (stormTriggered) {
+                blockDisasterHappened = true;
+                disasterZones = pickStormGroups();
+                const stormNames = ["🌊 Flash Flood", "🌋 Earthquake", "🌀 Hurricane", "🌪️ Tornado Mega-Strike", "⛈️ Supercell Storm"];
+                const stormName = stormNames[Math.floor(Math.random() * stormNames.length)];
+
+                disasterLogLines.push(`<li class="alert-disaster"><strong>🚨 STORM STRIKE (${disasterZones.length} Color${disasterZones.length > 1 ? 's' : ''}):</strong> A ${stormName} hit <strong>${disasterZones.join(', ')}</strong>!</li>`);
+
+                let anyEffect = false;
+                propertyDatabase.forEach(p => {
+                    if (disasterZones.includes(p.group) && p.owner !== "") {
+                        const playerObj = players.find(pl => pl.id === p.owner);
+                        const pName = playerObj ? playerObj.name : "Unknown";
+                        anyEffect = true;
+
+                        if (p.insured) {
+                            disasterLogLines.push(`<li style="color:#00BCD4; margin-left:15px;">🛡️ <strong>${p.name}</strong> (${pName}) is INSURED — property deed, houses, and hotel are completely safe!</li>`);
+                        } else {
+                            const hadBuildings = p.houses > 0;
+                            const bldgText = p.houses === 5 ? 'Hotel' : (p.houses > 0 ? `${p.houses} House(s)` : 'no buildings');
+                            p.houses = 0;
+                            p.owner = "";
+                            p.flipped = true;
+                            disasterLogLines.push(`<li style="color:#f44336; margin-left:15px;">💥 <strong>${p.name}</strong> (${pName}) was UNINSURED! ${hadBuildings ? `Removed ${bldgText} and ` : ''}<strong>flipped the deed card over</strong> — must be rebought & rebuilt!</li>`);
+                        }
+                    }
+                });
+                if (!anyEffect) {
+                    disasterLogLines.push(`<li style="margin-left:15px; color:#8a8a9e;">No player-owned properties were inside ${disasterZones.join(', ')}.</li>`);
+                }
+            }
+
+            // 2. Settle Pooled Net Trade Flow & Update 8 Sector Stocks (NO solo-holder bonus on stocks)
+            let bestStock = null;
+            let worstStock = null;
+
+            sectorStocks.forEach(stk => {
+                const oldPrice = stk.price;
+                const netShares = roundFlowSnapshot[stk.id] || 0;
+                const groupProps = propertyDatabase.filter(p => p.group === stk.group);
+                const ownedCount = groupProps.filter(p => p.owner !== "").length;
+                const totalHouses = groupProps.reduce((sum, p) => sum + p.houses, 0);
+                const isMonopoly = ownedCount === groupProps.length && groupProps.every(p => p.owner !== "" && p.owner === groupProps[0].owner);
+
+                const boundedFlow = Math.max(-15, Math.min(15, netShares));
+                const tradePressure = boundedFlow * 0.012;
+
+                let drift = (Math.random() * 0.13) - 0.04;
+                drift += ownedCount * 0.015;
+                drift += totalHouses * 0.012;
+                if (isMonopoly) drift += 0.04;
+                drift += tradePressure;
+                drift += (currentEconShift / 100) * 0.15;
+                if (disasterZones.includes(stk.group)) {
+                    drift -= 0.12;
+                }
+
+                const newPrice = clampPrice(oldPrice * (1 + drift), 5);
+                stk.price = newPrice;
+                stk.lastChangePct = oldPrice > 0 ? ((newPrice - oldPrice) / oldPrice) * 100 : 0;
+                stk.history.push(newPrice);
+                if (stk.history.length > 20) stk.history.shift();
+
+                if (!bestStock || stk.lastChangePct > bestStock.lastChangePct) bestStock = stk;
+                if (!worstStock || stk.lastChangePct < worstStock.lastChangePct) worstStock = stk;
+            });
+
+            // 3. Update Monopoly S&P 500 Composite
+            const oldSP = sp500Stock.price;
+            const spFlow = Math.max(-15, Math.min(15, roundFlowSnapshot[sp500Stock.id] || 0));
+            const newSP = clampPrice(computeSP500Price() * (1 + spFlow * 0.01), 5);
+            sp500Stock.price = newSP;
+            sp500Stock.lastChangePct = oldSP > 0 ? ((newSP - oldSP) / oldSP) * 100 : 0;
+            sp500Stock.history.push(newSP);
+            if (sp500Stock.history.length > 20) sp500Stock.history.shift();
+
+            // 4. Settle Pooled Crypto Trade Flow & Update 8 Independent Crypto Coins (WITH Solo-Holder Upward Boost)
+            let bestCoin = null;
+            let worstCoin = null;
+            let soloBoostedCoins = [];
+
+            cryptoCoins.forEach(coin => {
+                const oldPrice = coin.price;
+                const netCoins = roundFlowSnapshot[coin.id] || 0;
+                const boundedCoinFlow = Math.max(-15, Math.min(15, netCoins));
+                const coinFlowDrift = boundedCoinFlow * 0.015;
+
+                // Check if only ONE player holds this coin
+                const soloHolder = getSoloCoinHolder(coin.id);
+                const soloBonusDrift = soloHolder ? 0.08 : 0;
+                if (soloHolder) {
+                    soloBoostedCoins.push(`${coin.ticker} (${soloHolder.name})`);
+                }
+
+                const swing = (Math.random() * 0.70) - 0.22 + coinFlowDrift + soloBonusDrift;
+                const newPrice = clampPrice(oldPrice * (1 + swing), 2);
+                coin.price = newPrice;
+                coin.lastChangePct = oldPrice > 0 ? ((newPrice - oldPrice) / oldPrice) * 100 : 0;
+                coin.history.push(newPrice);
+                if (coin.history.length > 20) coin.history.shift();
+
+                if (!bestCoin || coin.lastChangePct > bestCoin.lastChangePct) bestCoin = coin;
+                if (!worstCoin || coin.lastChangePct < worstCoin.lastChangePct) worstCoin = coin;
+            });
+
+            const totalSettledFlow = Object.values(roundFlowSnapshot).reduce((acc, v) => acc + v, 0);
+            const flowSummary = totalSettledFlow === 0 ? 'Neutral (0 net)' : `${totalSettledFlow > 0 ? '+' : ''}${totalSettledFlow} net units settled`;
+
+            const spArrow = sp500Stock.lastChangePct >= 0 ? '▲' : '▼';
+            logHTML += `<li><strong>📈 Stock Market (${flowSummary}):</strong> Monopoly S&P 500 at <strong>$${sp500Stock.price}</strong> (${spArrow} ${sp500Stock.lastChangePct.toFixed(1)}%). Top Sector: <em>${bestStock.ticker}</em> (${bestStock.lastChangePct >= 0 ? '+' : ''}${bestStock.lastChangePct.toFixed(1)}%).</li>`;
+            const soloNote = soloBoostedCoins.length > 0 ? ` | Solo Coin Boost: <em>${soloBoostedCoins.join(', ')}</em>` : '';
+            logHTML += `<li><strong>🚀 Crypto Markets:</strong> Top Mover: <em>${bestCoin.ticker}</em> ($${bestCoin.price}, ${bestCoin.lastChangePct >= 0 ? '+' : ''}${bestCoin.lastChangePct.toFixed(1)}%) | Lagging: <em>${worstCoin.ticker}</em> ($${worstCoin.price}, ${worstCoin.lastChangePct >= 0 ? '+' : ''}${worstCoin.lastChangePct.toFixed(1)}%)${soloNote}.</li>`;
+
+            // 5. Economy Shift (20% chance)
+            if (Math.random() < 0.20) {
+                const shifts = [-50, -40, -30, -20, -10, 0, 10, 20, 30, 40, 50];
+                currentEconShift = shifts[Math.floor(Math.random() * shifts.length)];
+                currentPassGo = 200 + (currentEconShift * 2);
+                
+                if (currentEconShift === 0) {
+                    logHTML += `<li class="alert-econ"><strong>⚖️ Economy Stabilized:</strong> Deeds reset to baseline values. Pass GO pays $200.</li>`;
+                } else {
+                    const sign = currentEconShift > 0 ? '+' : '';
+                    logHTML += `<li class="alert-econ"><strong>⚖️ Economy Shift!</strong> National rents altered by ${sign}${currentEconShift}%. All deed registries re-synced! Pass GO pays $${currentPassGo}.</li>`;
+                }
+            } else {
+                logHTML += `<li><strong>⚖️ Economy:</strong> Stable. Structural yields holding steady.</li>`;
+            }
+
+            if (disasterLogLines.length > 0) {
+                logHTML += disasterLogLines.join('');
+            }
+
+            // 6. Auto-Collect Casualty Insurance Billing ($5 per insured deed)
+            let insuranceLogs = [];
+            players.forEach(pl => {
+                const insuredCount = propertyDatabase.filter(p => p.owner === pl.id && p.insured).length;
+                if (insuredCount > 0) {
+                    const totalCost = insuredCount * 5;
+                    if (pl.vaultBalance >= totalCost) {
+                        pl.vaultBalance = clampMoney(pl.vaultBalance - totalCost);
+                        insuranceLogs.push(`<li style="color:#00BCD4; margin-left:15px;">✅ <strong>${pl.name}:</strong> Auto-collected <strong>$${totalCost}</strong> (${insuredCount} deeds × $5) from Digital Vault. Remaining Vault: $${pl.vaultBalance}.</li>`);
+                    } else {
+                        const paidFromVault = pl.vaultBalance;
+                        const paperOwed = totalCost - paidFromVault;
+                        pl.vaultBalance = 0;
+                        insuranceLogs.push(`<li style="color:#FF9800; margin-left:15px;">⚠️ <strong>${pl.name}:</strong> Total due: $${totalCost} (${insuredCount} deeds × $5). Auto-collected $${paidFromVault} from Vault — <strong style="color:#f44336; text-decoration:underline;">OWES BANKER $${paperOwed} IN PAPER MONEY!</strong></li>`);
+                    }
+                }
+            });
+            if (insuranceLogs.length > 0) {
+                logHTML += `<li style="color:#00BCD4;"><strong>🛡️ Casualty Insurance Auto-Collection ($5/deed):</strong></li>` + insuranceLogs.join('');
+            }
+
+            // 7. Central Bank Interest
+            let intTotal = 0;
+            players.forEach(p => { if (p.loanPrincipal > 0) intTotal += Math.ceil(p.loanPrincipal * 0.10); });
+            if (intTotal > 0) {
+                logHTML += `<li class="alert-bank"><strong>🏦 Central Bank Debt Interest:</strong> Banker automatic round collection due: $${intTotal}.</li>`;
+            }
+
+            logHTML += `</ul></div>`;
+            const logContainer = document.getElementById('master-log');
+            if (roundNumber === 1) logContainer.innerHTML = '';
+            logContainer.insertAdjacentHTML('afterbegin', logHTML);
+
+            refreshAllViews();
+        }
+
+        // ==========================================
+        // SVG SPARKLINE GRAPH GENERATOR
+        // ==========================================
+        function buildSparklineSVG(history, isPositive) {
+            const width = 260;
+            const height = 48;
+            const pad = 5;
+            const strokeColor = isPositive ? '#4CAF50' : '#f44336';
+            const fillColor = isPositive ? 'rgba(76, 175, 80, 0.15)' : 'rgba(244, 67, 54, 0.15)';
+
+            if (!history || history.length < 2) {
+                const yMid = height / 2;
+                return `
+                    <svg width="100%" height="${height}" viewBox="0 0 ${width} ${height}" preserveAspectRatio="none">
+                        <line x1="0" y1="${yMid}" x2="${width}" y2="${yMid}" stroke="#4CAF50" stroke-width="2" stroke-dasharray="4 4" />
+                    </svg>
+                `;
+            }
+
+            const min = Math.min(...history);
+            const max = Math.max(...history);
+            const range = (max - min) || 1;
+
+            const points = history.map((val, idx) => {
+                const x = pad + (idx / (history.length - 1)) * (width - pad * 2);
+                const y = (height - pad) - ((val - min) / range) * (height - pad * 2);
+                return `${x.toFixed(1)},${y.toFixed(1)}`;
+            });
+
+            const areaPoints = `${pad},${height} ${points.join(' ')} ${width - pad},${height}`;
+            const lastCoord = points[points.length - 1].split(',');
+
+            return `
+                <svg width="100%" height="${height}" viewBox="0 0 ${width} ${height}" preserveAspectRatio="none">
+                    <polygon points="${areaPoints}" fill="${fillColor}" />
+                    <polyline fill="none" stroke="${strokeColor}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${points.join(' ')}" />
+                    <circle cx="${lastCoord[0]}" cy="${lastCoord[1]}" r="3.5" fill="${strokeColor}" />
+                </svg>
+            `;
+        }
+
+        function formatTrendBadge(pct) {
+            if (!Number.isFinite(pct)) return `<span class="trend-flat">▶ 0.0%</span>`;
+            if (pct > 0.05) {
+                return `<span class="trend-up">▲ +${pct.toFixed(1)}%</span>`;
+            } else if (pct < -0.05) {
+                return `<span class="trend-down">▼ ${pct.toFixed(1)}%</span>`;
+            }
+            return `<span class="trend-flat">▶ 0.0%</span>`;
+        }
+
+        // ==========================================
+        // UI RENDERING PIPELINES
+        // ==========================================
+        function renderPlayerRoster() {
+            const container = document.getElementById('master-ledger-cards');
+            if (players.length === 0) {
+                container.innerHTML = `<div style="color:#8a8a9e; padding:20px; background:#222235; border-radius:10px;">No players registered yet. Add players above to begin tracking portfolios, vaults, and deeds.</div>`;
+                return;
+            }
+
+            container.innerHTML = players.map(p => {
+                const stockVal = getPlayerStockTotal(p);
+                const cryptoVal = getPlayerCryptoTotal(p);
+                const ownedProps = propertyDatabase.filter(pr => pr.owner === p.id);
+                const propTags = ownedProps.length > 0
+                    ? ownedProps.map(pr => `<span class="property-tag" style="background:${pr.hex};">${pr.name}</span>`).join('')
+                    : `<span style="color:#8a8a9e; font-size:12px;">None</span>`;
+
+                return `
+                    <div class="summary-card">
+                        <div class="summary-header">
+                            <h3 class="summary-title">👤 ${p.name}</h3>
+                            <button class="btn-danger btn-xs" onclick="removePlayer('${p.id}')">Remove</button>
+                        </div>
+                        <div class="summary-row">
+                            <span class="summary-lbl">🔐 Digital Bank Vault:</span>
+                            <span class="summary-val" style="color:#00BCD4;">$${p.vaultBalance.toFixed(0)}</span>
+                        </div>
+                        <div class="summary-row">
+                            <span class="summary-lbl">Stock Portfolio Value:</span>
+                            <span class="summary-val" style="color:#2196F3;">$${stockVal.toFixed(0)}</span>
+                        </div>
+                        <div class="summary-row">
+                            <span class="summary-lbl">Crypto Portfolio Value:</span>
+                            <span class="summary-val" style="color:#FF9800;">$${cryptoVal.toFixed(0)}</span>
+                        </div>
+                        <div class="summary-row">
+                            <span class="summary-lbl">Central Bank Debt:</span>
+                            <span class="summary-val" style="color:${p.loanPrincipal > 0 ? '#f44336' : '#4CAF50'};">$${p.loanPrincipal}</span>
+                        </div>
+                        <div style="margin-top:12px; border-top:1px dashed #2d2d44; padding-top:10px;">
+                            <div style="font-size:12px; color:#8a8a9e; margin-bottom:6px;">Owned Deeds (${ownedProps.length}):</div>
+                            <div>${propTags}</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderBoardProperties() {
+            const container = document.getElementById('properties-board-container');
+            const groups = ["Purple", "Light Blue", "Pink", "Orange", "Red", "Yellow", "Green", "Dark Blue", "Railroads", "Utilities"];
+            let html = "";
+
+            groups.forEach(groupName => {
+                const groupProps = propertyDatabase.filter(p => p.group === groupName);
+                const sampleHex = groupProps[0].hex;
+                const matchingStock = sectorStocks.find(s => s.group === groupName);
+                const stockRentPct = Math.round(getStockRentModifier(groupName) * 100);
+                const rentImpactTag = stockRentPct !== 0
+                    ? ` | Rent Impact: <strong style="color:${stockRentPct > 0 ? '#4CAF50' : '#f44336'};">${stockRentPct > 0 ? '+' : ''}${stockRentPct}%</strong>`
+                    : ` | Rent Impact: 0%`;
+                const stockPill = matchingStock
+                    ? `<span style="font-size:12px; background:#161622; padding:4px 10px; border-radius:6px; border:1px solid #3d3d5c;">Linked Stock: <strong>${matchingStock.ticker}</strong> ($${matchingStock.price} ${matchingStock.lastChangePct >= 0 ? '▲' : '▼'})${rentImpactTag}</span>`
+                    : '';
+
+                html += `
+                    <div class="property-group-title" style="border-bottom-color:${sampleHex};">
+                        <span>${groupName}</span>
+                        ${stockPill}
+                    </div>
+                    <div class="property-grid">
+                `;
+
+                groupProps.forEach(prop => {
+                    const rent = calculateCurrentRent(prop);
+                    const rentDisplay = typeof rent === 'number' ? `$${rent}` : rent;
+                    const ownerOptions = `<option value="">-- Unowned / Manual Transfer --</option>` + players.map(pl =>
+                        `<option value="${pl.id}" ${prop.owner === pl.id ? 'selected' : ''}>${pl.name}</option>`
+                    ).join('');
+
+                    let ownershipActionHTML = '';
+                    if (prop.owner === "") {
+                        const buyerOptions = players.length > 0
+                            ? players.map(pl => `<option value="${pl.id}">${pl.name} ($${pl.vaultBalance})</option>`).join('')
+                            : `<option value="">-- Register Player --</option>`;
+
+                        ownershipActionHTML = `
+                            <div class="prop-buy-box" title="Quick Buy: Deducts $${prop.price} from selected player's Digital Vault">
+                                <select id="buy-select-${prop.id}">
+                                    ${buyerOptions}
+                                </select>
+                                <button class="btn-info" onclick="buyPropertyFromVault('${prop.id}')">Buy ($${prop.price})</button>
+                            </div>
+                            <select class="prop-select" onchange="setPropertyOwner('${prop.id}', this.value)" title="Manual Transfer: Assigns owner without deducting from Digital Vault">
+                                ${ownerOptions}
+                            </select>
+                        `;
+                    } else {
+                        ownershipActionHTML = `
+                            <select class="prop-select" onchange="setPropertyOwner('${prop.id}', this.value)" title="Manual Transfer: Reassign or unown without charging vault">
+                                ${ownerOptions}
+                            </select>
+                        `;
+                    }
+
+                    let devHTML = '';
+                    if (prop.type === 'street') {
+                        let dots = '';
+                        if (prop.houses === 5) {
+                            dots = `<div class="dot red-ht" title="Hotel"></div>`;
+                        } else {
+                            for (let i = 0; i < 4; i++) {
+                                dots += `<div class="dot ${i < prop.houses ? 'green-h' : ''}"></div>`;
+                            }
+                        }
+                        devHTML = `
+                            <div class="prop-controls">
+                                <div>
+                                    <span style="color:#8a8a9e;">Buildings: ${prop.houses === 5 ? 'Hotel' : prop.houses + 'H'}</span>
+                                    <div class="house-dots">${dots}</div>
+                                </div>
+                                <div class="flex-actions">
+                                    <button class="btn-secondary btn-xs" onclick="changeHouses('${prop.id}', -1)" ${prop.owner === '' ? 'disabled' : ''}>-</button>
+                                    <button class="btn-primary btn-xs" onclick="changeHouses('${prop.id}', 1)" ${prop.owner === '' ? 'disabled' : ''}>+</button>
+                                </div>
+                            </div>
+                        `;
+                    }
+
+                    const flippedTag = (prop.flipped && prop.owner === "")
+                        ? `<div class="flipped-badge">🔄 Flipped by Storm (Rebuy Deed)</div>`
+                        : '';
+
+                    html += `
+                        <div class="prop-card ${prop.flipped && prop.owner === "" ? 'flipped-card' : ''}">
+                            <div class="prop-banner" style="background:${prop.hex};">${prop.group}</div>
+                            <div class="prop-body">
+                                <div class="prop-name">
+                                    <span>${prop.name}</span>
+                                    <span class="prop-price-tag">$${prop.price}</span>
+                                </div>
+                                ${flippedTag}
+                                <div class="prop-meta">
+                                    <span style="color:#8a8a9e;">Active Rent:</span>
+                                    <strong style="color:#4CAF50;">${rentDisplay}</strong>
+                                </div>
+                                ${ownershipActionHTML}
+                                ${devHTML}
+                                <div class="prop-controls" style="margin-top:10px; padding-top:8px; border-top:1px dashed #2d2d44;">
+                                    <span style="color:#8a8a9e;">Disaster Insurance:</span>
+                                    <div class="prop-insurance-toggle ${prop.insured ? 'active' : ''}" onclick="toggleInsurance('${prop.id}')">
+                                        ${prop.insured ? '🛡️ Insured ($5/rd)' : 'Uninsured'}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                html += `</div>`;
+            });
+
+            container.innerHTML = html;
+        }
+
+        function renderMarketTab() {
+            const select = document.getElementById('market-active-player');
+            const prevSelection = select.value;
+
+            if (players.length === 0) {
+                select.innerHTML = `<option value="">-- No Players Registered --</option>`;
+                document.getElementById('active-trader-summary').innerHTML = `Register players in the <strong>Player Roster</strong> tab to buy and sell shares or coins.`;
+            } else {
+                select.innerHTML = players.map(p => `<option value="${p.id}">${p.name} (Vault: $${p.vaultBalance})</option>`).join('');
+                if (players.some(p => p.id === prevSelection)) {
+                    select.value = prevSelection;
+                }
+                const activeP = players.find(p => p.id === select.value);
+                if (activeP) {
+                    const sTot = getPlayerStockTotal(activeP);
+                    const cTot = getPlayerCryptoTotal(activeP);
+                    document.getElementById('active-trader-summary').innerHTML = `
+                        <strong>${activeP.name}:</strong> 🔐 Vault: <span style="color:#00BCD4; font-weight:800;">$${activeP.vaultBalance}</span> | Stocks: <span style="color:#2196F3; font-weight:700;">$${sTot}</span> | Crypto: <span style="color:#FF9800; font-weight:700;">$${cTot}</span>
+                    `;
+                }
+            }
+
+            const activePlayer = players.find(p => p.id === select.value);
+
+            // 1. Render Monopoly S&P 500 Composite Card
+            const spOwned = activePlayer ? (activePlayer.stocks[sp500Stock.id] || 0) : 0;
+            const spVal = clampMoney(spOwned * sp500Stock.price);
+            const spPos = sp500Stock.lastChangePct >= 0;
+            const spMaxCanBuy = activePlayer ? Math.floor(activePlayer.vaultBalance / sp500Stock.price) : 0;
+
+            document.getElementById('sp500-container').innerHTML = `
+                <div class="card-header" style="margin-bottom:12px;">
+                    <div>
+                        <span style="font-size:20px;">📊 ${sp500Stock.name} (${sp500Stock.ticker})</span>
+                        <div style="font-size:12px; color:#8a8a9e; font-weight:normal; margin-top:4px;">Live market index averaging all 8 board sector businesses</div>
+                    </div>
+                    <div style="text-align:right;">
+                        <div style="font-size:28px; font-weight:800; color:#fff;">$${sp500Stock.price}</div>
+                        ${formatTrendBadge(sp500Stock.lastChangePct)}
+                    </div>
+                </div>
+                <div class="sparkline-wrap" style="padding:10px;">
+                    ${buildSparklineSVG(sp500Stock.history, spPos)}
+                </div>
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-top:12px;">
+                    <div style="font-size:13px; color:#d0d0e0;">
+                        ${activePlayer ? `<strong>${activePlayer.name}</strong> owns <strong>${spOwned}</strong> index shares ($${spVal})` : 'Select a player to trade S&P 500 index shares'}
+                    </div>
+                    <div class="flex-actions" style="align-items:center;">
+                        <input type="number" id="qty-${sp500Stock.id}" class="trade-qty-input" value="1" min="1" title="Quantity to buy or sell">
+                        <button class="btn-primary btn-sm" onclick="executeCustomTrade('stock', '${sp500Stock.id}', 'buy')">Buy</button>
+                        <button class="btn-info btn-sm" onclick="executeCustomTrade('stock', '${sp500Stock.id}', 'buy_max')" title="Buy maximum shares possible with Digital Vault ($${activePlayer ? activePlayer.vaultBalance : 0})">Max (${spMaxCanBuy})</button>
+                        <button class="btn-danger btn-sm" onclick="executeCustomTrade('stock', '${sp500Stock.id}', 'sell')">Sell</button>
+                        <button class="btn-secondary btn-sm" onclick="executeCustomTrade('stock', '${sp500Stock.id}', 'sell_all')" title="Sell all owned S&P 500 shares (${spOwned}) to Bank Vault">All (${spOwned})</button>
+                    </div>
+                </div>
+            `;
+
+            // 2. Render 8 Sector Stocks Grid
+            document.getElementById('sector-stocks-grid').innerHTML = sectorStocks.map(stk => {
+                const owned = activePlayer ? (activePlayer.stocks[stk.id] || 0) : 0;
+                const val = clampMoney(owned * stk.price);
+                const isPos = stk.lastChangePct >= 0;
+                const maxCanBuy = activePlayer ? Math.floor(activePlayer.vaultBalance / stk.price) : 0;
+                const groupProps = propertyDatabase.filter(p => p.group === stk.group);
+                const ownedPropsCount = groupProps.filter(p => p.owner !== "").length;
+                const housesCount = groupProps.reduce((sum, p) => sum + p.houses, 0);
+                const rentModPct = Math.round(getStockRentModifier(stk.group) * 100);
+                const rentBonusText = rentModPct === 0 ? '0% rent boost' : `${rentModPct > 0 ? '+' : ''}${rentModPct}% rent boost`;
+
+                return `
+                    <div class="asset-card" style="border-top: 4px solid ${stk.hex};">
+                        <div class="asset-top">
+                            <div>
+                                <div class="asset-title">${stk.name}</div>
+                                <div class="asset-sub">${stk.ticker} • ${stk.colorLabel} (${ownedPropsCount}/${groupProps.length} deeds, ${housesCount} bldgs, ${rentBonusText})</div>
+                            </div>
+                            <div class="asset-price-box">
+                                <div class="asset-price">$${stk.price}</div>
+                                ${formatTrendBadge(stk.lastChangePct)}
+                            </div>
+                        </div>
+                        <div class="sparkline-wrap">
+                            ${buildSparklineSVG(stk.history, isPos)}
+                        </div>
+                        <div class="asset-holdings">
+                            <span>${activePlayer ? activePlayer.name : 'Player'} Shares: <strong>${owned}</strong></span>
+                            <span>Value: <strong>$${val}</strong></span>
+                        </div>
+                        <div class="trade-controls">
+                            <input type="number" id="qty-${stk.id}" class="trade-qty-input" value="1" min="1" title="Quantity">
+                            <button class="btn-primary" onclick="executeCustomTrade('stock', '${stk.id}', 'buy')">Buy</button>
+                            <button class="btn-info" onclick="executeCustomTrade('stock', '${stk.id}', 'buy_max')" title="Buy max shares with Vault balance">Max (${maxCanBuy})</button>
+                            <button class="btn-danger" onclick="executeCustomTrade('stock', '${stk.id}', 'sell')">Sell</button>
+                            <button class="btn-secondary" onclick="executeCustomTrade('stock', '${stk.id}', 'sell_all')" title="Sell all ${owned} shares to Bank Vault">All (${owned})</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // 3. Render 8 Crypto Coins Grid (with Solo Holder indicator)
+            document.getElementById('crypto-coins-grid').innerHTML = cryptoCoins.map(coin => {
+                const owned = activePlayer ? (activePlayer.crypto[coin.id] || 0) : 0;
+                const val = clampMoney(owned * coin.price);
+                const isPos = coin.lastChangePct >= 0;
+                const maxCanBuy = activePlayer ? Math.floor(activePlayer.vaultBalance / coin.price) : 0;
+                const soloHolder = getSoloCoinHolder(coin.id);
+                const soloStatus = soloHolder
+                    ? `<span style="color:#4CAF50; font-weight:700;">👑 Solo Holder: ${soloHolder.name} (+8% boost)</span>`
+                    : `<span>Independent Crypto</span>`;
+
+                return `
+                    <div class="asset-card" style="border-top: 4px solid ${coin.hex};">
+                        <div class="asset-top">
+                            <div>
+                                <div class="asset-title">${coin.name}</div>
+                                <div class="asset-sub">${coin.ticker} • ${soloStatus}</div>
+                            </div>
+                            <div class="asset-price-box">
+                                <div class="asset-price">$${coin.price}</div>
+                                ${formatTrendBadge(coin.lastChangePct)}
+                            </div>
+                        </div>
+                        <div class="sparkline-wrap">
+                            ${buildSparklineSVG(coin.history, isPos)}
+                        </div>
+                        <div class="asset-holdings">
+                            <span>${activePlayer ? activePlayer.name : 'Player'} Coins: <strong>${owned}</strong></span>
+                            <span>Value: <strong>$${val}</strong></span>
+                        </div>
+                        <div class="trade-controls">
+                            <input type="number" id="qty-${coin.id}" class="trade-qty-input" value="1" min="1" title="Quantity">
+                            <button class="btn-primary" onclick="executeCustomTrade('crypto', '${coin.id}', 'buy')">Buy</button>
+                            <button class="btn-info" onclick="executeCustomTrade('crypto', '${coin.id}', 'buy_max')" title="Buy max coins with Vault balance">Max (${maxCanBuy})</button>
+                            <button class="btn-danger" onclick="executeCustomTrade('crypto', '${coin.id}', 'sell')">Sell</button>
+                            <button class="btn-secondary" onclick="executeCustomTrade('crypto', '${coin.id}', 'sell_all')" title="Sell all ${owned} coins to Bank Vault">All (${owned})</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderEconomyAndBank() {
+            document.getElementById('econ-pass-go').innerText = `$${currentPassGo}`;
+            const sign = currentEconShift > 0 ? '+' : '';
+            document.getElementById('econ-modifier').innerText = currentEconShift === 0 ? 'Standard (0%)' : `${sign}${currentEconShift}%`;
+
+            const vaultGrid = document.getElementById('vault-players-grid');
+            if (players.length === 0) {
+                vaultGrid.innerHTML = `<div style="color:#8a8a9e; font-size:13px;">No players registered yet. Add players in the Player Roster tab to manage their Digital Vaults.</div>`;
+            } else {
+                vaultGrid.innerHTML = players.map(p => `
+                    <div class="vault-player-card">
+                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                            <strong style="font-size:16px; color:#fff;">👤 ${p.name}</strong>
+                            <button class="btn-secondary btn-xs" onclick="depositToVault('${p.id}', ${currentPassGo})" title="Deposit current Pass GO salary directly to vault">+ $${currentPassGo} Pass GO</button>
+                        </div>
+                        <div class="vault-balance-display">$${p.vaultBalance}</div>
+                        <div style="font-size:11px; color:#8a8a9e; margin-bottom:4px;">Move between Paper Cash & Digital Vault:</div>
+                        <div class="vault-action-row">
+                            <input type="number" id="vault-amt-${p.id}" value="100" min="1" step="10" placeholder="$ Amount">
+                            <button class="btn-primary" onclick="depositToVault('${p.id}')">+ Deposit Cash</button>
+                            <button class="btn-info" onclick="withdrawFromVaultToCash('${p.id}')">- Cash Out</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            const loanSelect = document.getElementById('loan-player-select');
+            loanSelect.innerHTML = players.length > 0
+                ? players.map(p => `<option value="${p.id}">${p.name}</option>`).join('')
+                : `<option value="">-- No Players --</option>`;
+
+            const tbody = document.querySelector('#loans-ledger-table tbody');
+            const debtors = players.filter(p => p.loanPrincipal > 0);
+            if (debtors.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="3" style="color:#8a8a9e; text-align:center;">No active Central Bank loans.</td></tr>`;
+            } else {
+                tbody.innerHTML = debtors.map(p => `
+                    <tr>
+                        <td><strong>${p.name}</strong></td>
+                        <td style="color:#f44336; font-weight:bold;">$${p.loanPrincipal}</td>
+                        <td class="flex-actions">
+                            <button class="btn-secondary btn-xs" onclick="payOffLoan('${p.id}', 100)">Pay $100</button>
+                            <button class="btn-primary btn-xs" onclick="payOffLoan('${p.id}', ${p.loanPrincipal})">Pay Full</button>
+                        </td>
+                    </tr>
+                `).join('');
+            }
+        }
+
+        function refreshAllViews() {
+            renderPlayerRoster();
+            renderBoardProperties();
+            renderMarketTab();
+            renderEconomyAndBank();
+        }
+
+        // ==========================================
+        // END GAME ANALYTICS COMPILER SYSTEM
+        // ==========================================
+        function triggerEndGamePrompt() {
+            if (players.length === 0) {
+                alert("❌ Cannot compile audit logs. No profiles exist inside the active index.");
+                return;
+            }
+            
+            const confirmation = confirm("🏁 Are you absolutely sure you want to end this game session and review final player data analytics?");
+            if (!confirmation) return;
+
+            const insertionPoint = document.getElementById('analytics-cards-insertion-point');
+            insertionPoint.innerHTML = "";
+
+            players.forEach(p => {
+                const investedStocksVal = getPlayerStockTotal(p);
+                const investedCryptoVal = getPlayerCryptoTotal(p);
+                const vaultVal = p.vaultBalance;
+                const totalAssetValue = clampMoney(vaultVal + investedStocksVal + investedCryptoVal);
+                const netWorth = totalAssetValue - p.loanPrincipal;
+                
+                const propertiesOwned = propertyDatabase.filter(pr => pr.owner === p.id);
+                const propertyCount = propertiesOwned.length;
+                const isProfitable = netWorth >= 0;
+
+                insertionPoint.innerHTML += `
+                    <div class="recap-card ${isProfitable ? '' : 'negative-yield'}">
+                        <h2 style="margin:0 0 15px 0; font-size:22px; color:#fff;">👤 ${p.name}</h2>
+                        
+                        <div class="summary-row">
+                            <span class="summary-lbl">🔐 Digital Bank Vault:</span>
+                            <span class="summary-val" style="color:#00BCD4;">$${vaultVal.toFixed(0)}</span>
+                        </div>
+                        <div class="summary-row">
+                            <span class="summary-lbl">Stock Portfolio (S&P + Sectors):</span>
+                            <span class="summary-val">$${investedStocksVal.toFixed(0)}</span>
+                        </div>
+                        <div class="summary-row">
+                            <span class="summary-lbl">Crypto Portfolio (All Coins):</span>
+                            <span class="summary-val">$${investedCryptoVal.toFixed(0)}</span>
+                        </div>
+                        <div class="summary-row">
+                            <span class="summary-lbl">Properties Held:</span>
+                            <span class="summary-val">${propertyCount} deeds</span>
+                        </div>
+                        <div class="summary-row" style="border-top: 1px dashed #3d3d5c; padding-top: 5px; margin-top: 5px;">
+                            <span class="summary-lbl">Outstanding Loans:</span>
+                            <span class="summary-val" style="color: #f44336;">$${p.loanPrincipal}</span>
+                        </div>
+                        <div class="summary-row" style="font-size: 16px; margin-top: 10px; font-weight: bold;">
+                            <span class="summary-lbl">Net Digital Worth:</span>
+                            <span class="summary-val" style="color: ${isProfitable ? '#4CAF50' : '#f44336'};">
+                                $${netWorth.toFixed(0)}
+                            </span>
+                        </div>
+                    </div>
+                `;
+            });
+
+            document.getElementById('game-over-overlay').style.display = 'block';
+        }
+
+        function resetEntireSystemPipeline() {
+            if (confirm("🚨 Are you sure you want to completely erase all data? This cannot be undone.")) {
+                players = [];
+                currentEconShift = 0;
+                currentPassGo = 200;
+                roundNumber = 0;
+                pendingRoundNetFlow = {};
+                blockTargetChance = Math.floor(Math.random() * 100) + 1;
+                blockDisasterHappened = false;
+                sectorStocks = JSON.parse(JSON.stringify(defaultSectorStocks));
+                cryptoCoins = JSON.parse(JSON.stringify(defaultCryptoCoins));
+                sp500Stock.price = computeSP500Price();
+                sp500Stock.history = [sp500Stock.price];
+                sp500Stock.lastChangePct = 0;
+                propertyDatabase = JSON.parse(JSON.stringify(defaultPropertiesArray));
+                
+                document.getElementById('master-log').innerHTML = `
+                    <div style="text-align:center; padding:30px; color:#8a8a9e; background:#222235; border-radius:12px; border:1px dashed #3d3d5c;">
+                        System rebooted. Awaiting first global round execution...
+                    </div>
+                `;
+                
+                document.getElementById('game-over-overlay').style.display = 'none';
+                switchTab('tab-master');
+                refreshAllViews();
+            }
+        }
+
+        // Initial boot render
+        refreshAllViews();
+    </script>
+</body>
+</html>

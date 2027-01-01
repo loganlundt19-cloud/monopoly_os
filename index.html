@@ -1039,7 +1039,8 @@
                 activeUnsubscribe = onValue(ref(db, `rooms/${cleanCode}`), (snapshot) => {
                     if (!snapshot.exists()) return;
                     const remoteData = snapshot.val();
-                    if (!remoteData || remoteData._syncStamp === lastSyncedStamp) return;
+                    if (!remoteData) return;
+                    if (remoteData._syncStamp === lastSyncedStamp && !remoteData.lobbyStarted) return;
                     lastSyncedStamp = remoteData._syncStamp || lastSyncedStamp;
                     if (typeof window.loadFromSnapshot === "function") {
                         window.loadFromSnapshot(remoteData, false);
@@ -1497,9 +1498,14 @@
             if (!snap) return;
             const snapCode = snap.roomCode ? normalizeRoomCode(snap.roomCode) : roomCode;
             const sameRoom = (!roomCode || !snapCode || roomCode === snapCode);
+            const prevLobbyStarted = lobbyStarted;
 
             if (snap.roomCode) roomCode = snapCode;
-            lobbyStarted = Boolean(snap.lobbyStarted);
+            if (typeof snap.lobbyStarted === "boolean") {
+                lobbyStarted = Boolean(lobbyStarted || snap.lobbyStarted);
+            } else {
+                lobbyStarted = Boolean(lobbyStarted || snap.lobbyStarted);
+            }
 
             if (sameRoom) {
                 players = mergePlayerLists(players, snap.players || []);
@@ -1535,6 +1541,9 @@
             persistTabRoleState();
             updateScreenVisibility();
             refreshAllViews();
+            if (lobbyStarted && !prevLobbyStarted) {
+                updateScreenVisibility();
+            }
         }
         window.loadFromSnapshot = loadFromSnapshot;
 

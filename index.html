@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Monopoly OS v7.5 — Host & Player Live Companion</title>
+    <title>Monopoly OS v7.5.1 — Host & Player Live Companion</title>
     <style>
         *, *::before, *::after { box-sizing: border-box; }
         body {
@@ -524,8 +524,8 @@
     <div id="screen-landing" class="screen-overlay">
         <div class="lobby-box">
             <div class="lobby-brand">
-                <h1>🎩 Monopoly OS <span style="font-size:15px; background:#292942; color:#00BCD4; padding:4px 10px; border-radius:999px; vertical-align:middle;">v7.5</span></h1>
-                <p>Host a game as Banker (with or without your own player account) or join with a 6-character code.</p>
+                <h1>🎩 Monopoly OS <span style="font-size:15px; background:#292942; color:#00BCD4; padding:4px 10px; border-radius:999px; vertical-align:middle;">v7.5.1</span></h1>
+                <p>Host a game as Banker or join with a 6-character code. Every new game starts at $0 with zero leftover items or ghost players.</p>
             </div>
 
             <div class="auth-panel">
@@ -554,14 +554,14 @@
                 <div class="mode-card">
                     <div class="mode-icon">🕹️</div>
                     <h2 class="mode-title">Host a Game (Banker)</h2>
-                    <p class="mode-desc">Generate a brand-new XXX-XXX room code with zero leftover money, start even with 0 players, and manage rounds &amp; requests.</p>
+                    <p class="mode-desc">Generate a brand-new XXX-XXX room code starting at $0 with zero leftover money, deeds, or players.</p>
                     <button class="btn-primary" style="width:100%;" onclick="openHostLobby()">Create Fresh Room</button>
                 </div>
 
                 <div class="mode-card join-card">
                     <div class="mode-icon">🎟️</div>
                     <h2 class="mode-title">Join a Game (Player)</h2>
-                    <p class="mode-desc">Type the 6-character room code (dash added automatically) and your name to join, trade, request loans, and manage deeds.</p>
+                    <p class="mode-desc">Type the 6-character room code (dash added automatically) and your name to join fresh at $0.</p>
                     <div class="form-group">
                         <input type="text" id="join-code-input" placeholder="ABC-123" maxlength="7" oninput="formatJoinCodeInput(this)" style="text-transform:uppercase; text-align:center; font-weight:800; font-size:18px; letter-spacing:3px; font-family:monospace;">
                     </div>
@@ -579,20 +579,20 @@
     <div id="screen-host-lobby" class="screen-overlay" style="display:none;">
         <div class="lobby-box">
             <div class="lobby-brand">
-                <h1>🕹️ Banker Lobby <span style="font-size:14px; color:#00BCD4;">v7.5</span></h1>
+                <h1>🕹️ Banker Lobby <span style="font-size:14px; color:#00BCD4;">v7.5.1</span></h1>
                 <p>Share this code with players, or click <strong>Start Game</strong> right now even if no one is in the lobby yet.</p>
             </div>
 
             <div class="room-code-banner">
                 <div style="font-size:12px; color:#8a8a9e; text-transform:uppercase;">Game PIN / Room Code</div>
                 <div class="room-code-digits" id="lobby-room-code">--- ---</div>
-                <div style="font-size:12px; color:#9b9bb0;" id="lobby-status-text">Ready to start or wait for players...</div>
+                <div style="font-size:12px; color:#9b9bb0;" id="lobby-status-text">Fresh room ready ($0 for everyone)...</div>
             </div>
 
             <div style="margin-bottom:20px;">
                 <h3 style="margin:0 0 10px 0; font-size:16px;">👥 Joined Players (<span id="lobby-player-count">0</span>)</h3>
                 <div id="lobby-player-list" style="background:#171725; border:1px solid #2c2c44; border-radius:10px; padding:14px; min-height:64px; color:#b0b0c5; font-size:14px;">
-                    No players joined yet (you can still start and add your own account!).
+                    No players joined yet — only players who enter this room code will appear here.
                 </div>
             </div>
 
@@ -606,8 +606,8 @@
     <div id="screen-player-waiting" class="screen-overlay" style="display:none;">
         <div class="lobby-box" style="max-width:540px; text-align:center;">
             <div style="font-size:42px; margin-bottom:10px;">🎟️</div>
-            <h1 style="color:#00BCD4; margin-bottom:6px;">You're In! <span style="font-size:14px; color:#8a8a9e;">v7.5</span></h1>
-            <p class="subtitle" style="margin-bottom:18px;">Joined Room <strong id="waiting-room-code" style="color:#fff; font-family:monospace;"></strong> as <strong id="waiting-player-name" style="color:#4CAF50;"></strong>.</p>
+            <h1 style="color:#00BCD4; margin-bottom:6px;">You're In! <span style="font-size:14px; color:#8a8a9e;">v7.5.1</span></h1>
+            <p class="subtitle" style="margin-bottom:18px;">Joined Room <strong id="waiting-room-code" style="color:#fff; font-family:monospace;"></strong> as <strong id="waiting-player-name" style="color:#4CAF50;"></strong> (starting fresh at $0).</p>
             <div style="background:#171725; border:1px solid #2c2c44; border-radius:10px; padding:16px; margin-bottom:20px; font-size:14px; color:#c8c8dc;">
                 Waiting for the Banker / Host to press <strong>Start Game</strong>...
             </div>
@@ -617,14 +617,14 @@
 
     <div id="active-game-shell" class="app-shell">
         <div class="mobile-topbar">
-            <div style="font-weight:800; color:#4CAF50; font-size:15px;">🎩 Monopoly OS v7.5 <span id="mobile-room-badge" style="font-family:monospace; color:#00BCD4; font-size:12px;"></span></div>
+            <div style="font-weight:800; color:#4CAF50; font-size:15px;">🎩 Monopoly OS v7.5.1 <span id="mobile-room-badge" style="font-family:monospace; color:#00BCD4; font-size:12px;"></span></div>
             <button class="btn-secondary btn-xs" onclick="toggleMobileNav()">☰ Menu</button>
         </div>
 
         <div id="sidebar-nav" class="sidebar">
             <div class="brand">
                 <h2 id="sidebar-role-title">🎩 Monopoly OS</h2>
-                <p id="sidebar-role-sub">Banker Companion • v7.5</p>
+                <p id="sidebar-role-sub">Banker Companion • v7.5.1</p>
                 <div class="room-pill" id="sidebar-room-code">ROOM: --- ---</div>
             </div>
             <ul id="nav-menu-list" class="nav-menu"></ul>
@@ -669,13 +669,13 @@
             <div id="tab-setup" class="tab-view">
                 <h1>👥 Player Roster &amp; Master Ledger</h1>
                 <div class="card">
-                    <div class="card-header">Register Player (Including Your Own Banker/Host Account)</div>
+                    <div class="card-header">Register Player (Starts Fresh at $0)</div>
                     <div class="grid-2">
                         <div>
                             <input type="text" id="player-name-input" placeholder="Enter player name..." onkeydown="if(event.key === 'Enter') registerPlayer()">
                         </div>
                         <div>
-                            <button class="btn-primary" style="width:100%;" onclick="registerPlayer()">➕ Add Player</button>
+                            <button class="btn-primary" style="width:100%;" onclick="registerPlayer()">➕ Add Player ($0)</button>
                         </div>
                     </div>
                 </div>
@@ -853,7 +853,7 @@
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-        import { getDatabase, ref, set, get, onValue, runTransaction } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
+        import { getDatabase, ref, set, get, onValue } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
         import {
             getAuth,
             onAuthStateChanged,
@@ -986,7 +986,7 @@
         };
 
         window.firebaseRoomSync = {
-            async saveRoom(code, snapshot, overwriteFresh = false) {
+            async saveRoom(code, snapshot) {
                 if (!code || typeof window.normalizeRoomCode !== "function") return;
                 const cleanCode = window.normalizeRoomCode(code);
                 if (!cleanCode) return;
@@ -995,35 +995,11 @@
                 const stamp = Date.now() + Math.random();
                 lastSyncedStamp = stamp;
                 const roomRef = ref(db, `rooms/${cleanCode}`);
-                if (overwriteFresh) {
-                    try {
-                        await set(roomRef, { ...snapshot, roomCode: cleanCode, _syncStamp: stamp });
-                    } catch (err) {
-                        console.error("Firebase fresh room overwrite failed:", err);
-                    }
-                    return;
+                try {
+                    await set(roomRef, { ...snapshot, roomCode: cleanCode, _syncStamp: stamp });
+                } catch (err) {
+                    console.error("Firebase saveRoom failed:", err);
                 }
-                runTransaction(roomRef, (currentRemote) => {
-                    const base = currentRemote && typeof currentRemote === "object" ? currentRemote : {};
-                    const mergedPlayers = typeof window.mergePlayerLists === "function"
-                        ? window.mergePlayerLists(base.players || [], snapshot.players || [])
-                        : (snapshot.players || []);
-                    const mergedReqs = typeof window.mergeListsById === "function"
-                        ? window.mergeListsById(base.playerRequests || [], snapshot.playerRequests || [])
-                        : (snapshot.playerRequests || []);
-                    return {
-                        ...base,
-                        ...snapshot,
-                        players: mergedPlayers,
-                        playerRequests: mergedReqs,
-                        lobbyStarted: Boolean(base.lobbyStarted || snapshot.lobbyStarted),
-                        roomCode: cleanCode,
-                        _syncStamp: stamp
-                    };
-                }).catch((err) => {
-                    console.error("Firebase saveRoom transaction failed, falling back to set:", err);
-                    set(roomRef, { ...snapshot, roomCode: cleanCode, _syncStamp: stamp }).catch(() => {});
-                });
             },
             async fetchRoom(code) {
                 if (!code || typeof window.normalizeRoomCode !== "function") return null;
@@ -1063,9 +1039,9 @@
         const MAX_STOCK_PRICE = 650;
         const MAX_CRYPTO_PRICE = 500;
         const LOAN_INTEREST_RATE = 0.06;
-        const STORAGE_KEY = "monopoly_os_v7_5_live_state";
-        const ROLE_SESSION_KEY = "monopoly_os_v7_5_tab_role";
-        const CAREER_STATS_KEY = "monopoly_os_v7_5_personal_stats";
+        const STORAGE_KEY = "monopoly_os_v7_5_1_live_state";
+        const ROLE_SESSION_KEY = "monopoly_os_v7_5_1_tab_role";
+        const CAREER_STATS_KEY = "monopoly_os_v7_5_1_personal_stats";
 
         let roomCode = "";
         let roleMode = "none";
@@ -1094,6 +1070,31 @@
         let blockTargetChance = Math.floor(Math.random() * 100) + 1;
         let blockDisasterHappened = false;
 
+        function createFreshPlayer(name) {
+            return {
+                id: 'pl_' + Date.now() + '_' + Math.floor(Math.random() * 100000),
+                name: name.trim(),
+                vaultBalance: 0,
+                stocks: {},
+                crypto: {},
+                tradeLog: {},
+                loanPrincipal: 0
+            };
+        }
+
+        function sanitizePlayerEntry(p) {
+            if (!p || !p.id || !(p.name || "").trim()) return null;
+            return {
+                id: String(p.id),
+                name: String(p.name).trim(),
+                vaultBalance: clampMoney(p.vaultBalance || 0),
+                stocks: typeof p.stocks === "object" && p.stocks ? { ...p.stocks } : {},
+                crypto: typeof p.crypto === "object" && p.crypto ? { ...p.crypto } : {},
+                tradeLog: typeof p.tradeLog === "object" && p.tradeLog ? { ...p.tradeLog } : {},
+                loanPrincipal: clampMoney(p.loanPrincipal || 0)
+            };
+        }
+
         function persistTabRoleState() {
             try {
                 sessionStorage.setItem(ROLE_SESSION_KEY, JSON.stringify({
@@ -1117,69 +1118,10 @@
             } catch (_) {}
         }
 
-        function mergePlayerLists(existingList, incomingList) {
-            const a = Array.isArray(existingList) ? existingList : [];
-            const b = Array.isArray(incomingList) ? incomingList : [];
-            const merged = [];
-            const indexById = new Map();
-            const indexByName = new Map();
-
-            const upsertPlayer = (p) => {
-                if (!p || !p.id) return;
-                const normName = (p.name || "").trim().toLowerCase();
-                let targetIdx = indexById.has(p.id) ? indexById.get(p.id) : -1;
-                if (targetIdx === -1 && normName && indexByName.has(normName)) {
-                    targetIdx = indexByName.get(normName);
-                }
-                if (targetIdx === -1) {
-                    const copy = {
-                        ...p,
-                        vaultBalance: clampMoney(p.vaultBalance || 0),
-                        stocks: { ...(p.stocks || {}) },
-                        crypto: { ...(p.crypto || {}) },
-                        tradeLog: { ...(p.tradeLog || {}) },
-                        loanPrincipal: clampMoney(p.loanPrincipal || 0)
-                    };
-                    merged.push(copy);
-                    const newIdx = merged.length - 1;
-                    indexById.set(copy.id, newIdx);
-                    if (normName) indexByName.set(normName, newIdx);
-                } else {
-                    const prev = merged[targetIdx];
-                    const nextVault = typeof p.vaultBalance === "number" ? clampMoney(p.vaultBalance) : clampMoney(prev.vaultBalance || 0);
-                    merged[targetIdx] = {
-                        ...prev,
-                        ...p,
-                        vaultBalance: nextVault,
-                        loanPrincipal: typeof p.loanPrincipal === "number" ? clampMoney(p.loanPrincipal) : clampMoney(prev.loanPrincipal || 0),
-                        stocks: { ...(prev.stocks || {}), ...(p.stocks || {}) },
-                        crypto: { ...(prev.crypto || {}), ...(p.crypto || {}) },
-                        tradeLog: { ...(prev.tradeLog || {}), ...(p.tradeLog || {}) }
-                    };
-                    indexById.set(p.id, targetIdx);
-                }
-            };
-
-            a.forEach(upsertPlayer);
-            b.forEach(upsertPlayer);
-            return merged;
-        }
-        window.mergePlayerLists = mergePlayerLists;
-
-        function mergeListsById(existingList, incomingList) {
-            const a = Array.isArray(existingList) ? existingList : [];
-            const b = Array.isArray(incomingList) ? incomingList : [];
-            const map = new Map();
-            a.forEach(item => { if (item && item.id) map.set(item.id, item); });
-            b.forEach(item => { if (item && item.id) map.set(item.id, { ...(map.get(item.id) || {}), ...item }); });
-            return Array.from(map.values());
-        }
-        window.mergeListsById = mergeListsById;
-
-        const syncChannel = ('BroadcastChannel' in window) ? new BroadcastChannel('monopoly_os_v7_5_channel') : null;
+        const syncChannel = ('BroadcastChannel' in window) ? new BroadcastChannel('monopoly_os_v7_5_1_channel') : null;
         if (syncChannel) {
             syncChannel.onmessage = (ev) => {
-                if (ev.data && ev.data.type === 'STATE_UPDATE' && ev.data.roomCode === roomCode) {
+                if (ev.data && ev.data.type === 'STATE_UPDATE' && normalizeRoomCode(ev.data.roomCode) === roomCode) {
                     loadFromSnapshot(ev.data.snapshot, false);
                 }
             };
@@ -1189,10 +1131,8 @@
             if (ev.key === STORAGE_KEY && ev.newValue) {
                 try {
                     const parsed = JSON.parse(ev.newValue);
-                    if (parsed && parsed.roomCode) {
-                        if (roleMode !== 'none' && normalizeRoomCode(parsed.roomCode) === roomCode) {
-                            loadFromSnapshot(parsed, false);
-                        }
+                    if (parsed && parsed.roomCode && roleMode !== 'none' && normalizeRoomCode(parsed.roomCode) === roomCode) {
+                        loadFromSnapshot(parsed, false);
                     }
                 } catch (_) {}
             }
@@ -1383,8 +1323,7 @@
         window.normalizeRoomCode = normalizeRoomCode;
 
         function formatJoinCodeInput(inputEl) {
-            const formatted = normalizeRoomCode(inputEl.value);
-            inputEl.value = formatted;
+            inputEl.value = normalizeRoomCode(inputEl.value);
         }
 
         function generateRoomCode() {
@@ -1474,8 +1413,8 @@
             return {
                 roomCode,
                 lobbyStarted,
-                players,
-                playerRequests,
+                players: players.map(sanitizePlayerEntry).filter(Boolean),
+                playerRequests: Array.isArray(playerRequests) ? playerRequests : [],
                 currentEconShift,
                 currentPassGo,
                 roundNumber,
@@ -1506,20 +1445,27 @@
         function loadFromSnapshot(snap, shouldBroadcast = false) {
             if (!snap) return;
             const snapCode = snap.roomCode ? normalizeRoomCode(snap.roomCode) : roomCode;
-            const sameRoom = (Boolean(roomCode) && Boolean(snapCode) && roomCode === snapCode);
             const prevLobbyStarted = lobbyStarted;
 
             if (snap.roomCode) roomCode = snapCode;
             lobbyStarted = Boolean(lobbyStarted || snap.lobbyStarted);
 
-            if (sameRoom) {
-                players = mergePlayerLists(players, snap.players || []);
-                playerRequests = mergeListsById(playerRequests, snap.playerRequests || []);
-            } else {
-                players = mergePlayerLists([], snap.players || []);
-                playerRequests = mergeListsById([], snap.playerRequests || []);
-            }
+            const rawPlayers = Array.isArray(snap.players) ? snap.players : [];
+            const dedupedPlayers = [];
+            const seenIds = new Set();
+            const seenNames = new Set();
+            rawPlayers.forEach(p => {
+                const clean = sanitizePlayerEntry(p);
+                if (!clean) return;
+                const lowerName = clean.name.toLowerCase();
+                if (seenIds.has(clean.id) || seenNames.has(lowerName)) return;
+                seenIds.add(clean.id);
+                seenNames.add(lowerName);
+                dedupedPlayers.push(clean);
+            });
+            players = dedupedPlayers;
 
+            playerRequests = Array.isArray(snap.playerRequests) ? snap.playerRequests : [];
             currentEconShift = snap.currentEconShift ?? 0;
             currentPassGo = snap.currentPassGo ?? 200;
             roundNumber = snap.roundNumber ?? 0;
@@ -1541,7 +1487,7 @@
                 const fullSnap = createSnapshot();
                 writeStoredSnapshot(fullSnap);
                 if (syncChannel) syncChannel.postMessage({ type: 'STATE_UPDATE', roomCode, snapshot: fullSnap });
-                if (roomCode && window.firebaseRoomSync) window.firebaseRoomSync.saveRoom(roomCode, fullSnap, false);
+                if (roomCode && window.firebaseRoomSync) window.firebaseRoomSync.saveRoom(roomCode, fullSnap);
             }
             persistTabRoleState();
             updateScreenVisibility();
@@ -1552,7 +1498,7 @@
         }
         window.loadFromSnapshot = loadFromSnapshot;
 
-        function commitAndSync(overwriteFresh = false) {
+        function commitAndSync() {
             if (roleMode === 'player' && currentPlayerId) {
                 const me = players.find(p => p.id === currentPlayerId);
                 if (me) updatePersonalRecordsFromPlayer(me);
@@ -1561,7 +1507,7 @@
             const snap = createSnapshot();
             writeStoredSnapshot(snap);
             if (syncChannel) syncChannel.postMessage({ type: 'STATE_UPDATE', roomCode, snapshot: snap });
-            if (roomCode && window.firebaseRoomSync) window.firebaseRoomSync.saveRoom(roomCode, snap, overwriteFresh);
+            if (roomCode && window.firebaseRoomSync) window.firebaseRoomSync.saveRoom(roomCode, snap);
             refreshAllViews();
         }
 
@@ -1598,7 +1544,7 @@
             resetFreshGameState(freshCode);
             roleMode = "host";
             currentPlayerId = "";
-            commitAndSync(true);
+            commitAndSync();
             if (window.firebaseRoomSync) window.firebaseRoomSync.watchRoom(freshCode);
             updateScreenVisibility();
             renderHostLobby();
@@ -1636,30 +1582,19 @@
                 return;
             }
 
-            roomCode = codeRaw;
+            resetFreshGameState(codeRaw);
             roleMode = "player";
-            players = [];
-            playerRequests = [];
-            lobbyStarted = false;
             loadFromSnapshot(stored, false);
             if (window.firebaseRoomSync) window.firebaseRoomSync.watchRoom(codeRaw);
 
             let existingPlayer = players.find(p => p.name.trim().toLowerCase() === nameRaw.toLowerCase());
             if (!existingPlayer) {
-                existingPlayer = {
-                    id: 'pl_' + Date.now() + '_' + Math.floor(Math.random() * 10000),
-                    name: nameRaw,
-                    vaultBalance: 0,
-                    stocks: {},
-                    crypto: {},
-                    tradeLog: {},
-                    loanPrincipal: 0
-                };
-                players = mergePlayerLists(players, [existingPlayer]);
+                existingPlayer = createFreshPlayer(nameRaw);
+                players.push(existingPlayer);
             }
             currentPlayerId = existingPlayer.id;
             updatePersonalRecordsFromPlayer(existingPlayer);
-            commitAndSync(false);
+            commitAndSync();
             updateScreenVisibility();
             refreshAllViews();
         }
@@ -1668,7 +1603,7 @@
             lobbyStarted = true;
             roleMode = "host";
             currentPlayerId = "";
-            commitAndSync(false);
+            commitAndSync();
             updateScreenVisibility();
             switchTab('tab-master');
         }
@@ -1689,9 +1624,9 @@
             const hint = document.getElementById('origin-sync-hint');
             if (!hint) return;
             if (window.location.protocol === "file:") {
-                hint.innerText = "Monopoly OS v7.5 • Firebase sync ready — host on HTTPS / GitHub Pages so other devices can join by room code.";
+                hint.innerText = "Monopoly OS v7.5.1 • Firebase sync ready — host on HTTPS / GitHub Pages so other devices can join by room code.";
             } else {
-                hint.innerText = "Monopoly OS v7.5 • Fresh per-room state & live Firebase sync active across devices and tabs.";
+                hint.innerText = "Monopoly OS v7.5.1 • Zero-start per room & strict per-room player sync active across devices and tabs.";
             }
         }
 
@@ -1752,13 +1687,13 @@
             document.getElementById('lobby-room-code').innerText = roomCode;
             document.getElementById('lobby-player-count').innerText = players.length;
             document.getElementById('lobby-status-text').innerText = players.length > 0
-                ? `${players.length} player(s) joined. Click "Start Game" when ready!`
+                ? `${players.length} player(s) joined at $0. Click "Start Game" when ready!`
                 : "0 players joined yet — you can click Start Game now or wait for players.";
             const listEl = document.getElementById('lobby-player-list');
             if (players.length === 0) {
-                listEl.innerHTML = "No players joined yet (you can still start and add your own account!).";
+                listEl.innerHTML = "No players joined yet — only players who enter this room code will appear here.";
             } else {
-                listEl.innerHTML = players.map(p => `<span class="property-tag" style="background:#2d3b55; font-size:13px; padding:5px 10px;">👤 ${p.name}</span>`).join(' ');
+                listEl.innerHTML = players.map(p => `<span class="property-tag" style="background:#2d3b55; font-size:13px; padding:5px 10px;">👤 ${p.name} ($${p.vaultBalance})</span>`).join(' ');
             }
         }
 
@@ -1773,7 +1708,7 @@
 
             if (roleMode === 'host') {
                 roleTitle.innerHTML = `🎩 Monopoly OS`;
-                roleSub.innerText = `Host / Banker View • v7.5`;
+                roleSub.innerText = `Host / Banker View • v7.5.1`;
                 navList.innerHTML = `
                     <li class="nav-item" data-tab="tab-master" onclick="switchTab('tab-master')">🕹️ Master Control</li>
                     <li class="nav-item" data-tab="tab-requests" onclick="switchTab('tab-requests')"><span>📩 Requests</span>${pendingCount > 0 ? `<span class="badge-count">${pendingCount}</span>` : ''}</li>
@@ -1786,7 +1721,7 @@
             } else {
                 const me = players.find(p => p.id === currentPlayerId);
                 roleTitle.innerHTML = `🎟️ ${me ? me.name : 'Player'}`;
-                roleSub.innerText = `Player View • v7.5`;
+                roleSub.innerText = `Player View • v7.5.1`;
                 navList.innerHTML = `
                     <li class="nav-item" data-tab="tab-player-hub" onclick="switchTab('tab-player-hub')">🏠 My Hub &amp; Requests</li>
                     <li class="nav-item" data-tab="tab-market" onclick="switchTab('tab-market')">📈 Stock &amp; Crypto</li>
@@ -1983,15 +1918,7 @@
             const name = input.value.trim();
             if (!name) return;
 
-            players.push({
-                id: 'pl_' + Date.now() + '_' + Math.floor(Math.random() * 10000),
-                name,
-                vaultBalance: 0,
-                stocks: {},
-                crypto: {},
-                tradeLog: {},
-                loanPrincipal: 0
-            });
+            players.push(createFreshPlayer(name));
             input.value = '';
             commitAndSync();
         }
@@ -3105,7 +3032,7 @@
                         <div class="summary-row"><span class="summary-lbl">Vault:</span><span class="summary-val" style="color:#00BCD4;">$${p.vaultBalance}</span></div>
                         <div class="summary-row"><span class="summary-lbl">Stocks:</span><span class="summary-val">$${stockVal}</span></div>
                         <div class="summary-row"><span class="summary-lbl">Crypto:</span><span class="summary-val">$${cryptoVal}</span></div>
-                        <div class="summary-row"><span class="summary-lbl">Deeds:</span><span class="summary-val">$${propCount}</span></div>
+                        <div class="summary-row"><span class="summary-lbl">Deeds:</span><span class="summary-val">${propCount}</span></div>
                         <div class="summary-row"><span class="summary-lbl">Loans:</span><span class="summary-val" style="color:#f44336;">$${p.loanPrincipal}</span></div>
                         <div class="summary-row" style="font-size:15px; margin-top:8px; font-weight:bold;"><span>Net Worth:</span><span style="color:${netWorth >= 0 ? '#4CAF50' : '#f44336'};">$${netWorth}</span></div>
                     </div>

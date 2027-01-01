@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Monopoly OS v7.3 — Host & Player Live Companion</title>
+    <title>Monopoly OS v7.4 — Host & Player Live Companion</title>
     <style>
         *, *::before, *::after { box-sizing: border-box; }
         body {
@@ -524,7 +524,7 @@
     <div id="screen-landing" class="screen-overlay">
         <div class="lobby-box">
             <div class="lobby-brand">
-                <h1>🎩 Monopoly OS <span style="font-size:15px; background:#292942; color:#00BCD4; padding:4px 10px; border-radius:999px; vertical-align:middle;">v7.3</span></h1>
+                <h1>🎩 Monopoly OS <span style="font-size:15px; background:#292942; color:#00BCD4; padding:4px 10px; border-radius:999px; vertical-align:middle;">v7.4</span></h1>
                 <p>Host a game as Banker (with or without your own player account) or join with a 6-character code.</p>
             </div>
 
@@ -579,7 +579,7 @@
     <div id="screen-host-lobby" class="screen-overlay" style="display:none;">
         <div class="lobby-box">
             <div class="lobby-brand">
-                <h1>🕹️ Banker Lobby <span style="font-size:14px; color:#00BCD4;">v7.3</span></h1>
+                <h1>🕹️ Banker Lobby <span style="font-size:14px; color:#00BCD4;">v7.4</span></h1>
                 <p>Share this code with players, or click <strong>Start Game</strong> right now even if no one is in the lobby yet.</p>
             </div>
 
@@ -606,7 +606,7 @@
     <div id="screen-player-waiting" class="screen-overlay" style="display:none;">
         <div class="lobby-box" style="max-width:540px; text-align:center;">
             <div style="font-size:42px; margin-bottom:10px;">🎟️</div>
-            <h1 style="color:#00BCD4; margin-bottom:6px;">You're In! <span style="font-size:14px; color:#8a8a9e;">v7.3</span></h1>
+            <h1 style="color:#00BCD4; margin-bottom:6px;">You're In! <span style="font-size:14px; color:#8a8a9e;">v7.4</span></h1>
             <p class="subtitle" style="margin-bottom:18px;">Joined Room <strong id="waiting-room-code" style="color:#fff; font-family:monospace;"></strong> as <strong id="waiting-player-name" style="color:#4CAF50;"></strong>.</p>
             <div style="background:#171725; border:1px solid #2c2c44; border-radius:10px; padding:16px; margin-bottom:20px; font-size:14px; color:#c8c8dc;">
                 Waiting for the Banker / Host to press <strong>Start Game</strong>...
@@ -617,14 +617,14 @@
 
     <div id="active-game-shell" class="app-shell">
         <div class="mobile-topbar">
-            <div style="font-weight:800; color:#4CAF50; font-size:15px;">🎩 Monopoly OS v7.3 <span id="mobile-room-badge" style="font-family:monospace; color:#00BCD4; font-size:12px;"></span></div>
+            <div style="font-weight:800; color:#4CAF50; font-size:15px;">🎩 Monopoly OS v7.4 <span id="mobile-room-badge" style="font-family:monospace; color:#00BCD4; font-size:12px;"></span></div>
             <button class="btn-secondary btn-xs" onclick="toggleMobileNav()">☰ Menu</button>
         </div>
 
         <div id="sidebar-nav" class="sidebar">
             <div class="brand">
                 <h2 id="sidebar-role-title">🎩 Monopoly OS</h2>
-                <p id="sidebar-role-sub">Banker Companion • v7.3</p>
+                <p id="sidebar-role-sub">Banker Companion • v7.4</p>
                 <div class="room-pill" id="sidebar-room-code">ROOM: --- ---</div>
             </div>
             <ul id="nav-menu-list" class="nav-menu"></ul>
@@ -744,7 +744,7 @@
 
             <div id="tab-market" class="tab-view">
                 <h1>📈 Markets &amp; Portfolios</h1>
-                <div class="subtitle">Move funds freely between your <strong>Digital Vault</strong> and <strong>Stock / Crypto</strong> positions. Hover over any graph to inspect round prices, holdings, and green (buy) / red (sell) dots.</div>
+                <div class="subtitle">Move funds freely between your <strong>Digital Vault</strong> and <strong>Stock / Crypto</strong> positions. Prices stay locked until the Banker advances the round. Hover over any graph to inspect round prices, holdings, and green (buy) / red (sell) dots.</div>
 
                 <div class="market-toolbar">
                     <div id="trader-selector-box" style="display:flex; align-items:center; gap:10px; flex:1; min-width:220px;">
@@ -1055,9 +1055,9 @@
         const MAX_STOCK_PRICE = 650;
         const MAX_CRYPTO_PRICE = 500;
         const LOAN_INTEREST_RATE = 0.06;
-        const STORAGE_KEY = "monopoly_os_v7_3_live_state";
-        const ROLE_SESSION_KEY = "monopoly_os_v7_3_tab_role";
-        const CAREER_STATS_KEY = "monopoly_os_v7_3_personal_stats";
+        const STORAGE_KEY = "monopoly_os_v7_4_live_state";
+        const ROLE_SESSION_KEY = "monopoly_os_v7_4_tab_role";
+        const CAREER_STATS_KEY = "monopoly_os_v7_4_personal_stats";
 
         let roomCode = "";
         let roleMode = "none";
@@ -1138,10 +1138,11 @@
                     if (normName) indexByName.set(normName, newIdx);
                 } else {
                     const prev = merged[targetIdx];
+                    const nextVault = typeof p.vaultBalance === "number" ? clampMoney(p.vaultBalance) : clampMoney(prev.vaultBalance || 0);
                     merged[targetIdx] = {
                         ...prev,
                         ...p,
-                        vaultBalance: Math.max(clampMoney(prev.vaultBalance || 0), clampMoney(p.vaultBalance || 0)),
+                        vaultBalance: nextVault,
                         loanPrincipal: Math.max(clampMoney(prev.loanPrincipal || 0), clampMoney(p.loanPrincipal || 0)),
                         stocks: { ...(prev.stocks || {}), ...(p.stocks || {}) },
                         crypto: { ...(prev.crypto || {}), ...(p.crypto || {}) },
@@ -1167,7 +1168,7 @@
         }
         window.mergeListsById = mergeListsById;
 
-        const syncChannel = ('BroadcastChannel' in window) ? new BroadcastChannel('monopoly_os_v7_3_channel') : null;
+        const syncChannel = ('BroadcastChannel' in window) ? new BroadcastChannel('monopoly_os_v7_4_channel') : null;
         if (syncChannel) {
             syncChannel.onmessage = (ev) => {
                 if (ev.data && ev.data.type === 'STATE_UPDATE' && ev.data.roomCode === roomCode) {
@@ -1501,11 +1502,7 @@
             const prevLobbyStarted = lobbyStarted;
 
             if (snap.roomCode) roomCode = snapCode;
-            if (typeof snap.lobbyStarted === "boolean") {
-                lobbyStarted = Boolean(lobbyStarted || snap.lobbyStarted);
-            } else {
-                lobbyStarted = Boolean(lobbyStarted || snap.lobbyStarted);
-            }
+            lobbyStarted = Boolean(lobbyStarted || snap.lobbyStarted);
 
             if (sameRoom) {
                 players = mergePlayerLists(players, snap.players || []);
@@ -1680,9 +1677,9 @@
             const hint = document.getElementById('origin-sync-hint');
             if (!hint) return;
             if (window.location.protocol === "file:") {
-                hint.innerText = "Monopoly OS v7.3 • Firebase sync ready — host on HTTPS / GitHub Pages so other devices can join by room code.";
+                hint.innerText = "Monopoly OS v7.4 • Firebase sync ready — host on HTTPS / GitHub Pages so other devices can join by room code.";
             } else {
-                hint.innerText = "Monopoly OS v7.3 • Live room sync active via Firebase across devices and tabs.";
+                hint.innerText = "Monopoly OS v7.4 • Live room sync active via Firebase across devices and tabs.";
             }
         }
 
@@ -1764,7 +1761,7 @@
 
             if (roleMode === 'host') {
                 roleTitle.innerHTML = `🎩 Monopoly OS`;
-                roleSub.innerText = `Host / Banker View • v7.3`;
+                roleSub.innerText = `Host / Banker View • v7.4`;
                 navList.innerHTML = `
                     <li class="nav-item" data-tab="tab-master" onclick="switchTab('tab-master')">🕹️ Master Control</li>
                     <li class="nav-item" data-tab="tab-requests" onclick="switchTab('tab-requests')"><span>📩 Requests</span>${pendingCount > 0 ? `<span class="badge-count">${pendingCount}</span>` : ''}</li>
@@ -1777,7 +1774,7 @@
             } else {
                 const me = players.find(p => p.id === currentPlayerId);
                 roleTitle.innerHTML = `🎟️ ${me ? me.name : 'Player'}`;
-                roleSub.innerText = `Player View • v7.3`;
+                roleSub.innerText = `Player View • v7.4`;
                 navList.innerHTML = `
                     <li class="nav-item" data-tab="tab-player-hub" onclick="switchTab('tab-player-hub')">🏠 My Hub &amp; Requests</li>
                     <li class="nav-item" data-tab="tab-market" onclick="switchTab('tab-market')">📈 Stock &amp; Crypto</li>
@@ -1822,7 +1819,7 @@
                     return;
                 }
                 if (type === 'CASH_OUT' && amt > me.vaultBalance) {
-                    alert(`You only have $${me.vaultBalance} in your Digital Vault.`);
+                    alert("You don't have enough money for that.");
                     return;
                 }
                 payload.amount = clampMoney(amt);
@@ -1849,7 +1846,7 @@
                     return;
                 }
                 if (amt > me.vaultBalance) {
-                    alert(`You only have $${me.vaultBalance} in your Digital Vault.`);
+                    alert("You don't have enough money for that.");
                     return;
                 }
                 payload.toPlayerId = targetPlayer.id;
@@ -1865,7 +1862,7 @@
                     return;
                 }
                 if (me.vaultBalance < prop.price) {
-                    alert(`${prop.name} costs $${prop.price}, and your Vault has $${me.vaultBalance}.`);
+                    alert("You don't have enough money for that.");
                     return;
                 }
                 payload.propId = prop.id;
@@ -2055,7 +2052,7 @@
                 return;
             }
             if (amount > player.vaultBalance) {
-                alert(`Insufficient Vault funds! ${player.name} has $${player.vaultBalance}.`);
+                alert("You don't have enough money for that.");
                 return;
             }
             player.vaultBalance = clampMoney(player.vaultBalance - amount);
@@ -2091,6 +2088,7 @@
             }
             if (!assetObj || !Number.isFinite(assetObj.price) || assetObj.price <= 0) return;
 
+            const currentVault = clampMoney(player.vaultBalance || 0);
             const holdingsMap = type === 'stock' ? player.stocks : player.crypto;
             const currentUnits = clampUnits(holdingsMap[assetId] || 0);
             const currentPositionValue = currentUnits * assetObj.price;
@@ -2099,14 +2097,17 @@
             const typedDollars = parseFloat(amtInput ? amtInput.value : 0);
 
             if (action === 'buy_full_vault') {
-                const spendDollars = clampMoney(player.vaultBalance);
+                const spendDollars = currentVault;
                 if (spendDollars <= 0) {
-                    alert(`${player.name}'s Digital Vault is empty ($0).`);
+                    alert("You don't have enough money for that.");
                     return;
                 }
                 const boughtUnits = clampUnits(spendDollars / assetObj.price);
-                if (boughtUnits <= 0) return;
-                player.vaultBalance = clampMoney(player.vaultBalance - spendDollars);
+                if (boughtUnits <= 0) {
+                    alert("You don't have enough money for that.");
+                    return;
+                }
+                player.vaultBalance = clampMoney(currentVault - spendDollars);
                 holdingsMap[assetId] = clampUnits(currentUnits + boughtUnits);
                 recordPendingFlow(assetId, boughtUnits);
                 recordPlayerTrade(player, assetId, 'BUY', spendDollars, boughtUnits, assetObj.price);
@@ -2116,17 +2117,20 @@
 
             if (action === 'buy') {
                 if (isNaN(typedDollars) || typedDollars <= 0) {
-                    alert("Enter a dollar amount ($) to move from your Digital Vault.");
+                    alert("Enter a positive dollar amount ($) to buy from your Digital Vault.");
                     return;
                 }
                 const spendDollars = clampMoney(typedDollars);
-                if (spendDollars > player.vaultBalance) {
-                    alert(`You tried to invest $${spendDollars}, but ${player.name} only has $${player.vaultBalance} in their Digital Vault.`);
+                if (currentVault <= 0 || spendDollars > currentVault) {
+                    alert("You don't have enough money for that.");
                     return;
                 }
                 const boughtUnits = clampUnits(spendDollars / assetObj.price);
-                if (boughtUnits <= 0) return;
-                player.vaultBalance = clampMoney(player.vaultBalance - spendDollars);
+                if (boughtUnits <= 0) {
+                    alert("You don't have enough money for that.");
+                    return;
+                }
+                player.vaultBalance = clampMoney(currentVault - spendDollars);
                 holdingsMap[assetId] = clampUnits(currentUnits + boughtUnits);
                 recordPendingFlow(assetId, boughtUnits);
                 recordPlayerTrade(player, assetId, 'BUY', spendDollars, boughtUnits, assetObj.price);
@@ -2142,7 +2146,7 @@
                 const payout = clampMoney(currentPositionValue);
                 const soldUnits = currentUnits;
                 holdingsMap[assetId] = 0;
-                player.vaultBalance = clampMoney(player.vaultBalance + payout);
+                player.vaultBalance = clampMoney(currentVault + payout);
                 recordPendingFlow(assetId, -soldUnits);
                 recordPlayerTrade(player, assetId, 'SELL ALL', payout, soldUnits, assetObj.price);
                 commitAndSync();
@@ -2163,14 +2167,14 @@
                     const payout = clampMoney(currentPositionValue);
                     const soldUnits = currentUnits;
                     holdingsMap[assetId] = 0;
-                    player.vaultBalance = clampMoney(player.vaultBalance + payout);
+                    player.vaultBalance = clampMoney(currentVault + payout);
                     recordPendingFlow(assetId, -soldUnits);
                     recordPlayerTrade(player, assetId, 'SELL', payout, soldUnits, assetObj.price);
                 } else {
                     const soldUnits = clampUnits(requestedCashOut / assetObj.price);
                     const payout = clampMoney(soldUnits * assetObj.price);
                     holdingsMap[assetId] = clampUnits(Math.max(0, currentUnits - soldUnits));
-                    player.vaultBalance = clampMoney(player.vaultBalance + payout);
+                    player.vaultBalance = clampMoney(currentVault + payout);
                     recordPendingFlow(assetId, -soldUnits);
                     recordPlayerTrade(player, assetId, 'SELL', payout, soldUnits, assetObj.price);
                 }
@@ -2214,7 +2218,7 @@
             const player = players.find(p => p.id === (buyerSelect ? buyerSelect.value : ""));
             if (!prop || !player) return;
             if (player.vaultBalance < prop.price) {
-                alert(`${prop.name} costs $${prop.price}. ${player.name} only has $${player.vaultBalance} in their Vault.`);
+                alert("You don't have enough money for that.");
                 return;
             }
             player.vaultBalance = clampMoney(player.vaultBalance - prop.price);

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Monopoly OS v7.5.2 — Host & Player Live Companion</title>
+    <title>Monopoly OS v7.5.3 — Host & Player Live Companion</title>
     <style>
         *, *::before, *::after { box-sizing: border-box; }
         body {
@@ -518,7 +518,7 @@
     <div id="screen-landing" class="screen-overlay">
         <div class="lobby-box">
             <div class="lobby-brand">
-                <h1>🎩 Monopoly OS <span style="font-size:15px; background:#292942; color:#00BCD4; padding:4px 10px; border-radius:999px; vertical-align:middle;">v7.5.2</span></h1>
+                <h1>🎩 Monopoly OS <span style="font-size:15px; background:#292942; color:#00BCD4; padding:4px 10px; border-radius:999px; vertical-align:middle;">v7.5.3</span></h1>
                 <p>Host a game as Banker or join with a 6-character code. Every new game starts at $0 with zero leftover items or ghost players.</p>
             </div>
 
@@ -573,7 +573,7 @@
     <div id="screen-host-lobby" class="screen-overlay" style="display:none;">
         <div class="lobby-box">
             <div class="lobby-brand">
-                <h1>🕹️ Banker Lobby <span style="font-size:14px; color:#00BCD4;">v7.5.2</span></h1>
+                <h1>🕹️ Banker Lobby <span style="font-size:14px; color:#00BCD4;">v7.5.3</span></h1>
                 <p>Share this code with players, or click <strong>Start Game</strong> right now even if no one is in the lobby yet.</p>
             </div>
 
@@ -600,7 +600,7 @@
     <div id="screen-player-waiting" class="screen-overlay" style="display:none;">
         <div class="lobby-box" style="max-width:540px; text-align:center;">
             <div style="font-size:42px; margin-bottom:10px;">🎟️</div>
-            <h1 style="color:#00BCD4; margin-bottom:6px;">You're In! <span style="font-size:14px; color:#8a8a9e;">v7.5.2</span></h1>
+            <h1 style="color:#00BCD4; margin-bottom:6px;">You're In! <span style="font-size:14px; color:#8a8a9e;">v7.5.3</span></h1>
             <p class="subtitle" style="margin-bottom:18px;">Joined Room <strong id="waiting-room-code" style="color:#fff; font-family:monospace;"></strong> as <strong id="waiting-player-name" style="color:#4CAF50;"></strong> (starting fresh at $0).</p>
             <div style="background:#171725; border:1px solid #2c2c44; border-radius:10px; padding:16px; margin-bottom:20px; font-size:14px; color:#c8c8dc;">
                 Waiting for the Banker / Host to press <strong>Start Game</strong>...
@@ -611,14 +611,14 @@
 
     <div id="active-game-shell" class="app-shell">
         <div class="mobile-topbar">
-            <div style="font-weight:800; color:#4CAF50; font-size:15px;">🎩 Monopoly OS v7.5.2 <span id="mobile-room-badge" style="font-family:monospace; color:#00BCD4; font-size:12px;"></span></div>
+            <div style="font-weight:800; color:#4CAF50; font-size:15px;">🎩 Monopoly OS v7.5.3 <span id="mobile-room-badge" style="font-family:monospace; color:#00BCD4; font-size:12px;"></span></div>
             <button class="btn-secondary btn-xs" onclick="toggleMobileNav()">☰ Menu</button>
         </div>
 
         <div id="sidebar-nav" class="sidebar">
             <div class="brand">
                 <h2 id="sidebar-role-title">🎩 Monopoly OS</h2>
-                <p id="sidebar-role-sub">Banker Companion • v7.5.2</p>
+                <p id="sidebar-role-sub">Banker Companion • v7.5.3</p>
                 <div class="room-pill" id="sidebar-room-code">ROOM: --- ---</div>
             </div>
             <ul id="nav-menu-list" class="nav-menu"></ul>
@@ -738,7 +738,7 @@
 
             <div id="tab-stocks" class="tab-view">
                 <h1>📈 Stock Market</h1>
-                <div class="subtitle">Trade S&amp;P 500 and board sector stocks using your <strong>Digital Vault</strong>. Scrub the round slider below any chart to inspect round prices without scroll pop-ups.</div>
+                <div class="subtitle">Trade S&amp;P 500 and board sector stocks using your <strong>Digital Vault</strong>. Steady compounding growth up to $5,000.</div>
 
                 <div class="market-toolbar">
                     <div class="trader-selector-box" style="display:flex; align-items:center; gap:10px; flex:1; min-width:220px;">
@@ -758,7 +758,7 @@
 
             <div id="tab-crypto" class="tab-view">
                 <h1>🚀 Crypto Market</h1>
-                <div class="subtitle">Trade independent crypto coins with higher round swings and solo-holder drift bonuses. Scrub the round slider below any chart to inspect round history.</div>
+                <div class="subtitle">High-swing coins with bounce protection (no $2 deadlocks) and solo-holder drift bonuses up to $4,000.</div>
 
                 <div class="market-toolbar">
                     <div class="trader-selector-box" style="display:flex; align-items:center; gap:10px; flex:1; min-width:220px;">
@@ -1065,12 +1065,12 @@
 
     <script>
         const MAX_SAFE_VALUE = 1000000000;
-        const MAX_STOCK_PRICE = 650;
-        const MAX_CRYPTO_PRICE = 500;
+        const MAX_STOCK_PRICE = 5000;
+        const MAX_CRYPTO_PRICE = 4000;
         const LOAN_INTEREST_RATE = 0.06;
-        const STORAGE_KEY = "monopoly_os_v7_5_2_live_state";
-        const ROLE_SESSION_KEY = "monopoly_os_v7_5_2_tab_role";
-        const CAREER_STATS_KEY = "monopoly_os_v7_5_2_personal_stats";
+        const STORAGE_KEY = "monopoly_os_v7_5_3_live_state";
+        const ROLE_SESSION_KEY = "monopoly_os_v7_5_3_tab_role";
+        const CAREER_STATS_KEY = "monopoly_os_v7_5_3_personal_stats";
 
         let roomCode = "";
         let roleMode = "none";
@@ -1124,15 +1124,15 @@
             };
         }
 
-        function normalizeAssetHistory(asset, fallbackPrice) {
-            const safePrice = clampPrice(asset?.price ?? fallbackPrice, 2, MAX_STOCK_PRICE);
+        function normalizeAssetHistory(asset, fallbackPrice, maxLimit = MAX_STOCK_PRICE) {
+            const safePrice = clampPrice(asset?.price ?? fallbackPrice, 2, maxLimit);
             const rawHist = Array.isArray(asset?.history) ? asset.history : [];
             const cleanHist = rawHist
                 .filter(h => h && typeof h.price === "number" && Number.isFinite(h.price))
                 .map((h, idx) => ({
                     round: typeof h.round === "number" ? h.round : idx,
                     label: h.label || (idx === 0 ? "Start (R0)" : `Round ${idx}`),
-                    price: clampPrice(h.price, 2, MAX_STOCK_PRICE)
+                    price: clampPrice(h.price, 2, maxLimit)
                 }));
             if (cleanHist.length === 0) {
                 return [{ round: 0, label: "Start (R0)", price: safePrice }];
@@ -1163,7 +1163,7 @@
             } catch (_) {}
         }
 
-        const syncChannel = ('BroadcastChannel' in window) ? new BroadcastChannel('monopoly_os_v7_5_2_channel') : null;
+        const syncChannel = ('BroadcastChannel' in window) ? new BroadcastChannel('monopoly_os_v7_5_3_channel') : null;
         if (syncChannel) {
             syncChannel.onmessage = (ev) => {
                 if (ev.data && ev.data.type === 'STATE_UPDATE' && normalizeRoomCode(ev.data.roomCode) === roomCode) {
@@ -1360,7 +1360,7 @@
             return Number.isInteger(clean) ? String(clean) : clean.toFixed(2).replace(/\.?0+$/, '');
         }
 
-        function clampPrice(val, minVal = 2, maxVal = MAX_CRYPTO_PRICE) {
+        function clampPrice(val, minVal = 2, maxVal = MAX_STOCK_PRICE) {
             if (!Number.isFinite(val)) return minVal;
             return Math.min(maxVal, Math.max(minVal, Math.round(val)));
         }
@@ -1397,14 +1397,14 @@
         ];
 
         const defaultCryptoCoins = [
-            { id: "cry_purple", name: "Purple Coin", ticker: "PRPL", hex: "#7B1FA2", price: 25, history: [{ round: 0, label: "Start (R0)", price: 25 }], lastChangePct: 0 },
-            { id: "cry_lightblue", name: "SkyBlue Token", ticker: "SKYT", hex: "#87CEEB", price: 40, history: [{ round: 0, label: "Start (R0)", price: 40 }], lastChangePct: 0 },
-            { id: "cry_pink", name: "Magenta Cash", ticker: "MGNT", hex: "#FF69B4", price: 55, history: [{ round: 0, label: "Start (R0)", price: 55 }], lastChangePct: 0 },
-            { id: "cry_orange", name: "Tangerine Chain", ticker: "TNGX", hex: "#FF9800", price: 75, history: [{ round: 0, label: "Start (R0)", price: 75 }], lastChangePct: 0 },
-            { id: "cry_red", name: "Crimson Protocol", ticker: "CRMS", hex: "#F44336", price: 90, history: [{ round: 0, label: "Start (R0)", price: 90 }], lastChangePct: 0 },
-            { id: "cry_yellow", name: "Solaris Coin", ticker: "SLRS", hex: "#FFEB3B", price: 110, history: [{ round: 0, label: "Start (R0)", price: 110 }], lastChangePct: 0 },
-            { id: "cry_green", name: "Emerald DeFi", ticker: "EMLD", hex: "#4CAF50", price: 135, history: [{ round: 0, label: "Start (R0)", price: 135 }], lastChangePct: 0 },
-            { id: "cry_darkblue", name: "Sapphire Prime", ticker: "SPHR", hex: "#3f51b5", price: 160, history: [{ round: 0, label: "Start (R0)", price: 160 }], lastChangePct: 0 }
+            { id: "cry_purple", name: "Purple Coin", ticker: "PRPL", hex: "#7B1FA2", basePrice: 25, price: 25, history: [{ round: 0, label: "Start (R0)", price: 25 }], lastChangePct: 0 },
+            { id: "cry_lightblue", name: "SkyBlue Token", ticker: "SKYT", hex: "#87CEEB", basePrice: 40, price: 40, history: [{ round: 0, label: "Start (R0)", price: 40 }], lastChangePct: 0 },
+            { id: "cry_pink", name: "Magenta Cash", ticker: "MGNT", hex: "#FF69B4", basePrice: 55, price: 55, history: [{ round: 0, label: "Start (R0)", price: 55 }], lastChangePct: 0 },
+            { id: "cry_orange", name: "Tangerine Chain", ticker: "TNGX", hex: "#FF9800", basePrice: 75, price: 75, history: [{ round: 0, label: "Start (R0)", price: 75 }], lastChangePct: 0 },
+            { id: "cry_red", name: "Crimson Protocol", ticker: "CRMS", hex: "#F44336", basePrice: 90, price: 90, history: [{ round: 0, label: "Start (R0)", price: 90 }], lastChangePct: 0 },
+            { id: "cry_yellow", name: "Solaris Coin", ticker: "SLRS", hex: "#FFEB3B", basePrice: 110, price: 110, history: [{ round: 0, label: "Start (R0)", price: 110 }], lastChangePct: 0 },
+            { id: "cry_green", name: "Emerald DeFi", ticker: "EMLD", hex: "#4CAF50", basePrice: 135, price: 135, history: [{ round: 0, label: "Start (R0)", price: 135 }], lastChangePct: 0 },
+            { id: "cry_darkblue", name: "Sapphire Prime", ticker: "SPHR", hex: "#3f51b5", basePrice: 160, price: 160, history: [{ round: 0, label: "Start (R0)", price: 160 }], lastChangePct: 0 }
         ];
 
         let sectorStocks = JSON.parse(JSON.stringify(defaultSectorStocks));
@@ -1533,7 +1533,7 @@
                         ...def,
                         ...inc,
                         price: clampPrice(inc.price ?? def.basePrice, 5, MAX_STOCK_PRICE),
-                        history: normalizeAssetHistory(inc, def.basePrice)
+                        history: normalizeAssetHistory(inc, def.basePrice, MAX_STOCK_PRICE)
                     };
                 });
             }
@@ -1543,8 +1543,8 @@
                     return {
                         ...def,
                         ...inc,
-                        price: clampPrice(inc.price ?? def.price, 2, MAX_CRYPTO_PRICE),
-                        history: normalizeAssetHistory(inc, def.price)
+                        price: clampPrice(inc.price ?? def.price, 4, MAX_CRYPTO_PRICE),
+                        history: normalizeAssetHistory(inc, def.price, MAX_CRYPTO_PRICE)
                     };
                 });
             }
@@ -1553,7 +1553,7 @@
                     ...sp500Stock,
                     ...snap.sp500Stock,
                     price: clampPrice(snap.sp500Stock.price ?? computeSP500Price(), 5, MAX_STOCK_PRICE),
-                    history: normalizeAssetHistory(snap.sp500Stock, computeSP500Price())
+                    history: normalizeAssetHistory(snap.sp500Stock, computeSP500Price(), MAX_STOCK_PRICE)
                 };
             }
             if (Array.isArray(snap.propertyDatabase)) propertyDatabase = snap.propertyDatabase;
@@ -1702,9 +1702,9 @@
             const hint = document.getElementById('origin-sync-hint');
             if (!hint) return;
             if (window.location.protocol === "file:") {
-                hint.innerText = "Monopoly OS v7.5.2 • Firebase sync ready — host on HTTPS / GitHub Pages so other devices can join by room code.";
+                hint.innerText = "Monopoly OS v7.5.3 • Firebase sync ready — host on HTTPS / GitHub Pages so other devices can join by room code.";
             } else {
-                hint.innerText = "Monopoly OS v7.5.2 • Round-safe sync, separate Stock & Crypto tabs, slider chart inspection & fast requests.";
+                hint.innerText = "Monopoly OS v7.5.3 • Balanced multi-round stock & crypto growth, slider chart inspection & fast requests.";
             }
         }
 
@@ -2382,20 +2382,23 @@
 
                 const boundedFlow = Math.max(-8, Math.min(8, netUnits));
                 const tradePressure = boundedFlow * 0.008;
-                const meanReversion = oldPrice > stk.basePrice * 1.8 ? -0.025 : 0;
+                const highTierDrag = oldPrice > stk.basePrice * 12 ? -0.015 : 0;
 
-                let drift = (Math.random() * 0.095) - 0.035 + meanReversion;
+                // Steady long-term growth bias (~+1.6% base mean) with realistic dips and rallies
+                let drift = (Math.random() * 0.11) - 0.038 + highTierDrag;
                 drift += ownedCount * 0.006;
                 drift += Math.min(0.03, totalHouses * 0.004);
                 if (isMonopoly) drift += 0.015;
                 drift += tradePressure;
-                drift += (currentEconShift / 100) * 0.08;
-                if (disasterZones.includes(stk.group)) drift -= 0.08;
+                drift += (currentEconShift / 100) * 0.06;
+                if (disasterZones.includes(stk.group)) drift -= 0.06;
 
-                const newPrice = clampPrice(oldPrice * (1 + drift), 5, MAX_STOCK_PRICE);
+                let newPrice = clampPrice(oldPrice * (1 + drift), 8, MAX_STOCK_PRICE);
+                if (newPrice === oldPrice && drift > 0.01) newPrice = clampPrice(oldPrice + 1, 8, MAX_STOCK_PRICE);
+
                 stk.price = newPrice;
                 stk.lastChangePct = oldPrice > 0 ? ((newPrice - oldPrice) / oldPrice) * 100 : 0;
-                stk.history = normalizeAssetHistory(stk, oldPrice);
+                stk.history = normalizeAssetHistory(stk, oldPrice, MAX_STOCK_PRICE);
                 stk.history.push({ round: roundNumber, label: `Round ${roundNumber}`, price: newPrice });
                 scrubberIndexByAsset[stk.id] = stk.history.length - 1;
 
@@ -2404,10 +2407,10 @@
 
             const oldSP = sp500Stock.price;
             const spFlow = Math.max(-8, Math.min(8, roundFlowSnapshot[sp500Stock.id] || 0));
-            const newSP = clampPrice(computeSP500Price() * (1 + spFlow * 0.006), 5, MAX_STOCK_PRICE);
+            const newSP = clampPrice(computeSP500Price() * (1 + spFlow * 0.006), 8, MAX_STOCK_PRICE);
             sp500Stock.price = newSP;
             sp500Stock.lastChangePct = oldSP > 0 ? ((newSP - oldSP) / oldSP) * 100 : 0;
-            sp500Stock.history = normalizeAssetHistory(sp500Stock, oldSP);
+            sp500Stock.history = normalizeAssetHistory(sp500Stock, oldSP, MAX_STOCK_PRICE);
             sp500Stock.history.push({ round: roundNumber, label: `Round ${roundNumber}`, price: newSP });
             scrubberIndexByAsset[sp500Stock.id] = sp500Stock.history.length - 1;
 
@@ -2424,12 +2427,22 @@
                 const soloBonusDrift = soloHolder ? 0.03 : 0;
                 if (soloHolder) soloBoostedCoins.push(`${coin.ticker} (${soloHolder.name})`);
 
-                const highExtensionPull = oldPrice > 240 ? -0.08 : (oldPrice > 160 ? -0.03 : 0);
-                const swing = (Math.random() * 0.52) - 0.28 + coinFlowDrift + soloBonusDrift + highExtensionPull;
-                const newPrice = clampPrice(oldPrice * (1 + swing), 2, MAX_CRYPTO_PRICE);
+                let newPrice;
+                if (oldPrice <= 15) {
+                    // Oversold recovery bounce so coins never stay trapped at $2-$5
+                    const bounce = Math.floor(Math.random() * 8) + 2;
+                    newPrice = clampPrice(oldPrice + bounce, 4, MAX_CRYPTO_PRICE);
+                } else {
+                    const topTrim = oldPrice > 2500 ? -0.04 : 0;
+                    // Balanced volatile swing (-22% to +29%, +3.5% average) so coins rise over time without exploding in 20 rounds
+                    const swing = (Math.random() * 0.51) - 0.22 + coinFlowDrift + soloBonusDrift + topTrim;
+                    newPrice = clampPrice(oldPrice * (1 + swing), 4, MAX_CRYPTO_PRICE);
+                    if (newPrice === oldPrice && swing > 0.02) newPrice = clampPrice(oldPrice + 1, 4, MAX_CRYPTO_PRICE);
+                }
+
                 coin.price = newPrice;
                 coin.lastChangePct = oldPrice > 0 ? ((newPrice - oldPrice) / oldPrice) * 100 : 0;
-                coin.history = normalizeAssetHistory(coin, oldPrice);
+                coin.history = normalizeAssetHistory(coin, oldPrice, MAX_CRYPTO_PRICE);
                 coin.history.push({ round: roundNumber, label: `Round ${roundNumber}`, price: newPrice });
                 scrubberIndexByAsset[coin.id] = coin.history.length - 1;
 

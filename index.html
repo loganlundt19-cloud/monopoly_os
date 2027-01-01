@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Monopoly OS v7.5.1 — Host & Player Live Companion</title>
+    <title>Monopoly OS v7.5.2 — Host & Player Live Companion</title>
     <style>
         *, *::before, *::after { box-sizing: border-box; }
         body {
@@ -231,11 +231,11 @@
         .tab-view.active { display: block; }
 
         h1 { margin-top: 0; margin-bottom: 8px; font-size: 26px; font-weight: 700; }
-        .subtitle { color: #8a8a9e; margin-bottom: 24px; font-size: 14px; line-height: 1.5; }
+        .subtitle { color: #8a8a9e; margin-bottom: 20px; font-size: 14px; line-height: 1.5; }
 
-        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
-        .card { background: #222235; border-radius: 12px; padding: 22px; margin-bottom: 22px; box-shadow: 0 8px 16px rgba(0,0,0,0.2); border: 1px solid #2d2d44; }
-        .card-header { margin-top: 0; margin-bottom: 16px; font-size: 17px; font-weight: 600; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; border-bottom: 1px solid #2d2d44; padding-bottom: 12px; }
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; }
+        .card { background: #222235; border-radius: 12px; padding: 20px; margin-bottom: 20px; box-shadow: 0 8px 16px rgba(0,0,0,0.2); border: 1px solid #2d2d44; }
+        .card-header { margin-top: 0; margin-bottom: 14px; font-size: 17px; font-weight: 600; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; border-bottom: 1px solid #2d2d44; padding-bottom: 12px; }
 
         .border-master { border-top: 4px solid #E91E63; }
         .border-economy { border-top: 4px solid #9C27B0; }
@@ -244,9 +244,9 @@
         .border-sp500 { border-top: 4px solid #00E676; }
         .border-req { border-top: 4px solid #E91E63; }
 
-        .form-group { margin-bottom: 14px; }
+        .form-group { margin-bottom: 12px; }
         label { display: block; margin-bottom: 6px; font-size: 13px; color: #a0a0b0; font-weight: 500; }
-        input, select {
+        input[type="text"], input[type="number"], input[type="email"], input[type="password"], select {
             width: 100%;
             padding: 11px 12px;
             background-color: #161622;
@@ -295,7 +295,7 @@
         }
 
         button {
-            padding: 11px 16px;
+            padding: 11px 15px;
             font-size: 13px;
             font-weight: 600;
             cursor: pointer;
@@ -322,9 +322,20 @@
         .btn-sm { padding: 7px 11px; font-size: 12px; border-radius: 6px; }
         .btn-xs { padding: 5px 8px; font-size: 11px; border-radius: 5px; }
 
-        .metric-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 18px; }
-        .metric-box { text-align: center; padding: 15px; background: #1c1c2b; border-radius: 10px; border: 1px solid #2b2b42; }
-        .metric-val { font-size: 25px; font-weight: 700; margin-bottom: 4px; }
+        .quick-chip-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+        .chip-btn {
+            background: #171726;
+            border: 1px solid #3c3c5c;
+            color: #d8d8ee;
+            padding: 6px 10px;
+            font-size: 12px;
+            border-radius: 999px;
+        }
+        .chip-btn:hover { border-color: #00BCD4; color: #fff; }
+
+        .metric-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 12px; margin-bottom: 18px; }
+        .metric-box { text-align: center; padding: 14px; background: #1c1c2b; border-radius: 10px; border: 1px solid #2b2b42; }
+        .metric-val { font-size: 24px; font-weight: 700; margin-bottom: 4px; }
         .metric-lbl { font-size: 11px; color: #8a8a9e; text-transform: uppercase; }
 
         .table-wrap { width: 100%; overflow-x: auto; }
@@ -370,7 +381,7 @@
         .property-tag { display: inline-block; padding: 2px 6px; border-radius: 4px; font-size: 11px; font-weight: bold; margin: 2px; color: #fff; text-shadow: 1px 1px 1px rgba(0,0,0,0.5); }
 
         .market-toolbar { display: flex; justify-content: space-between; align-items: center; background: #222235; padding: 14px 18px; border-radius: 10px; margin-bottom: 18px; border: 1px solid #2d2d44; flex-wrap: wrap; gap: 12px; }
-        .market-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 16px; margin-bottom: 24px; }
+        .market-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; margin-bottom: 24px; }
         .asset-card { background: #1f1f30; border: 1px solid #2d2d44; border-radius: 10px; padding: 15px; position: relative; }
         .asset-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; gap: 8px; }
         .asset-title { font-size: 15px; font-weight: 700; color: #fff; margin: 0; }
@@ -382,69 +393,52 @@
         .trend-flat { color: #8a8a9e; font-size: 12px; font-weight: 700; }
 
         .sparkline-wrap {
-            position: relative;
             background: #151521;
             border: 1px solid #29293d;
             border-radius: 8px;
-            padding: 8px;
+            padding: 8px 10px;
             margin: 10px 0;
-            cursor: crosshair;
-            user-select: none;
-            touch-action: none;
             display: flex;
             flex-direction: column;
             align-items: center;
         }
         .sp500-chart-frame {
             width: 100%;
-            max-width: 540px;
-            height: 120px;
+            max-width: 520px;
+            height: 110px;
             display: flex;
             align-items: center;
             justify-content: center;
         }
         .standard-chart-frame {
             width: 100%;
-            height: 62px;
+            height: 58px;
             display: flex;
             align-items: center;
             justify-content: center;
         }
-        .chart-hover-popup {
-            display: none;
-            position: absolute;
-            bottom: calc(100% + 8px);
-            left: 50%;
-            transform: translateX(-50%);
-            min-width: 220px;
-            max-width: 290px;
-            background: #10101a;
-            border: 1px solid #00BCD4;
-            border-radius: 8px;
-            padding: 9px 11px;
-            z-index: 50;
-            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.65);
-            pointer-events: none;
-            font-size: 11px;
-            color: #e2e2f0;
-            line-height: 1.45;
+        .chart-scrub-panel {
+            width: 100%;
+            margin-top: 6px;
+            padding-top: 6px;
+            border-top: 1px dashed #28283c;
         }
-        .sparkline-wrap:hover .chart-hover-popup,
-        .sparkline-wrap.inspecting .chart-hover-popup {
-            display: block;
-        }
-        .popup-top-row {
+        .chart-scrub-row {
             display: flex;
             justify-content: space-between;
             align-items: center;
             gap: 8px;
-            font-weight: 700;
-            color: #fff;
-            border-bottom: 1px dashed #2d2d44;
-            padding-bottom: 4px;
-            margin-bottom: 5px;
+            font-size: 11px;
+            color: #c8c8dc;
+            margin-bottom: 4px;
+            flex-wrap: wrap;
         }
-        .popup-trade-tag { margin-top: 4px; font-size: 11px; font-weight: 600; }
+        input[type="range"].round-slider {
+            width: 100%;
+            accent-color: #00BCD4;
+            cursor: pointer;
+            margin: 2px 0;
+        }
         .chart-legend-mini {
             width: 100%;
             display: flex;
@@ -452,7 +446,7 @@
             align-items: center;
             font-size: 10px;
             color: #8a8a9e;
-            margin-top: 6px;
+            margin-top: 4px;
             gap: 8px;
             flex-wrap: wrap;
         }
@@ -512,7 +506,7 @@
                 padding: 12px 0;
             }
             .sidebar.mobile-open { display: flex; }
-            .main-content { padding: 18px 14px; }
+            .main-content { padding: 16px 12px; }
             .lobby-box { padding: 22px 16px; }
             .room-code-digits { font-size: 26px; letter-spacing: 3px; }
             h1 { font-size: 22px; }
@@ -524,7 +518,7 @@
     <div id="screen-landing" class="screen-overlay">
         <div class="lobby-box">
             <div class="lobby-brand">
-                <h1>🎩 Monopoly OS <span style="font-size:15px; background:#292942; color:#00BCD4; padding:4px 10px; border-radius:999px; vertical-align:middle;">v7.5.1</span></h1>
+                <h1>🎩 Monopoly OS <span style="font-size:15px; background:#292942; color:#00BCD4; padding:4px 10px; border-radius:999px; vertical-align:middle;">v7.5.2</span></h1>
                 <p>Host a game as Banker or join with a 6-character code. Every new game starts at $0 with zero leftover items or ghost players.</p>
             </div>
 
@@ -579,7 +573,7 @@
     <div id="screen-host-lobby" class="screen-overlay" style="display:none;">
         <div class="lobby-box">
             <div class="lobby-brand">
-                <h1>🕹️ Banker Lobby <span style="font-size:14px; color:#00BCD4;">v7.5.1</span></h1>
+                <h1>🕹️ Banker Lobby <span style="font-size:14px; color:#00BCD4;">v7.5.2</span></h1>
                 <p>Share this code with players, or click <strong>Start Game</strong> right now even if no one is in the lobby yet.</p>
             </div>
 
@@ -606,7 +600,7 @@
     <div id="screen-player-waiting" class="screen-overlay" style="display:none;">
         <div class="lobby-box" style="max-width:540px; text-align:center;">
             <div style="font-size:42px; margin-bottom:10px;">🎟️</div>
-            <h1 style="color:#00BCD4; margin-bottom:6px;">You're In! <span style="font-size:14px; color:#8a8a9e;">v7.5.1</span></h1>
+            <h1 style="color:#00BCD4; margin-bottom:6px;">You're In! <span style="font-size:14px; color:#8a8a9e;">v7.5.2</span></h1>
             <p class="subtitle" style="margin-bottom:18px;">Joined Room <strong id="waiting-room-code" style="color:#fff; font-family:monospace;"></strong> as <strong id="waiting-player-name" style="color:#4CAF50;"></strong> (starting fresh at $0).</p>
             <div style="background:#171725; border:1px solid #2c2c44; border-radius:10px; padding:16px; margin-bottom:20px; font-size:14px; color:#c8c8dc;">
                 Waiting for the Banker / Host to press <strong>Start Game</strong>...
@@ -617,14 +611,14 @@
 
     <div id="active-game-shell" class="app-shell">
         <div class="mobile-topbar">
-            <div style="font-weight:800; color:#4CAF50; font-size:15px;">🎩 Monopoly OS v7.5.1 <span id="mobile-room-badge" style="font-family:monospace; color:#00BCD4; font-size:12px;"></span></div>
+            <div style="font-weight:800; color:#4CAF50; font-size:15px;">🎩 Monopoly OS v7.5.2 <span id="mobile-room-badge" style="font-family:monospace; color:#00BCD4; font-size:12px;"></span></div>
             <button class="btn-secondary btn-xs" onclick="toggleMobileNav()">☰ Menu</button>
         </div>
 
         <div id="sidebar-nav" class="sidebar">
             <div class="brand">
                 <h2 id="sidebar-role-title">🎩 Monopoly OS</h2>
-                <p id="sidebar-role-sub">Banker Companion • v7.5.1</p>
+                <p id="sidebar-role-sub">Banker Companion • v7.5.2</p>
                 <div class="room-pill" id="sidebar-room-code">ROOM: --- ---</div>
             </div>
             <ul id="nav-menu-list" class="nav-menu"></ul>
@@ -742,43 +736,58 @@
                 </div>
             </div>
 
-            <div id="tab-market" class="tab-view">
-                <h1>📈 Markets &amp; Portfolios</h1>
-                <div class="subtitle">Move funds freely between your <strong>Digital Vault</strong> and <strong>Stock / Crypto</strong> positions. Prices stay locked until the Banker advances the round. Hover over any graph to inspect round prices, holdings, and green (buy) / red (sell) dots.</div>
+            <div id="tab-stocks" class="tab-view">
+                <h1>📈 Stock Market</h1>
+                <div class="subtitle">Trade S&amp;P 500 and board sector stocks using your <strong>Digital Vault</strong>. Scrub the round slider below any chart to inspect round prices without scroll pop-ups.</div>
 
                 <div class="market-toolbar">
-                    <div id="trader-selector-box" style="display:flex; align-items:center; gap:10px; flex:1; min-width:220px;">
+                    <div class="trader-selector-box" style="display:flex; align-items:center; gap:10px; flex:1; min-width:220px;">
                         <label style="margin:0; white-space:nowrap; color:#fff; font-weight:700;">Active Trader:</label>
-                        <select id="market-active-player" onchange="renderMarketTab()" style="max-width:260px;"></select>
+                        <select class="market-active-player-select" onchange="onMarketTraderChange(this.value)" style="max-width:260px;"></select>
                     </div>
-                    <div id="active-trader-summary" style="font-size:13px; color:#c8c8dc;">
-                        Register or join as a player to trade assets.
+                    <div class="active-trader-summary-box" style="font-size:13px; color:#c8c8dc;">
+                        Register or join as a player to trade stocks.
                     </div>
                 </div>
 
                 <div class="card border-sp500" id="sp500-container"></div>
 
-                <h2 style="margin-top:22px; margin-bottom:10px;">🏛️ Board Sector Stocks</h2>
+                <h2 style="margin-top:20px; margin-bottom:10px;">🏛️ Board Sector Stocks</h2>
                 <div class="market-grid" id="sector-stocks-grid"></div>
+            </div>
 
-                <h2 style="margin-top:22px; margin-bottom:10px;">🚀 Independent Crypto Coins</h2>
+            <div id="tab-crypto" class="tab-view">
+                <h1>🚀 Crypto Market</h1>
+                <div class="subtitle">Trade independent crypto coins with higher round swings and solo-holder drift bonuses. Scrub the round slider below any chart to inspect round history.</div>
+
+                <div class="market-toolbar">
+                    <div class="trader-selector-box" style="display:flex; align-items:center; gap:10px; flex:1; min-width:220px;">
+                        <label style="margin:0; white-space:nowrap; color:#fff; font-weight:700;">Active Trader:</label>
+                        <select class="market-active-player-select" onchange="onMarketTraderChange(this.value)" style="max-width:260px;"></select>
+                    </div>
+                    <div class="active-trader-summary-box" style="font-size:13px; color:#c8c8dc;">
+                        Register or join as a player to trade crypto.
+                    </div>
+                </div>
+
                 <div class="market-grid" id="crypto-coins-grid"></div>
             </div>
 
-            <div id="tab-player-hub" class="tab-view">
-                <h1>🎟️ My Player Hub</h1>
-                <div class="subtitle">Submit requests to the Banker for cash in/out, Pass GO, loans (deposited straight into your Vault when approved), transfers, deeds, or houses.</div>
+            <div id="tab-quick-actions" class="tab-view">
+                <h1>⚡ Fast Actions &amp; Requests</h1>
+                <div class="subtitle">Tap quick dollar chips or submit one-step requests to the Banker without slow forms.</div>
 
                 <div id="player-my-summary" class="metric-container"></div>
 
-                <div class="card border-vault">
-                    <div class="card-header">🏅 My Personal Account Records (All Games)</div>
-                    <div id="hub-personal-stats"></div>
-                </div>
-
                 <div class="grid-2">
                     <div class="card border-vault">
-                        <div class="card-header">💵 Cash In / Out, Pass GO &amp; Loan Request</div>
+                        <div class="card-header">💵 Cash &amp; Loan Requests</div>
+                        <div class="quick-chip-row">
+                            <button type="button" class="chip-btn" onclick="setQuickAmount('req-cash-amount', 50)">+$50</button>
+                            <button type="button" class="chip-btn" onclick="setQuickAmount('req-cash-amount', 100)">+$100</button>
+                            <button type="button" class="chip-btn" onclick="setQuickAmount('req-cash-amount', 200)">+$200</button>
+                            <button type="button" class="chip-btn" onclick="setQuickAmount('req-cash-amount', 500)">+$500</button>
+                        </div>
                         <div class="form-group">
                             <label>Amount ($)</label>
                             <input type="number" id="req-cash-amount" value="200" min="1" step="10">
@@ -787,30 +796,35 @@
                             <button class="btn-primary" onclick="submitPlayerRequest('CASH_IN')">Cash In</button>
                             <button class="btn-warn" onclick="submitPlayerRequest('CASH_OUT')">Cash Out</button>
                             <button class="btn-info" onclick="submitPlayerRequest('PASS_GO')">Pass GO ($<span id="player-pass-go-amt">200</span>)</button>
-                            <button class="btn-secondary" onclick="submitPlayerRequest('REQUEST_LOAN')">🏦 Request Loan (+6%/rd)</button>
+                            <button class="btn-secondary" onclick="submitPlayerRequest('REQUEST_LOAN')">🏦 Loan (+6%/rd)</button>
                         </div>
-                        <p style="font-size:11px; color:#8a8a9e; margin:10px 0 0 0;">Loans accrue <strong>+6% interest each round</strong> and deposit directly into your Digital Vault once approved.</p>
                     </div>
 
                     <div class="card border-bank">
-                        <div class="card-header">🔁 Direct Player Transfer Request</div>
+                        <div class="card-header">🔁 Fast Player Transfer</div>
                         <div class="form-group">
-                            <label>Send To Player</label>
+                            <label>Send To</label>
                             <select id="req-transfer-target"></select>
                         </div>
+                        <div class="quick-chip-row">
+                            <button type="button" class="chip-btn" onclick="setQuickAmount('req-transfer-amount', 25)">$25</button>
+                            <button type="button" class="chip-btn" onclick="setQuickAmount('req-transfer-amount', 50)">$50</button>
+                            <button type="button" class="chip-btn" onclick="setQuickAmount('req-transfer-amount', 100)">$100</button>
+                            <button type="button" class="chip-btn" onclick="setQuickAmount('req-transfer-amount', 200)">$200</button>
+                        </div>
                         <div class="form-group">
-                            <label>Transfer Amount ($ from your Vault)</label>
+                            <label>Amount ($)</label>
                             <input type="number" id="req-transfer-amount" value="100" min="1" step="10">
                         </div>
-                        <button class="btn-primary" style="width:100%;" onclick="submitPlayerRequest('PLAYER_TRANSFER')">Send Transfer Request to Banker</button>
+                        <button class="btn-primary" style="width:100%;" onclick="submitPlayerRequest('PLAYER_TRANSFER')">Send Transfer Request</button>
                     </div>
                 </div>
 
                 <div class="grid-2">
                     <div class="card border-economy">
-                        <div class="card-header">🏠 Request Property Buy or House</div>
+                        <div class="card-header">🏠 Property &amp; House Request</div>
                         <div class="form-group">
-                            <label>Color-Coded Property Picker</label>
+                            <label>Pick Property</label>
                             <div class="prop-picker-row">
                                 <div id="req-prop-swatch" class="prop-color-swatch" style="background:#7B1FA2;"></div>
                                 <select id="req-prop-select" onchange="updatePropertyPickerPreview()"></select>
@@ -818,19 +832,24 @@
                             <div id="req-prop-preview" class="prop-picker-preview"></div>
                         </div>
                         <div class="flex-actions">
-                            <button class="btn-primary" onclick="submitPlayerRequest('BUY_PROPERTY')">Request to Buy Deed</button>
-                            <button class="btn-secondary" onclick="submitPlayerRequest('ADD_HOUSE')">Request +1 House / Hotel</button>
+                            <button class="btn-primary" onclick="submitPlayerRequest('BUY_PROPERTY')">Buy Deed</button>
+                            <button class="btn-secondary" onclick="submitPlayerRequest('ADD_HOUSE')">+1 House / Hotel</button>
                         </div>
                     </div>
 
                     <div class="card border-req">
-                        <div class="card-header">📋 My Submitted Requests</div>
+                        <div class="card-header">📋 Recent Requests</div>
                         <div id="player-my-requests-list"></div>
                     </div>
                 </div>
 
+                <div class="card border-vault">
+                    <div class="card-header">🏅 Personal Records (All Games)</div>
+                    <div id="hub-personal-stats"></div>
+                </div>
+
                 <div class="card">
-                    <div class="card-header">🛡️ My Owned Deeds (Toggle Insurance)</div>
+                    <div class="card-header">🛡️ My Owned Deeds (Tap to Toggle Insurance)</div>
                     <div id="player-owned-props-list" class="property-grid" style="margin-bottom:0;"></div>
                 </div>
             </div>
@@ -853,7 +872,7 @@
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-        import { getDatabase, ref, set, get, onValue } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
+        import { getDatabase, ref, set, get, onValue, runTransaction } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
         import {
             getAuth,
             onAuthStateChanged,
@@ -880,7 +899,6 @@
         const auth = getAuth(app);
 
         let activeUnsubscribe = null;
-        let lastSyncedStamp = 0;
         let authResolved = false;
         const authReadyWaiters = [];
 
@@ -992,11 +1010,24 @@
                 if (!cleanCode) return;
                 const user = await waitForSignedInUser();
                 if (!user) return;
-                const stamp = Date.now() + Math.random();
-                lastSyncedStamp = stamp;
+                const stamp = Date.now();
                 const roomRef = ref(db, `rooms/${cleanCode}`);
                 try {
-                    await set(roomRef, { ...snapshot, roomCode: cleanCode, _syncStamp: stamp });
+                    const txResult = await runTransaction(roomRef, (currentRemote) => {
+                        const incomingRound = Number(snapshot.roundNumber || 0);
+                        const remoteRound = Number(currentRemote?.roundNumber || 0);
+                        const remoteStamp = Number(currentRemote?._syncStamp || 0);
+                        if (currentRemote && remoteRound > incomingRound) {
+                            return currentRemote;
+                        }
+                        if (currentRemote && remoteRound === incomingRound && remoteStamp > stamp && snapshot.allowStaleGuard !== false) {
+                            return currentRemote;
+                        }
+                        return { ...snapshot, roomCode: cleanCode, _syncStamp: stamp };
+                    });
+                    if (txResult.committed && txResult.snapshot && typeof window.loadFromSnapshot === "function") {
+                        window.loadFromSnapshot(txResult.snapshot.val(), false);
+                    }
                 } catch (err) {
                     console.error("Firebase saveRoom failed:", err);
                 }
@@ -1024,8 +1055,6 @@
                     if (!snapshot.exists()) return;
                     const remoteData = snapshot.val();
                     if (!remoteData) return;
-                    if (remoteData._syncStamp === lastSyncedStamp && !remoteData.lobbyStarted) return;
-                    lastSyncedStamp = remoteData._syncStamp || lastSyncedStamp;
                     if (typeof window.loadFromSnapshot === "function") {
                         window.loadFromSnapshot(remoteData, false);
                     }
@@ -1039,9 +1068,9 @@
         const MAX_STOCK_PRICE = 650;
         const MAX_CRYPTO_PRICE = 500;
         const LOAN_INTEREST_RATE = 0.06;
-        const STORAGE_KEY = "monopoly_os_v7_5_1_live_state";
-        const ROLE_SESSION_KEY = "monopoly_os_v7_5_1_tab_role";
-        const CAREER_STATS_KEY = "monopoly_os_v7_5_1_personal_stats";
+        const STORAGE_KEY = "monopoly_os_v7_5_2_live_state";
+        const ROLE_SESSION_KEY = "monopoly_os_v7_5_2_tab_role";
+        const CAREER_STATS_KEY = "monopoly_os_v7_5_2_personal_stats";
 
         let roomCode = "";
         let roleMode = "none";
@@ -1065,7 +1094,7 @@
         let roundNumber = 0;
 
         let pendingRoundNetFlow = {};
-        let hoveredIndexByAsset = {};
+        let scrubberIndexByAsset = {};
 
         let blockTargetChance = Math.floor(Math.random() * 100) + 1;
         let blockDisasterHappened = false;
@@ -1095,6 +1124,22 @@
             };
         }
 
+        function normalizeAssetHistory(asset, fallbackPrice) {
+            const safePrice = clampPrice(asset?.price ?? fallbackPrice, 2, MAX_STOCK_PRICE);
+            const rawHist = Array.isArray(asset?.history) ? asset.history : [];
+            const cleanHist = rawHist
+                .filter(h => h && typeof h.price === "number" && Number.isFinite(h.price))
+                .map((h, idx) => ({
+                    round: typeof h.round === "number" ? h.round : idx,
+                    label: h.label || (idx === 0 ? "Start (R0)" : `Round ${idx}`),
+                    price: clampPrice(h.price, 2, MAX_STOCK_PRICE)
+                }));
+            if (cleanHist.length === 0) {
+                return [{ round: 0, label: "Start (R0)", price: safePrice }];
+            }
+            return cleanHist;
+        }
+
         function persistTabRoleState() {
             try {
                 sessionStorage.setItem(ROLE_SESSION_KEY, JSON.stringify({
@@ -1118,7 +1163,7 @@
             } catch (_) {}
         }
 
-        const syncChannel = ('BroadcastChannel' in window) ? new BroadcastChannel('monopoly_os_v7_5_1_channel') : null;
+        const syncChannel = ('BroadcastChannel' in window) ? new BroadcastChannel('monopoly_os_v7_5_2_channel') : null;
         if (syncChannel) {
             syncChannel.onmessage = (ev) => {
                 if (ev.data && ev.data.type === 'STATE_UPDATE' && normalizeRoomCode(ev.data.roomCode) === roomCode) {
@@ -1294,6 +1339,11 @@
             if (box) box.classList.toggle("open");
         }
 
+        function setQuickAmount(inputId, val) {
+            const el = document.getElementById(inputId);
+            if (el) el.value = val;
+        }
+
         function clampMoney(val) {
             if (!Number.isFinite(val)) return 0;
             return Math.min(MAX_SAFE_VALUE, Math.max(0, Math.round(val)));
@@ -1417,7 +1467,7 @@
                 playerRequests: Array.isArray(playerRequests) ? playerRequests : [],
                 currentEconShift,
                 currentPassGo,
-                roundNumber,
+                roundNumber: Number(roundNumber || 0),
                 pendingRoundNetFlow,
                 blockTargetChance,
                 blockDisasterHappened,
@@ -1445,10 +1495,14 @@
         function loadFromSnapshot(snap, shouldBroadcast = false) {
             if (!snap) return;
             const snapCode = snap.roomCode ? normalizeRoomCode(snap.roomCode) : roomCode;
-            const prevLobbyStarted = lobbyStarted;
+            const incomingRound = Number(snap.roundNumber ?? 0);
+            if (roomCode && snapCode && snapCode === roomCode && incomingRound < Number(roundNumber || 0)) {
+                return;
+            }
 
             if (snap.roomCode) roomCode = snapCode;
             lobbyStarted = Boolean(lobbyStarted || snap.lobbyStarted);
+            roundNumber = Math.max(Number(roundNumber || 0), incomingRound);
 
             const rawPlayers = Array.isArray(snap.players) ? snap.players : [];
             const dedupedPlayers = [];
@@ -1468,13 +1522,40 @@
             playerRequests = Array.isArray(snap.playerRequests) ? snap.playerRequests : [];
             currentEconShift = snap.currentEconShift ?? 0;
             currentPassGo = snap.currentPassGo ?? 200;
-            roundNumber = snap.roundNumber ?? 0;
             pendingRoundNetFlow = snap.pendingRoundNetFlow || {};
             blockTargetChance = snap.blockTargetChance ?? 50;
             blockDisasterHappened = Boolean(snap.blockDisasterHappened);
-            if (Array.isArray(snap.sectorStocks)) sectorStocks = snap.sectorStocks;
-            if (Array.isArray(snap.cryptoCoins)) cryptoCoins = snap.cryptoCoins;
-            if (snap.sp500Stock) sp500Stock = snap.sp500Stock;
+
+            if (Array.isArray(snap.sectorStocks) && snap.sectorStocks.length > 0) {
+                sectorStocks = defaultSectorStocks.map(def => {
+                    const inc = snap.sectorStocks.find(x => x.id === def.id) || {};
+                    return {
+                        ...def,
+                        ...inc,
+                        price: clampPrice(inc.price ?? def.basePrice, 5, MAX_STOCK_PRICE),
+                        history: normalizeAssetHistory(inc, def.basePrice)
+                    };
+                });
+            }
+            if (Array.isArray(snap.cryptoCoins) && snap.cryptoCoins.length > 0) {
+                cryptoCoins = defaultCryptoCoins.map(def => {
+                    const inc = snap.cryptoCoins.find(x => x.id === def.id) || {};
+                    return {
+                        ...def,
+                        ...inc,
+                        price: clampPrice(inc.price ?? def.price, 2, MAX_CRYPTO_PRICE),
+                        history: normalizeAssetHistory(inc, def.price)
+                    };
+                });
+            }
+            if (snap.sp500Stock) {
+                sp500Stock = {
+                    ...sp500Stock,
+                    ...snap.sp500Stock,
+                    price: clampPrice(snap.sp500Stock.price ?? computeSP500Price(), 5, MAX_STOCK_PRICE),
+                    history: normalizeAssetHistory(snap.sp500Stock, computeSP500Price())
+                };
+            }
             if (Array.isArray(snap.propertyDatabase)) propertyDatabase = snap.propertyDatabase;
             if (typeof snap.masterLogHTML === 'string') masterLogHTML = snap.masterLogHTML;
 
@@ -1492,9 +1573,6 @@
             persistTabRoleState();
             updateScreenVisibility();
             refreshAllViews();
-            if (lobbyStarted && !prevLobbyStarted) {
-                updateScreenVisibility();
-            }
         }
         window.loadFromSnapshot = loadFromSnapshot;
 
@@ -1521,7 +1599,7 @@
             currentPassGo = 200;
             roundNumber = 0;
             pendingRoundNetFlow = {};
-            hoveredIndexByAsset = {};
+            scrubberIndexByAsset = {};
             blockTargetChance = Math.floor(Math.random() * 100) + 1;
             blockDisasterHappened = false;
             sectorStocks = JSON.parse(JSON.stringify(defaultSectorStocks));
@@ -1624,9 +1702,9 @@
             const hint = document.getElementById('origin-sync-hint');
             if (!hint) return;
             if (window.location.protocol === "file:") {
-                hint.innerText = "Monopoly OS v7.5.1 • Firebase sync ready — host on HTTPS / GitHub Pages so other devices can join by room code.";
+                hint.innerText = "Monopoly OS v7.5.2 • Firebase sync ready — host on HTTPS / GitHub Pages so other devices can join by room code.";
             } else {
-                hint.innerText = "Monopoly OS v7.5.1 • Zero-start per room & strict per-room player sync active across devices and tabs.";
+                hint.innerText = "Monopoly OS v7.5.2 • Round-safe sync, separate Stock & Crypto tabs, slider chart inspection & fast requests.";
             }
         }
 
@@ -1656,7 +1734,7 @@
                     shell.classList.add('active');
                     setupNavigationForRole();
                     const activeHostTab = Array.from(document.querySelectorAll('.tab-view')).find(
-                        t => t.classList.contains('active') && t.id !== 'tab-player-hub'
+                        t => t.classList.contains('active') && t.id !== 'tab-quick-actions'
                     );
                     if (!activeHostTab) {
                         document.querySelectorAll('.tab-view').forEach(t => t.classList.remove('active'));
@@ -1673,11 +1751,11 @@
                     shell.classList.add('active');
                     setupNavigationForRole();
                     const activePlayerTab = Array.from(document.querySelectorAll('.tab-view')).find(
-                        t => t.classList.contains('active') && (t.id === 'tab-player-hub' || t.id === 'tab-market')
+                        t => t.classList.contains('active') && (t.id === 'tab-quick-actions' || t.id === 'tab-stocks' || t.id === 'tab-crypto')
                     );
                     if (!activePlayerTab) {
                         document.querySelectorAll('.tab-view').forEach(t => t.classList.remove('active'));
-                        document.getElementById('tab-player-hub').classList.add('active');
+                        document.getElementById('tab-quick-actions').classList.add('active');
                     }
                 }
             }
@@ -1702,29 +1780,31 @@
             const roleTitle = document.getElementById('sidebar-role-title');
             const roleSub = document.getElementById('sidebar-role-sub');
             document.getElementById('sidebar-room-code').innerText = `ROOM: ${roomCode}`;
-            document.getElementById('mobile-room-badge').innerText = `• ${roomCode}`;
+            document.getElementById('mobile-room-badge').innerText = `• ${roomCode} • R${roundNumber}`;
 
             const pendingCount = playerRequests.filter(r => r.status === 'PENDING').length;
 
             if (roleMode === 'host') {
                 roleTitle.innerHTML = `🎩 Monopoly OS`;
-                roleSub.innerText = `Host / Banker View • v7.5.1`;
+                roleSub.innerText = `Host / Banker View • Round ${roundNumber}`;
                 navList.innerHTML = `
                     <li class="nav-item" data-tab="tab-master" onclick="switchTab('tab-master')">🕹️ Master Control</li>
                     <li class="nav-item" data-tab="tab-requests" onclick="switchTab('tab-requests')"><span>📩 Requests</span>${pendingCount > 0 ? `<span class="badge-count">${pendingCount}</span>` : ''}</li>
                     <li class="nav-item" data-tab="tab-setup" onclick="switchTab('tab-setup')">👥 Player Roster</li>
                     <li class="nav-item" data-tab="tab-board" onclick="switchTab('tab-board')">🗺️ Board Properties</li>
-                    <li class="nav-item" data-tab="tab-market" onclick="switchTab('tab-market')">📈 Stock &amp; Crypto</li>
+                    <li class="nav-item" data-tab="tab-stocks" onclick="switchTab('tab-stocks')">📈 Stocks</li>
+                    <li class="nav-item" data-tab="tab-crypto" onclick="switchTab('tab-crypto')">🚀 Crypto</li>
                     <li class="nav-item" data-tab="tab-economy" onclick="switchTab('tab-economy')">⚖️ Economy Matrix</li>
                     <li class="nav-item" data-tab="tab-centralbank" onclick="switchTab('tab-centralbank')">🏦 Central Bank</li>
                 `;
             } else {
                 const me = players.find(p => p.id === currentPlayerId);
                 roleTitle.innerHTML = `🎟️ ${me ? me.name : 'Player'}`;
-                roleSub.innerText = `Player View • v7.5.1`;
+                roleSub.innerText = `Player View • Round ${roundNumber}`;
                 navList.innerHTML = `
-                    <li class="nav-item" data-tab="tab-player-hub" onclick="switchTab('tab-player-hub')">🏠 My Hub &amp; Requests</li>
-                    <li class="nav-item" data-tab="tab-market" onclick="switchTab('tab-market')">📈 Stock &amp; Crypto</li>
+                    <li class="nav-item" data-tab="tab-quick-actions" onclick="switchTab('tab-quick-actions')">⚡ Fast Actions</li>
+                    <li class="nav-item" data-tab="tab-stocks" onclick="switchTab('tab-stocks')">📈 Stocks</li>
+                    <li class="nav-item" data-tab="tab-crypto" onclick="switchTab('tab-crypto')">🚀 Crypto</li>
                 `;
             }
 
@@ -1771,15 +1851,15 @@
                 }
                 payload.amount = clampMoney(amt);
                 if (type === 'CASH_IN') {
-                    summaryText = `Request Cash In (Deposit) $${payload.amount} to Vault`;
+                    summaryText = `Cash In $${payload.amount} to Vault`;
                 } else if (type === 'CASH_OUT') {
-                    summaryText = `Request Cash Out (Withdraw) $${payload.amount} from Vault`;
+                    summaryText = `Cash Out $${payload.amount} from Vault`;
                 } else {
-                    summaryText = `Request Loan of $${payload.amount} (+6%/round • goes to Vault)`;
+                    summaryText = `Request Loan $${payload.amount} (+6%/rd)`;
                 }
             } else if (type === 'PASS_GO') {
                 payload.amount = clampMoney(currentPassGo);
-                summaryText = `Request Pass GO Salary ($${payload.amount})`;
+                summaryText = `Pass GO ($${payload.amount})`;
             } else if (type === 'PLAYER_TRANSFER') {
                 const targetId = document.getElementById('req-transfer-target').value;
                 const amt = parseInt(document.getElementById('req-transfer-amount').value, 10);
@@ -1799,7 +1879,7 @@
                 payload.toPlayerId = targetPlayer.id;
                 payload.toPlayerName = targetPlayer.name;
                 payload.amount = clampMoney(amt);
-                summaryText = `Direct Transfer $${payload.amount} to ${targetPlayer.name}`;
+                summaryText = `Transfer $${payload.amount} → ${targetPlayer.name}`;
             } else if (type === 'BUY_PROPERTY') {
                 const propId = document.getElementById('req-prop-select').value;
                 const prop = propertyDatabase.find(p => p.id === propId);
@@ -1815,7 +1895,7 @@
                 payload.propId = prop.id;
                 payload.propName = prop.name;
                 payload.price = prop.price;
-                summaryText = `Request to Buy ${prop.name} ($${prop.price})`;
+                summaryText = `Buy ${prop.name} ($${prop.price})`;
             } else if (type === 'ADD_HOUSE') {
                 const propId = document.getElementById('req-prop-select').value;
                 const prop = propertyDatabase.find(p => p.id === propId && p.owner === me.id && p.type === 'street');
@@ -1825,7 +1905,7 @@
                 }
                 payload.propId = prop.id;
                 payload.propName = prop.name;
-                summaryText = `Request +1 House/Hotel on ${prop.name}`;
+                summaryText = `+1 House/Hotel on ${prop.name}`;
             }
 
             playerRequests.unshift({
@@ -1839,7 +1919,6 @@
             });
 
             commitAndSync();
-            alert("Request sent to the Banker!");
         }
 
         function resolvePlayerRequest(reqId, approve) {
@@ -2008,8 +2087,20 @@
             if (roleMode === 'player') {
                 return players.find(p => p.id === currentPlayerId) || null;
             }
-            const select = document.getElementById('market-active-player');
+            const select = document.querySelector('.market-active-player-select');
             return select ? players.find(p => p.id === select.value) || null : null;
+        }
+
+        function onMarketTraderChange(newId) {
+            document.querySelectorAll('.market-active-player-select').forEach(sel => {
+                sel.value = newId;
+            });
+            renderMarketTabs();
+        }
+
+        function setTradeDollarChip(assetId, amount) {
+            const inp = document.getElementById(`amt-${assetId}`);
+            if (inp) inp.value = amount;
         }
 
         function executeDollarTrade(type, assetId, action) {
@@ -2304,8 +2395,9 @@
                 const newPrice = clampPrice(oldPrice * (1 + drift), 5, MAX_STOCK_PRICE);
                 stk.price = newPrice;
                 stk.lastChangePct = oldPrice > 0 ? ((newPrice - oldPrice) / oldPrice) * 100 : 0;
+                stk.history = normalizeAssetHistory(stk, oldPrice);
                 stk.history.push({ round: roundNumber, label: `Round ${roundNumber}`, price: newPrice });
-                hoveredIndexByAsset[stk.id] = stk.history.length - 1;
+                scrubberIndexByAsset[stk.id] = stk.history.length - 1;
 
                 if (!bestStock || stk.lastChangePct > bestStock.lastChangePct) bestStock = stk;
             });
@@ -2315,8 +2407,9 @@
             const newSP = clampPrice(computeSP500Price() * (1 + spFlow * 0.006), 5, MAX_STOCK_PRICE);
             sp500Stock.price = newSP;
             sp500Stock.lastChangePct = oldSP > 0 ? ((newSP - oldSP) / oldSP) * 100 : 0;
+            sp500Stock.history = normalizeAssetHistory(sp500Stock, oldSP);
             sp500Stock.history.push({ round: roundNumber, label: `Round ${roundNumber}`, price: newSP });
-            hoveredIndexByAsset[sp500Stock.id] = sp500Stock.history.length - 1;
+            scrubberIndexByAsset[sp500Stock.id] = sp500Stock.history.length - 1;
 
             let bestCoin = null;
             let worstCoin = null;
@@ -2336,8 +2429,9 @@
                 const newPrice = clampPrice(oldPrice * (1 + swing), 2, MAX_CRYPTO_PRICE);
                 coin.price = newPrice;
                 coin.lastChangePct = oldPrice > 0 ? ((newPrice - oldPrice) / oldPrice) * 100 : 0;
+                coin.history = normalizeAssetHistory(coin, oldPrice);
                 coin.history.push({ round: roundNumber, label: `Round ${roundNumber}`, price: newPrice });
-                hoveredIndexByAsset[coin.id] = coin.history.length - 1;
+                scrubberIndexByAsset[coin.id] = coin.history.length - 1;
 
                 if (!bestCoin || coin.lastChangePct > bestCoin.lastChangePct) bestCoin = coin;
                 if (!worstCoin || coin.lastChangePct < worstCoin.lastChangePct) worstCoin = coin;
@@ -2391,61 +2485,52 @@
             };
         }
 
-        function buildPopupContentHTML(assetId, historyEntries, idx, activePlayer) {
-            const len = historyEntries.length;
+        function buildScrubReadoutHTML(assetId, historyEntries, idx, activePlayer) {
+            const entries = normalizeAssetHistory({ history: historyEntries }, 50);
+            const len = entries.length;
             const safeIdx = Math.min(len - 1, Math.max(0, idx));
-            const point = historyEntries[safeIdx] || { round: 0, price: 0 };
-            const roundVal = point.round;
-            const priceVal = point.price;
-            const roundTitle = roundVal === 0 ? 'Game Start (Round 0)' : `Round ${roundVal}`;
-            const { tradesAtRound } = getRoundTradeFlags(assetId, roundVal, activePlayer);
+            const point = entries[safeIdx];
+            const roundLabel = point.round === 0 ? 'Start (R0)' : `Round ${point.round}`;
+            const { tradesAtRound } = getRoundTradeFlags(assetId, point.round, activePlayer);
 
-            let holdingsHtml = `<div style="color:#8a8a9e;">Select a player to see holdings &amp; trade markers</div>`;
-            if (activePlayer) {
+            let tradeNote = '';
+            if (tradesAtRound.length > 0) {
+                tradeNote = tradesAtRound.map(t => {
+                    const isBuy = t.side.startsWith('BUY');
+                    return `<span style="color:${isBuy ? '#4CAF50' : '#f44336'}; font-weight:700;">${isBuy ? 'Bought' : 'Sold'} $${t.dollars}</span>`;
+                }).join(' • ');
+            } else if (activePlayer) {
                 const allTrades = (activePlayer.tradeLog && activePlayer.tradeLog[assetId]) ? activePlayer.tradeLog[assetId] : [];
-                const unitsUpToRound = allTrades.reduce((acc, t) => {
-                    if (t.round <= roundVal) {
+                const unitsAtRound = allTrades.reduce((acc, t) => {
+                    if (t.round <= point.round) {
                         return t.side.startsWith('BUY') ? acc + t.units : Math.max(0, acc - t.units);
                     }
                     return acc;
                 }, 0);
-                const worthAtPoint = Math.round(unitsUpToRound * priceVal);
-                holdingsHtml = `<div style="color:#b0b0c5;">${activePlayer.name}: <strong>${formatUnits(unitsUpToRound)}</strong> units • Worth: <strong style="color:#00BCD4;">$${worthAtPoint}</strong></div>`;
-            }
-
-            let tradeActionHtml = '';
-            if (tradesAtRound.length > 0) {
-                tradeActionHtml = tradesAtRound.map(t => {
-                    const isBuy = t.side.startsWith('BUY');
-                    return `<div class="popup-trade-tag" style="color:${isBuy ? '#4CAF50' : '#f44336'};">${isBuy ? '🟢' : '🔴'} ${t.side}: $${t.dollars} (${formatUnits(t.units)} @ $${t.price})</div>`;
-                }).join('');
-            } else if (activePlayer) {
-                tradeActionHtml = `<div class="popup-trade-tag" style="color:#8a8a9e;">No buy/sell in this round</div>`;
+                tradeNote = `<span style="color:#9b9bb0;">Held: ${formatUnits(unitsAtRound)} ($${Math.round(unitsAtRound * point.price)})</span>`;
             }
 
             return `
-                <div class="popup-top-row">
-                    <span>${roundTitle}</span>
-                    <span style="color:#4CAF50; font-size:13px;">$${priceVal}</span>
+                <div class="chart-scrub-row">
+                    <span><strong>${roundLabel}:</strong> <strong style="color:#4CAF50;">$${point.price}</strong></span>
+                    <span>${tradeNote}</span>
                 </div>
-                ${holdingsHtml}
-                ${tradeActionHtml}
             `;
         }
 
         function buildSparklineSVG(assetId, historyEntries, isPositive, activeIdx, activePlayer, isWideIndex = false) {
             const width = isWideIndex ? 420 : 280;
-            const height = isWideIndex ? 105 : 56;
+            const height = isWideIndex ? 100 : 54;
             const padX = 12;
-            const padY = 12;
+            const padY = 10;
             const strokeColor = isPositive ? '#4CAF50' : '#f44336';
             const fillColor = isPositive ? 'rgba(76, 175, 80, 0.14)' : 'rgba(244, 67, 54, 0.14)';
-            const entries = historyEntries || [];
+            const entries = normalizeAssetHistory({ history: historyEntries }, 50);
             const prices = entries.map(h => h.price);
 
             if (prices.length < 2) {
                 const yMid = height / 2;
-                const onlyPoint = entries[0] || { round: 0, price: 0 };
+                const onlyPoint = entries[0];
                 const flags = getRoundTradeFlags(assetId, onlyPoint.round, activePlayer);
                 let markerDot = `<circle cx="${width - padX}" cy="${yMid}" r="4.5" fill="#00BCD4" stroke="#11111a" stroke-width="1.5" />`;
                 if (flags.hasBuy && flags.hasSell) {
@@ -2459,8 +2544,8 @@
                     markerDot = `<circle cx="${width - padX}" cy="${yMid}" r="5" fill="#f44336" stroke="#11111a" stroke-width="1.5" />`;
                 }
                 return `
-                    <svg width="${width}" height="${height}" style="max-width:100%; max-height:100%;" viewBox="0 0 ${width} ${height}" preserveAspectRatio="xMidYMid meet">
-                        <line x1="${padX}" y1="${yMid}" x2="${width - padX}" y2="${yMid}" stroke="#4CAF50" stroke-width="2" stroke-dasharray="4 4" />
+                    <svg width="${width}" height="${height}" style="display:block; width:100%; height:100%;" viewBox="0 0 ${width} ${height}" preserveAspectRatio="none">
+                        <line x1="${padX}" y1="${yMid}" x2="${width - padX}" y2="${yMid}" stroke="${strokeColor}" stroke-width="2.5" stroke-dasharray="5 4" />
                         ${markerDot}
                     </svg>
                 `;
@@ -2477,7 +2562,7 @@
             });
 
             const pointsStr = coords.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
-            const areaPoints = `${padX},${height - 4} ${pointsStr} ${width - padX},${height - 4}`;
+            const areaPoints = `${padX},${height - 3} ${pointsStr} ${width - padX},${height - 3}`;
             const selIdx = activeIdx !== null && coords[activeIdx] ? activeIdx : coords.length - 1;
             const selCoord = coords[selIdx];
 
@@ -2495,10 +2580,10 @@
             });
 
             return `
-                <svg width="${width}" height="${height}" style="max-width:100%; max-height:100%;" viewBox="0 0 ${width} ${height}" preserveAspectRatio="xMidYMid meet">
+                <svg width="${width}" height="${height}" style="display:block; width:100%; height:100%;" viewBox="0 0 ${width} ${height}" preserveAspectRatio="none">
                     <polygon points="${areaPoints}" fill="${fillColor}" />
                     <polyline fill="none" stroke="${strokeColor}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${pointsStr}" />
-                    <line x1="${selCoord.x.toFixed(1)}" y1="4" x2="${selCoord.x.toFixed(1)}" y2="${height - 4}" stroke="#00BCD4" stroke-width="1.5" stroke-dasharray="2 2" />
+                    <line x1="${selCoord.x.toFixed(1)}" y1="3" x2="${selCoord.x.toFixed(1)}" y2="${height - 3}" stroke="#00BCD4" stroke-width="1.5" stroke-dasharray="2 2" />
                     ${tradeDotsSVG}
                     <circle cx="${selCoord.x.toFixed(1)}" cy="${selCoord.y.toFixed(1)}" r="3.5" fill="none" stroke="#00BCD4" stroke-width="1.8" />
                 </svg>
@@ -2506,28 +2591,28 @@
         }
 
         function renderChartBoxHTML(assetId, historyEntries, isPositive, activePlayer, isWideIndex = false) {
-            const len = historyEntries.length;
-            const currentIdx = hoveredIndexByAsset[assetId] !== undefined
-                ? Math.min(len - 1, Math.max(0, hoveredIndexByAsset[assetId]))
+            const entries = normalizeAssetHistory({ history: historyEntries }, 50);
+            const len = entries.length;
+            const currentIdx = scrubberIndexByAsset[assetId] !== undefined
+                ? Math.min(len - 1, Math.max(0, scrubberIndexByAsset[assetId]))
                 : len - 1;
-            hoveredIndexByAsset[assetId] = currentIdx;
+            scrubberIndexByAsset[assetId] = currentIdx;
             const frameClass = isWideIndex ? 'sp500-chart-frame' : 'standard-chart-frame';
+            const maxSlider = Math.max(0, len - 1);
 
             return `
-                <div class="sparkline-wrap" id="chart-wrap-${assetId}"
-                     onmousemove="handleChartPointerMove(event, '${assetId}', ${isWideIndex})"
-                     onmouseenter="handleChartPointerMove(event, '${assetId}', ${isWideIndex})"
-                     onmouseleave="handleChartPointerLeave('${assetId}')"
-                     ontouchmove="handleChartTouchMove(event, '${assetId}', ${isWideIndex})"
-                     ontouchstart="handleChartTouchMove(event, '${assetId}', ${isWideIndex})">
-                    <div class="chart-hover-popup" id="chart-popup-${assetId}">
-                        ${buildPopupContentHTML(assetId, historyEntries, currentIdx, activePlayer)}
-                    </div>
+                <div class="sparkline-wrap" id="chart-wrap-${assetId}">
                     <div class="${frameClass}" id="chart-svg-slot-${assetId}">
-                        ${buildSparklineSVG(assetId, historyEntries, isPositive, currentIdx, activePlayer, isWideIndex)}
+                        ${buildSparklineSVG(assetId, entries, isPositive, currentIdx, activePlayer, isWideIndex)}
+                    </div>
+                    <div class="chart-scrub-panel">
+                        <div id="chart-scrub-readout-${assetId}">
+                            ${buildScrubReadoutHTML(assetId, entries, currentIdx, activePlayer)}
+                        </div>
+                        <input type="range" class="round-slider" id="chart-slider-${assetId}" min="0" max="${maxSlider}" value="${currentIdx}" oninput="handleSliderScrub('${assetId}', this.value, ${isWideIndex})">
                     </div>
                     <div class="chart-legend-mini">
-                        <span>Hover graph to inspect increments</span>
+                        <span>Slide to scrub rounds (scrolls freely on mobile)</span>
                         <span>
                             <span class="legend-dot" style="background:#4CAF50;"></span>Bought
                             <span class="legend-dot" style="background:#f44336; margin-left:6px;"></span>Sold
@@ -2546,51 +2631,22 @@
             return null;
         }
 
-        function updateChartVisualAtIndex(assetId, idx, isWideIndex = false) {
+        function handleSliderScrub(assetId, rawVal, isWideIndex = false) {
             const found = findAssetAndPos(assetId);
             if (!found) return;
-            const len = found.asset.history.length;
-            const safeIdx = Math.min(len - 1, Math.max(0, idx));
-            hoveredIndexByAsset[assetId] = safeIdx;
+            const entries = normalizeAssetHistory(found.asset, found.asset.price);
+            const idx = Math.min(entries.length - 1, Math.max(0, parseInt(rawVal, 10) || 0));
+            scrubberIndexByAsset[assetId] = idx;
             const activePlayer = getActiveTraderObject();
 
             const svgSlot = document.getElementById(`chart-svg-slot-${assetId}`);
             if (svgSlot) {
-                svgSlot.innerHTML = buildSparklineSVG(assetId, found.asset.history, found.isPos, safeIdx, activePlayer, isWideIndex);
+                svgSlot.innerHTML = buildSparklineSVG(assetId, entries, found.isPos, idx, activePlayer, isWideIndex);
             }
-            const popupEl = document.getElementById(`chart-popup-${assetId}`);
-            if (popupEl) {
-                popupEl.innerHTML = buildPopupContentHTML(assetId, found.asset.history, safeIdx, activePlayer);
+            const readoutEl = document.getElementById(`chart-scrub-readout-${assetId}`);
+            if (readoutEl) {
+                readoutEl.innerHTML = buildScrubReadoutHTML(assetId, entries, idx, activePlayer);
             }
-        }
-
-        function handleChartPointerMove(evt, assetId, isWideIndex = false) {
-            const found = findAssetAndPos(assetId);
-            const wrap = document.getElementById(`chart-wrap-${assetId}`);
-            if (!found || !wrap) return;
-            const len = found.asset.history.length;
-            if (len <= 1) {
-                updateChartVisualAtIndex(assetId, 0, isWideIndex);
-                return;
-            }
-            const rect = wrap.getBoundingClientRect();
-            const relX = Math.min(rect.width, Math.max(0, evt.clientX - rect.left));
-            const ratio = rect.width > 0 ? (relX / rect.width) : 1;
-            const idx = Math.round(ratio * (len - 1));
-            updateChartVisualAtIndex(assetId, idx, isWideIndex);
-        }
-
-        function handleChartTouchMove(evt, assetId, isWideIndex = false) {
-            if (!evt.touches || evt.touches.length === 0) return;
-            const touch = evt.touches[0];
-            const wrap = document.getElementById(`chart-wrap-${assetId}`);
-            if (wrap) wrap.classList.add('inspecting');
-            handleChartPointerMove({ clientX: touch.clientX }, assetId, isWideIndex);
-        }
-
-        function handleChartPointerLeave(assetId) {
-            const wrap = document.getElementById(`chart-wrap-${assetId}`);
-            if (wrap) wrap.classList.remove('inspecting');
         }
 
         function formatTrendBadge(pct) {
@@ -2648,7 +2704,7 @@
             }).join('');
         }
 
-        function renderPlayerHubTab() {
+        function renderQuickActionsTab() {
             const me = players.find(p => p.id === currentPlayerId);
             if (!me) return;
 
@@ -2708,7 +2764,7 @@
 
             const ownedListEl = document.getElementById('player-owned-props-list');
             if (ownedProps.length === 0) {
-                ownedListEl.innerHTML = `<div style="color:#8a8a9e; font-size:13px;">You don't own any deeds yet. Request to buy one above!</div>`;
+                ownedListEl.innerHTML = `<div style="color:#8a8a9e; font-size:13px;">You don't own any deeds yet. Request one above!</div>`;
             } else {
                 ownedListEl.innerHTML = ownedProps.map(prop => `
                     <div class="prop-card">
@@ -2838,31 +2894,32 @@
             container.innerHTML = html;
         }
 
-        function renderMarketTab() {
-            const select = document.getElementById('market-active-player');
-            const selectorBox = document.getElementById('trader-selector-box');
-            const prevSelection = select ? select.value : "";
+        function renderMarketTabs() {
+            const firstSelect = document.querySelector('.market-active-player-select');
+            const prevSelection = firstSelect ? firstSelect.value : "";
 
-            if (roleMode === 'player') {
-                selectorBox.style.display = 'none';
-            } else {
-                selectorBox.style.display = 'flex';
-                if (players.length === 0) {
-                    select.innerHTML = `<option value="">-- Add Player in Roster --</option>`;
+            document.querySelectorAll('.trader-selector-box').forEach(box => {
+                if (roleMode === 'player') {
+                    box.style.display = 'none';
                 } else {
-                    select.innerHTML = players.map(p => `<option value="${p.id}">${p.name} (Vault: $${p.vaultBalance})</option>`).join('');
-                    if (players.some(p => p.id === prevSelection)) select.value = prevSelection;
+                    box.style.display = 'flex';
+                    const sel = box.querySelector('.market-active-player-select');
+                    if (sel) {
+                        sel.innerHTML = players.length === 0
+                            ? `<option value="">-- Add Player in Roster --</option>`
+                            : players.map(p => `<option value="${p.id}">${p.name} (Vault: $${p.vaultBalance})</option>`).join('');
+                        if (players.some(p => p.id === prevSelection)) sel.value = prevSelection;
+                    }
                 }
-            }
+            });
 
             const activePlayer = getActiveTraderObject();
-            if (activePlayer) {
-                document.getElementById('active-trader-summary').innerHTML = `
-                    <strong>${activePlayer.name}:</strong> 🔐 Vault: <span style="color:#00BCD4; font-weight:800;">$${activePlayer.vaultBalance}</span> | Stocks: <span style="color:#2196F3; font-weight:700;">$${getPlayerStockTotal(activePlayer)}</span> | Crypto: <span style="color:#FF9800; font-weight:700;">$${getPlayerCryptoTotal(activePlayer)}</span>
-                `;
-            } else {
-                document.getElementById('active-trader-summary').innerHTML = `Register a player in the Player Roster tab to trade.`;
-            }
+            const summaryText = activePlayer
+                ? `<strong>${activePlayer.name}:</strong> 🔐 Vault: <span style="color:#00BCD4; font-weight:800;">$${activePlayer.vaultBalance}</span> | Stocks: <span style="color:#2196F3; font-weight:700;">$${getPlayerStockTotal(activePlayer)}</span> | Crypto: <span style="color:#FF9800; font-weight:700;">$${getPlayerCryptoTotal(activePlayer)}</span>`
+                : `Register or join as a player to trade.`;
+            document.querySelectorAll('.active-trader-summary-box').forEach(el => {
+                el.innerHTML = summaryText;
+            });
 
             const savedDollarInputs = {};
             document.querySelectorAll('.trade-dollar-input').forEach(inp => {
@@ -2873,84 +2930,108 @@
             const spVal = clampMoney(spUnits * sp500Stock.price);
             const spDefaultAmt = savedDollarInputs[sp500Stock.id] ?? "100";
 
-            document.getElementById('sp500-container').innerHTML = `
-                <div class="card-header" style="margin-bottom:10px;">
-                    <div>
-                        <span style="font-size:19px;">📊 ${sp500Stock.name} (${sp500Stock.ticker})</span>
-                        <div style="font-size:12px; color:#8a8a9e; font-weight:normal; margin-top:2px;">Index averaging all 8 sector businesses • Un-stretched display</div>
-                    </div>
-                    <div style="text-align:right;">
-                        <div style="font-size:26px; font-weight:800; color:#fff;">$${sp500Stock.price}</div>
-                        ${formatTrendBadge(sp500Stock.lastChangePct)}
-                    </div>
-                </div>
-                ${renderChartBoxHTML(sp500Stock.id, sp500Stock.history, sp500Stock.lastChangePct >= 0, activePlayer, true)}
-                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-top:10px;">
-                    <div style="font-size:13px; color:#d0d0e0;">
-                        ${activePlayer ? `<strong>${activePlayer.name}</strong>: <strong>${formatUnits(spUnits)}</strong> units (<strong style="color:#4CAF50;">$${spVal}</strong>)` : 'Select a player'}
-                    </div>
-                    <div class="trade-controls">
-                        <input type="number" id="amt-${sp500Stock.id}" class="trade-dollar-input" value="${spDefaultAmt}" min="1" step="10">
-                        <button class="btn-primary btn-sm" onclick="executeDollarTrade('stock', '${sp500Stock.id}', 'buy')">Buy $</button>
-                        <button class="btn-info btn-sm" onclick="executeDollarTrade('stock', '${sp500Stock.id}', 'buy_full_vault')">All Vault</button>
-                        <button class="btn-danger btn-sm" onclick="executeDollarTrade('stock', '${sp500Stock.id}', 'sell')">Cash Out $</button>
-                        <button class="btn-secondary btn-sm" onclick="executeDollarTrade('stock', '${sp500Stock.id}', 'sell_all')">Sell All</button>
-                    </div>
-                </div>
-            `;
-
-            document.getElementById('sector-stocks-grid').innerHTML = sectorStocks.map(stk => {
-                const units = activePlayer ? clampUnits(activePlayer.stocks[stk.id] || 0) : 0;
-                const val = clampMoney(units * stk.price);
-                const defaultAmt = savedDollarInputs[stk.id] ?? "100";
-                return `
-                    <div class="asset-card" style="border-top:4px solid ${stk.hex};">
-                        <div class="asset-top">
-                            <div><div class="asset-title">${stk.name}</div><div class="asset-sub">${stk.ticker} • ${stk.colorLabel}</div></div>
-                            <div class="asset-price-box"><div class="asset-price">$${stk.price}</div>${formatTrendBadge(stk.lastChangePct)}</div>
+            const spContainer = document.getElementById('sp500-container');
+            if (spContainer) {
+                spContainer.innerHTML = `
+                    <div class="card-header" style="margin-bottom:10px;">
+                        <div>
+                            <span style="font-size:19px;">📊 ${sp500Stock.name} (${sp500Stock.ticker})</span>
+                            <div style="font-size:12px; color:#8a8a9e; font-weight:normal; margin-top:2px;">Average of all 8 sector stocks</div>
                         </div>
-                        ${renderChartBoxHTML(stk.id, stk.history, stk.lastChangePct >= 0, activePlayer, false)}
-                        <div class="asset-holdings">
-                            <span>Units: <strong>${formatUnits(units)}</strong></span>
-                            <span>Value: <strong style="color:#4CAF50;">$${val}</strong></span>
+                        <div style="text-align:right;">
+                            <div style="font-size:26px; font-weight:800; color:#fff;">$${sp500Stock.price}</div>
+                            ${formatTrendBadge(sp500Stock.lastChangePct)}
+                        </div>
+                    </div>
+                    ${renderChartBoxHTML(sp500Stock.id, sp500Stock.history, sp500Stock.lastChangePct >= 0, activePlayer, true)}
+                    <div class="quick-chip-row" style="margin-top:8px;">
+                        <button type="button" class="chip-btn" onclick="setTradeDollarChip('${sp500Stock.id}', 50)">$50</button>
+                        <button type="button" class="chip-btn" onclick="setTradeDollarChip('${sp500Stock.id}', 100)">$100</button>
+                        <button type="button" class="chip-btn" onclick="setTradeDollarChip('${sp500Stock.id}', 250)">$250</button>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                        <div style="font-size:13px; color:#d0d0e0;">
+                            ${activePlayer ? `<strong>${activePlayer.name}</strong>: <strong>${formatUnits(spUnits)}</strong> units (<strong style="color:#4CAF50;">$${spVal}</strong>)` : 'Select a player'}
                         </div>
                         <div class="trade-controls">
-                            <input type="number" id="amt-${stk.id}" class="trade-dollar-input" value="${defaultAmt}" min="1" step="10">
-                            <button class="btn-primary" onclick="executeDollarTrade('stock', '${stk.id}', 'buy')">Buy $</button>
-                            <button class="btn-info" onclick="executeDollarTrade('stock', '${stk.id}', 'buy_full_vault')">All Vault</button>
-                            <button class="btn-danger" onclick="executeDollarTrade('stock', '${stk.id}', 'sell')">Cash Out $</button>
-                            <button class="btn-secondary" onclick="executeDollarTrade('stock', '${stk.id}', 'sell_all')">Sell All</button>
+                            <input type="number" id="amt-${sp500Stock.id}" class="trade-dollar-input" value="${spDefaultAmt}" min="1" step="10">
+                            <button class="btn-primary btn-sm" onclick="executeDollarTrade('stock', '${sp500Stock.id}', 'buy')">Buy $</button>
+                            <button class="btn-info btn-sm" onclick="executeDollarTrade('stock', '${sp500Stock.id}', 'buy_full_vault')">All Vault</button>
+                            <button class="btn-danger btn-sm" onclick="executeDollarTrade('stock', '${sp500Stock.id}', 'sell')">Cash Out $</button>
+                            <button class="btn-secondary btn-sm" onclick="executeDollarTrade('stock', '${sp500Stock.id}', 'sell_all')">Sell All</button>
                         </div>
                     </div>
                 `;
-            }).join('');
+            }
 
-            document.getElementById('crypto-coins-grid').innerHTML = cryptoCoins.map(coin => {
-                const units = activePlayer ? clampUnits(activePlayer.crypto[coin.id] || 0) : 0;
-                const val = clampMoney(units * coin.price);
-                const soloHolder = getSoloCoinHolder(coin.id);
-                const defaultAmt = savedDollarInputs[coin.id] ?? "100";
-                return `
-                    <div class="asset-card" style="border-top:4px solid ${coin.hex};">
-                        <div class="asset-top">
-                            <div><div class="asset-title">${coin.name}</div><div class="asset-sub">${coin.ticker}${soloHolder ? ` • 👑 Solo: ${soloHolder.name}` : ''}</div></div>
-                            <div class="asset-price-box"><div class="asset-price">$${coin.price}</div>${formatTrendBadge(coin.lastChangePct)}</div>
+            const stocksGrid = document.getElementById('sector-stocks-grid');
+            if (stocksGrid) {
+                stocksGrid.innerHTML = sectorStocks.map(stk => {
+                    const units = activePlayer ? clampUnits(activePlayer.stocks[stk.id] || 0) : 0;
+                    const val = clampMoney(units * stk.price);
+                    const defaultAmt = savedDollarInputs[stk.id] ?? "100";
+                    return `
+                        <div class="asset-card" style="border-top:4px solid ${stk.hex};">
+                            <div class="asset-top">
+                                <div><div class="asset-title">${stk.name}</div><div class="asset-sub">${stk.ticker} • ${stk.colorLabel}</div></div>
+                                <div class="asset-price-box"><div class="asset-price">$${stk.price}</div>${formatTrendBadge(stk.lastChangePct)}</div>
+                            </div>
+                            ${renderChartBoxHTML(stk.id, stk.history, stk.lastChangePct >= 0, activePlayer, false)}
+                            <div class="asset-holdings">
+                                <span>Units: <strong>${formatUnits(units)}</strong></span>
+                                <span>Value: <strong style="color:#4CAF50;">$${val}</strong></span>
+                            </div>
+                            <div class="quick-chip-row">
+                                <button type="button" class="chip-btn" onclick="setTradeDollarChip('${stk.id}', 50)">$50</button>
+                                <button type="button" class="chip-btn" onclick="setTradeDollarChip('${stk.id}', 100)">$100</button>
+                                <button type="button" class="chip-btn" onclick="setTradeDollarChip('${stk.id}', 250)">$250</button>
+                            </div>
+                            <div class="trade-controls">
+                                <input type="number" id="amt-${stk.id}" class="trade-dollar-input" value="${defaultAmt}" min="1" step="10">
+                                <button class="btn-primary" onclick="executeDollarTrade('stock', '${stk.id}', 'buy')">Buy $</button>
+                                <button class="btn-info" onclick="executeDollarTrade('stock', '${stk.id}', 'buy_full_vault')">All Vault</button>
+                                <button class="btn-danger" onclick="executeDollarTrade('stock', '${stk.id}', 'sell')">Cash Out $</button>
+                                <button class="btn-secondary" onclick="executeDollarTrade('stock', '${stk.id}', 'sell_all')">Sell All</button>
+                            </div>
                         </div>
-                        ${renderChartBoxHTML(coin.id, coin.history, coin.lastChangePct >= 0, activePlayer, false)}
-                        <div class="asset-holdings">
-                            <span>Coins: <strong>${formatUnits(units)}</strong></span>
-                            <span>Value: <strong style="color:#4CAF50;">$${val}</strong></span>
+                    `;
+                }).join('');
+            }
+
+            const cryptoGrid = document.getElementById('crypto-coins-grid');
+            if (cryptoGrid) {
+                cryptoGrid.innerHTML = cryptoCoins.map(coin => {
+                    const units = activePlayer ? clampUnits(activePlayer.crypto[coin.id] || 0) : 0;
+                    const val = clampMoney(units * coin.price);
+                    const soloHolder = getSoloCoinHolder(coin.id);
+                    const defaultAmt = savedDollarInputs[coin.id] ?? "100";
+                    return `
+                        <div class="asset-card" style="border-top:4px solid ${coin.hex};">
+                            <div class="asset-top">
+                                <div><div class="asset-title">${coin.name}</div><div class="asset-sub">${coin.ticker}${soloHolder ? ` • 👑 Solo: ${soloHolder.name}` : ''}</div></div>
+                                <div class="asset-price-box"><div class="asset-price">$${coin.price}</div>${formatTrendBadge(coin.lastChangePct)}</div>
+                            </div>
+                            ${renderChartBoxHTML(coin.id, coin.history, coin.lastChangePct >= 0, activePlayer, false)}
+                            <div class="asset-holdings">
+                                <span>Coins: <strong>${formatUnits(units)}</strong></span>
+                                <span>Value: <strong style="color:#4CAF50;">$${val}</strong></span>
+                            </div>
+                            <div class="quick-chip-row">
+                                <button type="button" class="chip-btn" onclick="setTradeDollarChip('${coin.id}', 50)">$50</button>
+                                <button type="button" class="chip-btn" onclick="setTradeDollarChip('${coin.id}', 100)">$100</button>
+                                <button type="button" class="chip-btn" onclick="setTradeDollarChip('${coin.id}', 250)">$250</button>
+                            </div>
+                            <div class="trade-controls">
+                                <input type="number" id="amt-${coin.id}" class="trade-dollar-input" value="${defaultAmt}" min="1" step="10">
+                                <button class="btn-primary" onclick="executeDollarTrade('crypto', '${coin.id}', 'buy')">Buy $</button>
+                                <button class="btn-info" onclick="executeDollarTrade('crypto', '${coin.id}', 'buy_full_vault')">All Vault</button>
+                                <button class="btn-danger" onclick="executeDollarTrade('crypto', '${coin.id}', 'sell')">Cash Out $</button>
+                                <button class="btn-secondary" onclick="executeDollarTrade('crypto', '${coin.id}', 'sell_all')">Sell All</button>
+                            </div>
                         </div>
-                        <div class="trade-controls">
-                            <input type="number" id="amt-${coin.id}" class="trade-dollar-input" value="${defaultAmt}" min="1" step="10">
-                            <button class="btn-primary" onclick="executeDollarTrade('crypto', '${coin.id}', 'buy')">Buy $</button>
-                            <button class="btn-info" onclick="executeDollarTrade('crypto', '${coin.id}', 'buy_full_vault')">All Vault</button>
-                            <button class="btn-danger" onclick="executeDollarTrade('crypto', '${coin.id}', 'sell')">Cash Out $</button>
-                            <button class="btn-secondary" onclick="executeDollarTrade('crypto', '${coin.id}', 'sell_all')">Sell All</button>
-                        </div>
-                    </div>
-                `;
-            }).join('');
+                    `;
+                }).join('');
+            }
         }
 
         function renderEconomyAndBank() {
@@ -3006,10 +3087,10 @@
             if (roleMode !== 'none') setupNavigationForRole();
             renderPersonalStatsUI();
             renderHostRequestsTab();
-            renderPlayerHubTab();
+            renderQuickActionsTab();
             renderPlayerRoster();
             renderBoardProperties();
-            renderMarketTab();
+            renderMarketTabs();
             renderEconomyAndBank();
         }
 
